@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Be Stronger</title>
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0a0d16">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -18,16 +18,12 @@
 <div id="login" class="login hidden"></div>
 
 <div id="app" class="hidden">
-  <header>
+  <header class="top">
     <button id="who" class="who"></button>
-    <div class="hr">
-      <div id="streak" class="streak"></div>
-      <div id="langslot"></div>
-      <button id="logout" class="out"></button>
-    </div>
+    <div id="streak" class="streakpill hidden"></div>
   </header>
-  <nav id="days"></nav>
   <main id="view"></main>
+  <nav id="tabs" class="tabs"></nav>
 </div>
 
 <div id="sheet" class="sheet hidden"></div>
@@ -39,7 +35,7 @@
     <div id="pFig" class="fig big"></div>
     <h2 id="pName"></h2>
     <p id="pSub" class="psub"></p>
-    <div id="pTime" class="ptime">00:00</div>
+    <div class="ringwrap"><svg class="ring" viewBox="0 0 120 120"><circle class="rbg" cx="60" cy="60" r="54"/><circle id="pRing" class="rfg" cx="60" cy="60" r="54" transform="rotate(-90 60 60)"/></svg><div id="pTime" class="ptime">00:00</div></div>
     <p id="pNext" class="pnext"></p>
   </div>
   <div class="pctl"><button id="pSnd">🔊</button><button id="pPlay" class="big">⏸</button><button id="pSkip">⏭</button></div>

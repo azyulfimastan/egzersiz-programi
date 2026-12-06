@@ -28,7 +28,14 @@
       iconFor: n => `${n} için ikon seç`, changeIcon: 'İkonu değiştir',
       prep: 'Hazırlan', warm: 'Isınma', cool: 'Esneme', round: (r, n) => `Tur ${r}/${n}`, rest: 'Dinlen', next: 'Sıradaki',
       quit: 'Antrenman bitsin mi? Kaydedilmeyecek.', finTitle: 'Tebrikler!', finText: '20 dakikalık antrenman tamamlandı.',
-      sayDone: 'Tebrikler, antrenman bitti', weekPlan: 'Haftalık plan: Pzt, Sal, Per, Cmt'
+      sayDone: 'Tebrikler, antrenman bitti', weekPlan: 'Haftalık plan: Pzt, Sal, Per, Cmt',
+      hello: 'Merhaba,', today: 'BUGÜN', thisWeek: d => `Bu hafta ${d}/4`, moves: 'Hareketler',
+      chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
+      nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
+      tabTrain: 'Antrenman', tabProg: 'İlerleme', tabProf: 'Profil',
+      stTotal: 'Antrenman', stStreak: 'Seri', stWeek: 'Bu hafta', stMin: 'Dakika', levels: 'Seviyelerin',
+      language: 'Dil', soundL: 'Sesli anons', on: 'Açık', off: 'Kapalı', logoutL: 'Çıkış yap',
+      quotes: ['Her tekrar seni daha güçlü yapar.', 'Bugün yaptığını yarın hissedeceksin.', 'Disiplin motivasyondan güçlüdür.', '20 dakika. Bahane yok.', 'Kas sabırla inşa edilir.', 'Birlikte daha güçlüyüz.']
     },
     pl: {
       days: ['Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nd'],
@@ -46,7 +53,14 @@
       iconFor: n => `Wybierz ikonę: ${n}`, changeIcon: 'Zmień ikonę',
       prep: 'Przygotuj się', warm: 'Rozgrzewka', cool: 'Rozciąganie', round: (r, n) => `Runda ${r}/${n}`, rest: 'Odpoczynek', next: 'Następne',
       quit: 'Zakończyć trening? Nie zostanie zapisany.', finTitle: 'Brawo!', finText: '20-minutowy trening ukończony.',
-      sayDone: 'Brawo, trening skończony', weekPlan: 'Plan tygodnia: Pon, Wt, Czw, Sob'
+      sayDone: 'Brawo, trening skończony', weekPlan: 'Plan tygodnia: Pon, Wt, Czw, Sob',
+      hello: 'Cześć,', today: 'DZISIAJ', thisWeek: d => `W tym tygodniu ${d}/4`, moves: 'Ćwiczenia',
+      chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
+      nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
+      tabTrain: 'Trening', tabProg: 'Postępy', tabProf: 'Profil',
+      stTotal: 'Treningi', stStreak: 'Seria', stWeek: 'Ten tydzień', stMin: 'Minuty', levels: 'Twoje poziomy',
+      language: 'Język', soundL: 'Komunikaty głosowe', on: 'Wł.', off: 'Wył.', logoutL: 'Wyloguj się',
+      quotes: ['Każde powtórzenie czyni cię silniejszym.', 'To, co zrobisz dziś, poczujesz jutro.', 'Dyscyplina jest silniejsza niż motywacja.', '20 minut. Bez wymówek.', 'Mięśnie buduje się cierpliwością.', 'Razem jesteśmy silniejsi.']
     }
   };
   const t = () => I18N[lang];
@@ -173,7 +187,12 @@
       window.BSFig.mount(el, ex.anim, ex.sp || 1);
     });
   }
-  const figHtml = (id, cls = '') => `<div class="fig ${cls}" data-ex="${id}"></div>`;
+  const figHtml = (id, cls = '', style = '') => `<div class="fig ${cls}" data-ex="${id}"${style ? ` style="${style}"` : ''}></div>`;
+  const ICON = {
+    train: '<svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>',
+    prog: '<svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11M3 20h18"/></svg>',
+    prof: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'
+  };
 
   // ---------- language pill ----------
   const langPill = () => `<div class="lang"><button data-l="tr" class="${lang === 'tr' ? 'on' : ''}">TR</button><button data-l="pl" class="${lang === 'pl' ? 'on' : ''}">PL</button></div>`;
@@ -187,51 +206,103 @@
   document.documentElement.lang = lang;
 
   // ---------- main view ----------
+  let tab = 'train';
+  const weekDone = () => [0, 1, 2, 3, 4, 5, 6].filter(i => isDone(dateOfIdx(i))).length;
+
   function renderApp() {
-    const p = PROFILES[me];
+    const p = PROFILES[me], T = t();
     document.body.style.setProperty('--shirt', avBg(getAv(me)));
-    $('#who').innerHTML = `${avHtml(me, 'sm')}<span>${p.name}</span>`;
-    $('#who').setAttribute('aria-label', t().changeIcon);
-    $('#langslot').innerHTML = langPill();
-    $('#logout').textContent = t().logout;
+    $('#who').innerHTML = `${avHtml(me, 'sm')}<span class="hi"><small>${T.hello}</small>${p.name}</span>`;
+    $('#who').setAttribute('aria-label', T.changeIcon);
+    $('#tabs').innerHTML = [['train', T.tabTrain], ['prog', T.tabProg], ['prof', T.tabProf]].map(([k, l]) =>
+      `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${ICON[k]}<span>${l}</span></button>`).join('');
+    $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; window.scrollTo(0, 0); renderApp(); });
     render();
   }
 
-  function renderNav() {
-    const T = t();
-    $('#days').innerHTML = T.days.map((d, i) =>
-      `<button class="${i === sel ? 'sel' : ''} ${i === todayIdx() ? 'today' : ''} ${PROG[i] ? '' : 'off'}" data-i="${i}">${d}<span class="dot">${isDone(dateOfIdx(i)) ? '●' : ''}</span></button>`
-    ).join('');
-    $('#days').querySelectorAll('button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
+  function render() {
     const s = streak();
-    $('#streak').textContent = s ? T.streak(s) : '';
+    $('#streak').innerHTML = s ? `🔥 <b>${s}</b>` : '';
+    $('#streak').classList.toggle('hidden', !s);
+    if (tab === 'prog') return renderProgress();
+    if (tab === 'prof') return renderProfile();
+    renderTrain();
   }
 
-  function renderView() {
+  function weekStrip() {
+    const T = t(), wd = weekDone();
+    return `<div class="weekcard"><div class="wtop"><b>${T.thisWeek(wd)}</b><div class="wbar"><i style="width:${Math.min(100, wd / 4 * 100)}%"></i></div></div><div class="days">` +
+      T.days.map((d, i) => `<button class="${i === sel ? 'sel' : ''} ${i === todayIdx() ? 'today' : ''} ${PROG[i] ? '' : 'off'} ${isDone(dateOfIdx(i)) ? 'ok' : ''}" data-i="${i}"><span>${d}</span><i>${isDone(dateOfIdx(i)) ? '✓' : PROG[i] ? '●' : '·'}</i></button>`).join('') +
+      `</div></div>`;
+  }
+
+  function renderTrain() {
     const T = t(), D = PROG[sel];
-    let h = '';
+    let h = weekStrip();
+    const label = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase();
     if (!D) {
-      h = `<div class="title"><h2>${T.daysFull[sel]} · ${T.restTitle}</h2></div>
-        <div class="restcard">${figHtml('breath', 'mid')}<p>${T.restText}</p><small>${T.weekPlan}</small></div>`;
+      let n = 1; while (!PROG[(sel + n) % 7] && n < 7) n++;
+      const ni = (sel + n) % 7;
+      h += `<div class="hero rest"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
+        <span class="chip">${esc(T.nextTrain(T.daysFull[ni], PROG[ni].title[lang]))}</span></div>${figHtml('breath', 'hfig')}</div>`;
     } else {
-      h = `<div class="title"><h2>${T.daysFull[sel]} · ${D.title[lang]}</h2></div><p class="meta">${T.summary}<br>${T.extra}</p>`;
-      if (isDone(dateOfIdx(sel))) h += `<div class="donebadge">${T.completed}</div>`;
-      D.slots.forEach(slot => {
+      const done = isDone(dateOfIdx(sel));
+      h += `<div class="hero ${done ? 'done' : ''}"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
+        <div class="chips">${T.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
+        ${figHtml(exOf(D.slots[0]), 'hfig', '--shirt:#fff')}
+        ${done ? `<div class="donebadge">${T.completed}</div>` : ''}
+        <button class="startbtn" id="go">▶ ${T.go}</button></div>`;
+      h += `<div class="sec"><h3>${T.moves}</h3><small>${T.summary}</small></div>`;
+      D.slots.forEach((slot, k) => {
         const id = exOf(slot), n = SLOTS[slot].length, l = Math.min(lv[slot] || 0, n - 1);
-        h += `<button class="excard" data-slot="${slot}">${figHtml(id, 'sm')}<div class="exinfo"><b>${esc(EX[id].n[lang])}</b>` +
-          (n > 1 ? `<small>${T.level} ${l + 1}/${n}</small>` : '') + `</div><span class="chev">›</span></button>`;
+        h += `<button class="excard" data-slot="${slot}"><span class="num">${k + 1}</span>${figHtml(id, 'sm')}<div class="exinfo"><b>${esc(EX[id].n[lang])}</b>` +
+          `<small>${n > 1 ? `${T.level} ${l + 1}/${n} · ` : ''}40 sn × 4</small>` +
+          (n > 1 ? `<span class="lvdots">${SLOTS[slot].map((_, j) => `<i class="${j <= l ? 'on' : ''}"></i>`).join('')}</span>` : '') +
+          `</div><span class="chev">›</span></button>`;
       });
-      h += `<p class="hint">${T.tapTip} ${T.safety}</p><button class="startbtn" id="go">${T.start}</button>`;
+      h += `<p class="hint">${T.tapTip} ${T.extra}. ${T.safety}</p>`;
     }
-    h += `<div class="row"><button class="btn" id="hist">${T.history}</button></div>`;
     $('#view').innerHTML = h;
     mountFigs($('#view'));
+    $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
     $('#view').querySelectorAll('.excard').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
     const go = $('#go'); if (go) go.onclick = () => startSession(sel);
-    $('#hist').onclick = openHistory;
   }
 
-  function render() { renderNav(); renderView(); }
+  function renderProgress() {
+    const T = t();
+    const total = Object.values(log).filter(x => x && x.done).length;
+    const stats = [['🏋️', total, T.stTotal], ['🔥', streak(), T.stStreak], ['📅', `${weekDone()}/4`, T.stWeek], ['⏱', total * 20, T.stMin]];
+    const cells = [];
+    const t0 = new Date(), startD = new Date(t0); startD.setDate(t0.getDate() - todayIdx() - 7 * 5);
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(startD); d.setDate(startD.getDate() + i);
+      const k = dateKey(d);
+      cells.push(`<div class="${isDone(k) ? 'ok' : ''} ${k === dateKey(t0) ? 'now' : ''}">${d.getDate()}</div>`);
+    }
+    let h = `<div class="stats">${stats.map(([e, v, l]) => `<div class="stat"><span>${e}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+      <div class="card"><h3>${T.last6}</h3><div class="hist">${T.days.map(d => `<div class="hd">${d}</div>`).join('')}${cells.join('')}</div><small class="mut">${T.legend}</small></div>
+      <div class="card"><h3>${T.levels}</h3>`;
+    ['push', 'squat', 'bridge'].forEach(slot => {
+      const L = SLOTS[slot], l = Math.min(lv[slot] || 0, L.length - 1);
+      h += `<button class="lvrow" data-slot="${slot}">${figHtml(L[l], 'xs')}<span><b>${esc(EX[L[l]].n[lang])}</b><small>${T.level} ${l + 1}/${L.length}</small></span><span class="lvdots">${L.map((_, j) => `<i class="${j <= l ? 'on' : ''}"></i>`).join('')}</span></button>`;
+    });
+    h += `</div>`;
+    $('#view').innerHTML = h;
+    mountFigs($('#view'));
+    $('#view').querySelectorAll('.lvrow').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
+  }
+
+  function renderProfile() {
+    const T = t(), p = PROFILES[me];
+    $('#view').innerHTML = `<div class="card pcard"><button id="bigav" class="bigav">${avHtml(me)}<span class="pen">✏️</span></button><h2>${p.name}</h2><small class="mut">${T.weekPlan}</small></div>
+      <div class="card"><div class="setrow"><span>🌐 ${T.language}</span>${langPill()}</div>
+      <div class="setrow"><span>🔊 ${T.soundL}</span><button id="sndt" class="toggle ${sound ? 'on' : ''}"><i></i></button></div></div>
+      <button class="btn dng wide" id="lo">${T.logoutL}</button>`;
+    $('#bigav').onclick = () => openAvatar(me, renderApp);
+    $('#sndt').onclick = () => { sound = !sound; save('egz.sound.v1', sound); renderProfile(); };
+    $('#lo').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} tab = 'train'; showLogin(); };
+  }
 
   // ---------- sheets ----------
   const sheet = $('#sheet');
@@ -367,6 +438,7 @@
     const left = PL.paused ? Math.ceil(PL.rem / 1000) : Math.max(0, Math.ceil((PL.end - Date.now()) / 1000));
     $('#pTime').textContent = mmss(left);
     const s = PL.steps[PL.i];
+    if (s) { const ms = PL.paused ? PL.rem : Math.max(0, PL.end - Date.now()); $('#pRing').style.strokeDashoffset = (339.3 * (1 - ms / (s.sec * 1000))).toFixed(1); }
     const doneSec = PL.steps.slice(0, PL.i).reduce((a, x) => a + x.sec, 0) + (s ? s.sec - left : 0);
     $('#pProg').style.width = (doneSec / PL.total * 100).toFixed(1) + '%';
     $('#pLeft').textContent = mmss(Math.max(0, PL.total - doneSec));
@@ -429,6 +501,7 @@
   });
 
   // ---------- login ----------
+  let qInt = null;
   function showLogin() {
     const T = t();
     closeSheet();
@@ -436,9 +509,18 @@
     $('#app').classList.add('hidden');
     const L = $('#login');
     L.classList.remove('hidden');
-    L.innerHTML = `<div class="logintop">${langPill()}</div><h1>💪 Be Stronger</h1><p class="sub">${editMode ? T.pickEdit : T.pickProfile}</p><div class="profiles">` +
+    L.innerHTML = `<div class="blobs"><i></i><i></i><i></i></div><div class="logintop">${langPill()}</div>
+      <div class="brand"><span class="logo">💪</span><h1>BE <b>STRONGER</b></h1></div>
+      <div class="scene"><div class="spot"></div>${figHtml('squat', 'sfig', '--shirt:#ff7a3d')}${figHtml('jacks', 'sfig mid', '--shirt:#facc15')}${figHtml('pushup', 'sfig', '--shirt:#38bdf8')}</div>
+      <p class="quote" id="quote"></p>
+      <p class="sub">${editMode ? T.pickEdit : T.pickProfile}</p><div class="profiles">` +
       Object.entries(PROFILES).map(([id, p]) => `<button class="prof ${editMode ? 'ed' : ''}" data-id="${id}">${avHtml(id)}<b>${p.name}</b>${editMode ? '<i class="pen">✏️</i>' : ''}</button>`).join('') +
       `</div><button class="link" id="mng">${editMode ? T.done : T.editProfiles}</button><form id="pw" class="pw hidden" autocomplete="off"><label id="pwl"></label><input id="pwi" type="password" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="${T.pwPh}"><div id="pwe" class="err"></div><div class="row"><button type="button" class="btn" id="pwc">${T.back}</button><button class="btn pri" type="submit">${T.login}</button></div></form>`;
+    mountFigs(L);
+    let qi = Math.floor(Math.random() * T.quotes.length);
+    const q = $('#quote');
+    const showQ = () => { q.classList.remove('in'); setTimeout(() => { q.textContent = `“${T.quotes[qi++ % T.quotes.length]}”`; q.classList.add('in'); }, 250); };
+    clearInterval(qInt); showQ(); qInt = setInterval(() => { if (!document.body.contains(q)) return clearInterval(qInt); showQ(); }, 4500);
     $('#mng').onclick = () => { editMode = !editMode; showLogin(); };
     let pick = null;
     L.querySelectorAll('.prof').forEach(b => b.onclick = () => {
@@ -448,6 +530,7 @@
       $('#pw').classList.remove('hidden');
       $('#pwl').textContent = T.pwFor(PROFILES[pick].name);
       $('#pwe').textContent = ''; $('#pwi').value = ''; $('#pwi').focus();
+      setTimeout(() => $('#pw').scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
     });
     $('#pwc').onclick = () => { $('#pw').classList.add('hidden'); L.querySelectorAll('.prof').forEach(x => x.classList.remove('sel')); pick = null; };
     $('#pw').onsubmit = async e => {
@@ -455,7 +538,7 @@
       if (!pick) return;
       let ok = false;
       try { ok = (await sha($('#pwi').value.trim().toLowerCase())) === PROFILES[pick].hash; } catch {}
-      if (ok) { save(KEY_SESSION, pick); start(pick); }
+      if (ok) { clearInterval(qInt); save(KEY_SESSION, pick); start(pick); }
       else { $('#pwe').textContent = T.pwWrong; $('#pwi').value = ''; $('#pw').classList.remove('shake'); void $('#pw').offsetWidth; $('#pw').classList.add('shake'); }
     };
   }
@@ -469,9 +552,10 @@
     sel = todayIdx();
     $('#login').classList.add('hidden');
     $('#app').classList.remove('hidden');
+    tab = 'train';
     $('#who').onclick = () => openAvatar(id, renderApp);
-    $('#logout').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} showLogin(); };
     renderApp();
+    window.scrollTo(0, 0);
   }
 
   const saved = load(KEY_SESSION, null);
