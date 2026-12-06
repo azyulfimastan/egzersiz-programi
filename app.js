@@ -5,6 +5,13 @@
     ahmet: { name: 'Ahmet', sex: 'Erkek', birth: '1996-03-03', emoji: '🧔', hash: 'f0e264f5cba40e060332bcd1df862f98bcaae6e4749f288d28998624508fe0b1' },
     beata: { name: 'Beata', sex: 'Kadın', birth: '1995-01-29', emoji: '👩', hash: '618d663af0f1ec88a5a19defa65a2f80d06582a832510b12f475d80870bdb3ab' }
   };
+  const AVATARS = ['🦁','🦊','🐼','🐯','🐻','🦅','🐺','🦄','🐲','🔥','⚡','🚀','🌸','🌟','🏆','🎯','🥊','🏋️','🧘','🏃','🚴','💎','🌈','🦋'];
+  const COLORS = ['#ef4444','#f59e0b','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#14b8a6'];
+  const DEF_AV = { ahmet: '🦁', beata: '🦊' };
+  const getAv = id => load(`egz.${id}.avatar`, DEF_AV[id]);
+  const avBg = e => COLORS[Math.max(0, AVATARS.indexOf(e)) % COLORS.length];
+  const avHtml = (id, cls = '') => { const e = getAv(id); return `<span class="av ${cls}" style="background:${avBg(e)}">${e}</span>`; };
+  let editMode = false;
   const KEY_SESSION = 'egz.session.v1';
   let me = null, KEY_PLAN = '', KEY_LOG = '';
   const ageOf = b => { const d = new Date(b), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
@@ -176,6 +183,16 @@
     sheet.classList.remove('hidden');
   }
 
+  function openAvatar(id, after) {
+    const cur = getAv(id);
+    sheet.innerHTML = `<div><h2>${PROFILES[id].name} için ikon seç</h2><div class="avgrid">` +
+      AVATARS.map(e => `<button class="av pick ${e === cur ? 'cur' : ''}" data-e="${e}" style="background:${avBg(e)}">${e}</button>`).join('') +
+      `</div><div class="row"><button class="btn" id="avc">Kapat</button></div></div>`;
+    sheet.querySelectorAll('.pick').forEach(b => b.onclick = () => { save(`egz.${id}.avatar`, b.dataset.e); closeSheet(); after && after(); });
+    $('#avc').onclick = closeSheet;
+    sheet.classList.remove('hidden');
+  }
+
   // ---- login ----
   function showLogin() {
     clearInterval(tInt); $('#timer').classList.add('hidden'); closeSheet();
@@ -183,11 +200,13 @@
     $('#app').classList.add('hidden');
     const L = $('#login');
     L.classList.remove('hidden');
-    L.innerHTML = `<h1>💪 Be Stronger</h1><p class="sub">Profilini seç</p><div class="profiles">` +
-      Object.entries(PROFILES).map(([id, p]) => `<button class="prof" data-id="${id}"><b>${p.name}</b></button>`).join('') +
-      `</div><form id="pw" class="pw hidden" autocomplete="off"><label id="pwl"></label><input id="pwi" type="password" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="Şifre"><div id="pwe" class="err"></div><div class="row"><button type="button" class="btn" id="pwc">Geri</button><button class="btn pri" type="submit">Giriş</button></div></form>`;
+    L.innerHTML = `<h1>💪 Be Stronger</h1><p class="sub">${editMode ? 'Düzenlemek istediğin profili seç' : 'Profilini seç'}</p><div class="profiles">` +
+      Object.entries(PROFILES).map(([id, p]) => `<button class="prof ${editMode ? 'ed' : ''}" data-id="${id}">${avHtml(id)}<b>${p.name}</b>${editMode ? '<i class="pen">✏️</i>' : ''}</button>`).join('') +
+      `</div><button class="link" id="mng">${editMode ? 'Bitti' : '✏️ Profilleri düzenle'}</button><form id="pw" class="pw hidden" autocomplete="off"><label id="pwl"></label><input id="pwi" type="password" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="Şifre"><div id="pwe" class="err"></div><div class="row"><button type="button" class="btn" id="pwc">Geri</button><button class="btn pri" type="submit">Giriş</button></div></form>`;
+    $('#mng').onclick = () => { editMode = !editMode; showLogin(); };
     let pick = null;
     L.querySelectorAll('.prof').forEach(b => b.onclick = () => {
+      if (editMode) { openAvatar(b.dataset.id, showLogin); return; }
       pick = b.dataset.id;
       L.querySelectorAll('.prof').forEach(x => x.classList.toggle('sel', x === b));
       $('#pw').classList.remove('hidden');
@@ -215,7 +234,8 @@
     $('#login').classList.add('hidden');
     $('#app').classList.remove('hidden');
     const p = PROFILES[id];
-    $('#who').textContent = p.name;
+    $('#who').innerHTML = `${avHtml(id, 'sm')}<span>${p.name}</span>`;
+    $('#who').onclick = () => openAvatar(id, () => { $('#who').innerHTML = `${avHtml(id, 'sm')}<span>${p.name}</span>`; });
     $('#logout').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} showLogin(); };
     render();
   }

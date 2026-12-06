@@ -63,3 +63,14 @@ main{padding:8px 14px}
 .err{color:#f87171;font-size:14px;min-height:20px;margin-top:6px}
 .shake{animation:sh .3s}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:18px;width:84px;height:84px;font-size:46px;line-height:1;border:0}
+.av.sm{width:34px;height:34px;font-size:20px;border-radius:10px}
+.prof{position:relative;padding:26px 8px 20px!important;gap:12px!important}
+.prof .av{box-shadow:0 4px 14px #0006}
+.prof.ed .av{opacity:.75}
+.pen{position:absolute;top:8px;right:10px;font-style:normal;font-size:16px;background:#0f172acc;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.link{margin:18px auto 0;background:none;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:10px 18px;font-size:14px;font-weight:600}
+.who{flex-direction:row!important;align-items:center;gap:10px;background:none;border:0;color:var(--text);padding:0;font-size:20px;font-weight:800;font-family:inherit}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;justify-items:center;margin:8px 0 14px}
+.av.pick{width:70px;height:70px;font-size:38px;cursor:pointer;border:3px solid transparent}
+.av.pick.cur{border-color:#fff}
