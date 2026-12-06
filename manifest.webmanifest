@@ -1,7 +1,7 @@
 {
-  "name": "Egzersiz Programı",
-  "short_name": "Egzersiz",
-  "description": "Haftalık antrenman planı ve takip",
+  "name": "Be Stronger",
+  "short_name": "Be Stronger",
+  "description": "Be Stronger – haftalık antrenman planı ve takip",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

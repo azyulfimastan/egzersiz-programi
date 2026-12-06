@@ -183,7 +183,7 @@
     $('#app').classList.add('hidden');
     const L = $('#login');
     L.classList.remove('hidden');
-    L.innerHTML = `<h1>💪 Egzersiz</h1><p class="sub">Profilini seç</p><div class="profiles">` +
+    L.innerHTML = `<h1>💪 Be Stronger</h1><p class="sub">Profilini seç</p><div class="profiles">` +
       Object.entries(PROFILES).map(([id, p]) => `<button class="prof" data-id="${id}"><span>${p.emoji}</span><b>${p.name}</b><small>${p.sex} · ${ageOf(p.birth)} yaş</small></button>`).join('') +
       `</div><form id="pw" class="pw hidden" autocomplete="off"><label id="pwl"></label><input id="pwi" type="password" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="Şifre"><div id="pwe" class="err"></div><div class="row"><button type="button" class="btn" id="pwc">Geri</button><button class="btn pri" type="submit">Giriş</button></div></form>`;
     let pick = null;
