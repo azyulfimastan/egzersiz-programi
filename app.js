@@ -140,7 +140,8 @@
   // photos: Pexels (free license) — loaded from the Pexels image CDN
   const PX = (id, w = 900) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
   const DAY_PHOTO = ['4162491', '8032754', null, '6389889', null, '4662340', null];
-  const REST_PHOTO = '9004779';
+  const DAY_POS = ['center 45%', 'center 78%', null, 'center 62%', null, 'center 55%', null];
+  const REST_PHOTO = '9004779', REST_POS = 'center 92%';
   const LOGIN_PHOTOS = ['14139779', '13219899', '6389889', '4162491'];
 
   // ---------- profiles ----------
@@ -249,11 +250,11 @@
     if (!D) {
       let n = 1; while (!PROG[(sel + n) % 7] && n < 7) n++;
       const ni = (sel + n) % 7;
-      h += `<div class="hero rest" style="--ph:url('${PX(REST_PHOTO)}')"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
+      h += `<div class="hero rest" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
         <span class="chip">${esc(T.nextTrain(T.daysFull[ni], PROG[ni].title[lang]))}</span></div></div>`;
     } else {
       const done = isDone(dateOfIdx(sel));
-      h += `<div class="hero ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[sel])}')"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
+      h += `<div class="hero ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[sel])}');--pp:${DAY_POS[sel]}"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
         <div class="chips">${T.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
         ${done ? `<div class="donebadge">${T.completed}</div>` : ''}
         <button class="startbtn" id="go">▶ ${T.go}</button></div>`;
