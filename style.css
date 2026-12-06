@@ -74,3 +74,10 @@ main{padding:8px 14px}
 .avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;justify-items:center;margin:8px 0 14px}
 .av.pick{width:70px;height:70px;font-size:38px;cursor:pointer;border:3px solid transparent}
 .av.pick.cur{border-color:#fff}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:var(--card);color:var(--mut);padding:6px 9px;font-size:12px;font-weight:700;font-family:inherit}
+.lang button.on{background:var(--acc2);color:#04293a}
+.logintop{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px}
+.login{position:relative}
+.hr{gap:8px!important}
+.streak:empty{display:none}
