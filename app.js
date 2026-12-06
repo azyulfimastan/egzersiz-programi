@@ -1,8 +1,17 @@
 (() => {
   const DAYS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
   const DAY_FULL = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
-  const KEY_PLAN = 'egz.plan.v1';
-  const KEY_LOG = 'egz.log.v1';
+  const PROFILES = {
+    ahmet: { name: 'Ahmet', sex: 'Erkek', birth: '1996-03-03', emoji: '🧔', hash: 'f0e264f5cba40e060332bcd1df862f98bcaae6e4749f288d28998624508fe0b1' },
+    beata: { name: 'Beata', sex: 'Kadın', birth: '1995-01-29', emoji: '👩', hash: '618d663af0f1ec88a5a19defa65a2f80d06582a832510b12f475d80870bdb3ab' }
+  };
+  const KEY_SESSION = 'egz.session.v1';
+  let me = null, KEY_PLAN = '', KEY_LOG = '';
+  const ageOf = b => { const d = new Date(b), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
+  async function sha(s) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
 
   // name, sets, reps (text), rest seconds
   const DEFAULT_PLAN = [
@@ -19,8 +28,8 @@
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-  let plan = load(KEY_PLAN, DEFAULT_PLAN);
-  let log = load(KEY_LOG, {}); // { 'YYYY-MM-DD': { 'exIndex': setsDone } }
+  let plan = DEFAULT_PLAN;
+  let log = {}; // { 'YYYY-MM-DD': { 'exIndex': setsDone } }
   const todayIdx = () => (new Date().getDay() + 6) % 7;
   let sel = todayIdx();
 
@@ -167,8 +176,53 @@
     sheet.classList.remove('hidden');
   }
 
-  render();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+  // ---- login ----
+  function showLogin() {
+    clearInterval(tInt); $('#timer').classList.add('hidden'); closeSheet();
+    me = null;
+    $('#app').classList.add('hidden');
+    const L = $('#login');
+    L.classList.remove('hidden');
+    L.innerHTML = `<h1>💪 Egzersiz</h1><p class="sub">Profilini seç</p><div class="profiles">` +
+      Object.entries(PROFILES).map(([id, p]) => `<button class="prof" data-id="${id}"><span>${p.emoji}</span><b>${p.name}</b><small>${p.sex} · ${ageOf(p.birth)} yaş</small></button>`).join('') +
+      `</div><form id="pw" class="pw hidden" autocomplete="off"><label id="pwl"></label><input id="pwi" type="password" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="Şifre"><div id="pwe" class="err"></div><div class="row"><button type="button" class="btn" id="pwc">Geri</button><button class="btn pri" type="submit">Giriş</button></div></form>`;
+    let pick = null;
+    L.querySelectorAll('.prof').forEach(b => b.onclick = () => {
+      pick = b.dataset.id;
+      L.querySelectorAll('.prof').forEach(x => x.classList.toggle('sel', x === b));
+      $('#pw').classList.remove('hidden');
+      $('#pwl').textContent = `${PROFILES[pick].name} için şifre`;
+      $('#pwe').textContent = ''; $('#pwi').value = ''; $('#pwi').focus();
+    });
+    $('#pwc').onclick = () => { $('#pw').classList.add('hidden'); L.querySelectorAll('.prof').forEach(x => x.classList.remove('sel')); pick = null; };
+    $('#pw').onsubmit = async e => {
+      e.preventDefault();
+      if (!pick) return;
+      let ok = false;
+      try { ok = (await sha($('#pwi').value.trim().toLowerCase())) === PROFILES[pick].hash; } catch {}
+      if (ok) { save(KEY_SESSION, pick); start(pick); }
+      else { $('#pwe').textContent = 'Şifre yanlış'; $('#pwi').value = ''; $('#pw').classList.remove('shake'); void $('#pw').offsetWidth; $('#pw').classList.add('shake'); }
+    };
+  }
+
+  function start(id) {
+    me = id;
+    KEY_PLAN = `egz.${id}.plan.v1`;
+    KEY_LOG = `egz.${id}.log.v1`;
+    plan = load(KEY_PLAN, JSON.parse(JSON.stringify(DEFAULT_PLAN)));
+    log = load(KEY_LOG, {});
+    sel = todayIdx();
+    $('#login').classList.add('hidden');
+    $('#app').classList.remove('hidden');
+    const p = PROFILES[id];
+    $('#who').innerHTML = `<span>${p.emoji} ${p.name}</span><small>${ageOf(p.birth)} yaş</small>`;
+    $('#logout').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} showLogin(); };
+    render();
+  }
+
+  const saved = load(KEY_SESSION, null);
+  if (saved && PROFILES[saved]) start(saved); else showLogin();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && me) render(); });
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

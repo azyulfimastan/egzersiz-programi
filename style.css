@@ -44,3 +44,22 @@ main{padding:8px 14px}
 .hist{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
 .hist div{aspect-ratio:1;border-radius:8px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut)}
 .hist .ok{background:var(--acc);color:#052e16;font-weight:700}
+.who{display:flex;flex-direction:column;font-size:20px;font-weight:800;line-height:1.15}
+.who small{font-size:12px;color:var(--mut);font-weight:600}
+.hr{display:flex;align-items:center;gap:10px}
+.out{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600}
+.login{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;padding:18vh 18px calc(24px + env(safe-area-inset-bottom));text-align:center}
+.login h1{font-size:28px;margin-bottom:4px}
+.sub{color:var(--mut);margin:0 0 20px}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prof{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 8px;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px}
+.prof span{font-size:44px}
+.prof b{font-size:20px}
+.prof small{color:var(--mut);font-size:12px}
+.prof.sel{border-color:var(--acc2);background:#0c4a6e55}
+.pw{margin-top:18px}
+.pw label{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.pw input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;text-align:center}
+.err{color:#f87171;font-size:14px;min-height:20px;margin-top:6px}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}

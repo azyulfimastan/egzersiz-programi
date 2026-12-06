@@ -15,21 +15,28 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>💪 Egzersiz</h1>
-  <div id="streak" class="streak"></div>
-</header>
+<div id="login" class="login hidden"></div>
 
-<nav id="days"></nav>
+<div id="app" class="hidden">
+  <header>
+    <div id="who" class="who"></div>
+    <div class="hr">
+      <div id="streak" class="streak"></div>
+      <button id="logout" class="out" aria-label="Çıkış">Çıkış</button>
+    </div>
+  </header>
 
-<main id="view"></main>
+  <nav id="days"></nav>
 
-<div id="timer" class="timer hidden">
-  <span id="timerText">00:00</span>
-  <button id="timerStop" aria-label="Kapat">✕</button>
+  <main id="view"></main>
+
+  <div id="timer" class="timer hidden">
+    <span id="timerText">00:00</span>
+    <button id="timerStop" aria-label="Kapat">✕</button>
+  </div>
+
+  <div id="sheet" class="sheet hidden"></div>
 </div>
-
-<div id="sheet" class="sheet hidden"></div>
 
 <script src="app.js"></script>
 </body>
