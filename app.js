@@ -29,6 +29,14 @@
       prep: 'Hazırlan', warm: 'Isınma', cool: 'Esneme', round: (r, n) => `Tur ${r}/${n}`, rest: 'Dinlen', next: 'Sıradaki',
       quit: 'Antrenman bitsin mi? Kaydedilmeyecek.', finTitle: 'Tebrikler!', finText: '20 dakikalık antrenman tamamlandı.',
       sayDone: 'Tebrikler, antrenman bitti', weekPlan: 'Haftalık plan: Pzt, Sal, Per, Cmt',
+      fbQ: 'Bugünkü antrenman nasıldı?', fb: { h: 'Zor 😅', g: 'İyi 🙂', e: 'Kolay 😎' }, fbThanks: 'Kaydedildi ✓',
+      upTitle: '📈 Seviye atlama zamanı!', upText: (a, b) => `Son 2 antrenman kolay geldi: ${a} → ${b}`,
+      downTitle: '🫶 Biraz hafifletelim mi?', downText: (a, b) => `Son 2 antrenman zor geldi: ${a} → ${b}`,
+      apply: 'Değiştir', later: 'Sonra',
+      bodyT: 'Vücut ölçüleri', addM: '+ Ölçü ekle', mW: 'Kilo', mWaist: 'Bel', mArm: 'Kol', noData: 'Henüz ölçü yok',
+      mTip: 'Haftada bir, sabah aç karnına ölç. Kolu en kalın yerinden, beli göbek hizasından ölç.', save: 'Kaydet', cancel: 'İptal', since: 'başlangıçtan beri',
+      remT: '⏰ Hatırlatma', remText: 'Pzt, Sal, Per ve Cmt günleri bu saatte telefon takvimine hatırlatma eklenir.', remBtn: '📅 Takvime ekle',
+      cloudT: '☁️ Bulut yedeği', cloudOk: x => `Açık · son yedek ${x}`, cloudWait: 'Yedekleniyor…', cloudErr: 'Bağlantı yok, sonra tekrar denenecek', cloudNeed: 'Açmak için çıkış yapıp tekrar giriş yap', syncNow: 'Şimdi yedekle',
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: d => `Bu hafta ${d}/4`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -54,6 +62,14 @@
       prep: 'Przygotuj się', warm: 'Rozgrzewka', cool: 'Rozciąganie', round: (r, n) => `Runda ${r}/${n}`, rest: 'Odpoczynek', next: 'Następne',
       quit: 'Zakończyć trening? Nie zostanie zapisany.', finTitle: 'Brawo!', finText: '20-minutowy trening ukończony.',
       sayDone: 'Brawo, trening skończony', weekPlan: 'Plan tygodnia: Pon, Wt, Czw, Sob',
+      fbQ: 'Jak poszedł dzisiejszy trening?', fb: { h: 'Ciężki 😅', g: 'Dobry 🙂', e: 'Łatwy 😎' }, fbThanks: 'Zapisano ✓',
+      upTitle: '📈 Czas na wyższy poziom!', upText: (a, b) => `Ostatnie 2 treningi były łatwe: ${a} → ${b}`,
+      downTitle: '🫶 Może trochę lżej?', downText: (a, b) => `Ostatnie 2 treningi były ciężkie: ${a} → ${b}`,
+      apply: 'Zmień', later: 'Później',
+      bodyT: 'Pomiary ciała', addM: '+ Dodaj pomiar', mW: 'Waga', mWaist: 'Talia', mArm: 'Ramię', noData: 'Brak pomiarów',
+      mTip: 'Mierz raz w tygodniu, rano na czczo. Ramię w najszerszym miejscu, talię na wysokości pępka.', save: 'Zapisz', cancel: 'Anuluj', since: 'od początku',
+      remT: '⏰ Przypomnienie', remText: 'Przypomnienie w kalendarzu telefonu w pon, wt, czw i sob o tej godzinie.', remBtn: '📅 Dodaj do kalendarza',
+      cloudT: '☁️ Kopia w chmurze', cloudOk: x => `Włączona · ostatnio ${x}`, cloudWait: 'Zapisywanie…', cloudErr: 'Brak połączenia, spróbuję później', cloudNeed: 'Aby włączyć, wyloguj się i zaloguj ponownie', syncNow: 'Zapisz teraz',
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: d => `W tym tygodniu ${d}/4`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -146,8 +162,8 @@
 
   // ---------- profiles ----------
   const PROFILES = {
-    ahmet: { name: 'Ahmet', hash: 'f0e264f5cba40e060332bcd1df862f98bcaae6e4749f288d28998624508fe0b1', lv: { push: 1 } },
-    beata: { name: 'Beata', hash: '618d663af0f1ec88a5a19defa65a2f80d06582a832510b12f475d80870bdb3ab', lv: { push: 0 } }
+    ahmet: { name: 'Ahmet', hash: 'f0e264f5cba40e060332bcd1df862f98bcaae6e4749f288d28998624508fe0b1', lv: { push: 1 }, w: 70, h: 170 },
+    beata: { name: 'Beata', hash: '618d663af0f1ec88a5a19defa65a2f80d06582a832510b12f475d80870bdb3ab', lv: { push: 0 }, w: 68, h: 165 }
   };
   const AVATARS = ['🦁','🦊','🐼','🐯','🐻','🦅','🐺','🦄','🐲','🔥','⚡','🚀','🌸','🌟','🏆','🎯','🥊','🏋️','🧘','🏃','🚴','💎','🌈','🦋'];
   const COLORS = ['#ef4444','#f59e0b','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#14b8a6'];
@@ -157,7 +173,8 @@
   const avHtml = (id, cls = '') => { const e = getAv(id); return `<span class="av ${cls}" style="background:${avBg(e)}">${e}</span>`; };
   let editMode = false;
   const KEY_SESSION = 'egz.session.v1';
-  let me = null, KEY_LOG = '', KEY_LV = '';
+  let me = null, KEY_LOG = '', KEY_LV = '', KEY_BODY = '', KEY_META = '';
+  let body = [], meta = {}, bodyM = 'w';
   async function sha(s) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
     return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -185,6 +202,81 @@
     }
     return n;
   }
+
+  // ---------- persistence + cloud backup ----------
+  const pwOf = id => load(`egz.${id}.pw`, null);
+  let syncSt = 'off', pushT = null;
+  function persist() {
+    save(KEY_LOG, log); save(KEY_LV, lv); save(KEY_BODY, body); save(KEY_META, meta);
+    schedulePush();
+  }
+  const bundle = () => ({ v: 1, log, lv, body, meta, avatar: getAv(me) });
+  function merge(d) {
+    if (!d || !d.v) return;
+    Object.entries(d.log || {}).forEach(([k, e]) => {
+      if (!log[k]) log[k] = e;
+      else if (!log[k].fb && e && e.fb) log[k].fb = e.fb;
+    });
+    const map = {}; (d.body || []).forEach(x => map[x.d] = x);
+    (d.body && d.body.length ? body.filter(x => !x.seed) : body).forEach(x => map[x.d] = Object.assign({}, map[x.d], x));
+    body = Object.values(map).sort((a, b) => a.d.localeCompare(b.d));
+    const rm = d.meta || {};
+    if ((rm.lvT || 0) > (meta.lvT || 0)) { lv = Object.assign({}, PROFILES[me].lv, d.lv); meta.lvT = rm.lvT; }
+    if ((rm.avT || 0) > (meta.avT || 0) && d.avatar) { save(`egz.${me}.avatar`, d.avatar); meta.avT = rm.avT; }
+  }
+  async function pull() {
+    const who = me, pw = pwOf(who);
+    if (!pw) { syncSt = 'off'; return; }
+    try {
+      const r = await fetch(`/api/sync?p=${who}`, { headers: { 'x-pw': pw }, cache: 'no-store' });
+      if (!r.ok) throw 0;
+      const d = await r.json();
+      if (me !== who) return;
+      merge(d);
+      save(KEY_LOG, log); save(KEY_LV, lv); save(KEY_BODY, body); save(KEY_META, meta);
+      if (!PL.int) renderApp();
+      push();
+    } catch { syncSt = 'err'; paintSync(); }
+  }
+  function schedulePush() { clearTimeout(pushT); pushT = setTimeout(push, 1200); }
+  async function push() {
+    const who = me, pw = pwOf(who);
+    if (!who || !pw) return;
+    syncSt = 'wait'; paintSync();
+    try {
+      const r = await fetch(`/api/sync?p=${who}`, { method: 'PUT', headers: { 'x-pw': pw, 'Content-Type': 'application/json' }, body: JSON.stringify(bundle()) });
+      if (!r.ok) throw 0;
+      save(`egz.${who}.synct`, Date.now()); syncSt = 'ok';
+    } catch { syncSt = 'err'; }
+    paintSync();
+  }
+  function syncText() {
+    const T = t();
+    if (!pwOf(me)) return T.cloudNeed;
+    if (syncSt === 'wait') return T.cloudWait;
+    if (syncSt === 'err') return T.cloudErr;
+    const ts = load(`egz.${me}.synct`, 0);
+    return ts ? T.cloudOk(new Date(ts).toLocaleString(lang === 'pl' ? 'pl-PL' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) : T.cloudWait;
+  }
+  function paintSync() { const el = $('#syncst'); if (el) { el.textContent = syncText(); el.className = 'syncst ' + syncSt; } }
+  window.addEventListener('online', () => { if (me) push(); });
+
+  // ---------- level advice ----------
+  const dismissed = () => load(`egz.${me}.dism`, []);
+  function levelAdvice(slot) {
+    const L = SLOTS[slot];
+    if (L.length < 2) return null;
+    const cur = Math.min(lv[slot] || 0, L.length - 1);
+    const ent = Object.keys(log).sort().reverse().map(k => [k, log[k]])
+      .filter(([, e]) => e && e.fb && e.slots && e.slots[slot] === cur).slice(0, 2);
+    if (ent.length < 2) return null;
+    const key = `${slot}:${cur}:${ent[0][0]}`;
+    if (dismissed().includes(key)) return null;
+    if (ent.every(([, e]) => e.fb === 'e') && cur < L.length - 1) return { slot, to: cur + 1, cur, key };
+    if (ent.every(([, e]) => e.fb === 'h') && cur > 0) return { slot, to: cur - 1, cur, key };
+    return null;
+  }
+  function setLevel(slot, i) { lv[slot] = i; meta.lvT = Date.now(); persist(); }
 
   // ---------- figures ----------
   function mountFigs(root) {
@@ -246,6 +338,13 @@
   function renderTrain() {
     const T = t(), D = PROG[sel];
     let h = weekStrip();
+    if (D) {
+      [...new Set(D.slots)].map(levelAdvice).filter(Boolean).forEach(a => {
+        const L = SLOTS[a.slot], up = a.to > a.cur;
+        h += `<div class="advice ${up ? 'up' : 'down'}"><b>${up ? T.upTitle : T.downTitle}</b><p>${esc((up ? T.upText : T.downText)(EX[L[a.cur]].n[lang], EX[L[a.to]].n[lang]))}</p>
+          <div class="row"><button class="btn" data-later="${a.key}">${T.later}</button><button class="btn pri" data-apply="${a.slot}" data-to="${a.to}">${T.apply}</button></div></div>`;
+      });
+    }
     const label = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase();
     if (!D) {
       let n = 1; while (!PROG[(sel + n) % 7] && n < 7) n++;
@@ -273,6 +372,8 @@
     $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
     $('#view').querySelectorAll('.excard').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
     const go = $('#go'); if (go) go.onclick = () => startSession(sel);
+    $('#view').querySelectorAll('[data-apply]').forEach(b => b.onclick = () => { setLevel(b.dataset.apply, +b.dataset.to); render(); });
+    $('#view').querySelectorAll('[data-later]').forEach(b => b.onclick = () => { save(`egz.${me}.dism`, [...dismissed(), b.dataset.later].slice(-50)); render(); });
   }
 
   function renderProgress() {
@@ -287,6 +388,7 @@
       cells.push(`<div class="${isDone(k) ? 'ok' : ''} ${k === dateKey(t0) ? 'now' : ''}">${d.getDate()}</div>`);
     }
     let h = `<div class="stats">${stats.map(([e, v, l]) => `<div class="stat"><span>${e}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+      ${bodyCard()}
       <div class="card"><h3>${T.last6}</h3><div class="hist">${T.days.map(d => `<div class="hd">${d}</div>`).join('')}${cells.join('')}</div><small class="mut">${T.legend}</small></div>
       <div class="card"><h3>${T.levels}</h3>`;
     ['push', 'squat', 'bridge'].forEach(slot => {
@@ -297,16 +399,67 @@
     $('#view').innerHTML = h;
     mountFigs($('#view'));
     $('#view').querySelectorAll('.lvrow').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
+    $('#view').querySelectorAll('.mchip').forEach(b => b.onclick = () => { bodyM = b.dataset.m; renderProgress(); });
+    $('#addm').onclick = openBody;
+  }
+
+  const MET = [['w', 'mW', 'kg'], ['waist', 'mWaist', 'cm'], ['arm', 'mArm', 'cm']];
+  const fmt = v => (Math.round(v * 10) / 10).toLocaleString(lang === 'pl' ? 'pl-PL' : 'tr-TR');
+  function bodyCard() {
+    const T = t();
+    let h = `<div class="card"><div class="ctop"><h3>${T.bodyT}</h3><button class="btn pri sm" id="addm">${T.addM}</button></div><div class="mvals">`;
+    MET.forEach(([k, lab, u]) => {
+      const pts = body.filter(x => x[k] != null);
+      const last = pts[pts.length - 1], first = pts[0];
+      const dlt = last && first && pts.length > 1 ? last[k] - first[k] : null;
+      h += `<button class="mchip ${bodyM === k ? 'on' : ''}" data-m="${k}"><small>${T[lab]}</small><b>${last ? fmt(last[k]) : '–'}<i>${last ? u : ''}</i></b>` +
+        `<span class="${dlt == null || dlt === 0 ? '' : (dlt > 0) === (k === 'arm') ? 'good' : 'bad'}">${dlt == null ? '&nbsp;' : (dlt > 0 ? '+' : '') + fmt(dlt)}</span></button>`;
+    });
+    h += `</div>${chart(bodyM)}<small class="mut">${T.mTip}</small></div>`;
+    return h;
+  }
+  function chart(k) {
+    const T = t();
+    const pts = body.filter(x => x[k] != null);
+    if (pts.length < 2) return `<div class="chart empty">${pts.length ? `${fmt(pts[0][k])} · ${pts[0].d}` : T.noData}</div>`;
+    const W = 320, H = 120, P = 14;
+    const vs = pts.map(x => x[k]), mn = Math.min(...vs), mx = Math.max(...vs), rg = mx - mn || 1;
+    const xy = pts.map((x, i) => [P + i * (W - 2 * P) / (pts.length - 1), H - P - (x[k] - mn) / rg * (H - 2 * P)]);
+    const line = xy.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+    const area = `${P},${H - P} ${line} ${W - P},${H - P}`;
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f1c" stop-opacity=".45"/><stop offset="1" stop-color="#ff9f1c" stop-opacity="0"/></linearGradient></defs>` +
+      `<polygon points="${area}" fill="url(#cg)"/><polyline points="${line}" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
+      xy.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#fff"/>`).join('') +
+      `<text x="${P}" y="11" class="cl">${fmt(mx)}</text><text x="${P}" y="${H - 2}" class="cl">${fmt(mn)}</text><text x="${W - P}" y="${H - 2}" class="cl" text-anchor="end">${pts[pts.length - 1].d.slice(5).split('-').reverse().join('.')}</text></svg>`;
+  }
+  function openBody() {
+    const T = t(), last = body[body.length - 1] || {};
+    sheet.innerHTML = `<div><h2>${T.bodyT}</h2><p class="mut">${T.mTip}</p><div class="mform">` +
+      MET.map(([k, lab, u]) => `<label><span>${T[lab]} (${u})</span><input id="m_${k}" type="number" inputmode="decimal" step="0.1" min="0" value="${last[k] != null ? last[k] : ''}"></label>`).join('') +
+      `</div><div class="row"><button class="btn" id="mc">${T.cancel}</button><button class="btn pri" id="ms">${T.save}</button></div></div>`;
+    sheet.classList.remove('hidden');
+    $('#mc').onclick = closeSheet;
+    $('#ms').onclick = () => {
+      const e = { d: dateKey(new Date()) };
+      MET.forEach(([k]) => { const v = parseFloat(String($('#m_' + k).value).replace(',', '.')); if (v > 0 && v < 500) e[k] = v; });
+      if (Object.keys(e).length < 2) return;
+      body = body.filter(x => x.d !== e.d).concat(e).sort((a, b) => a.d.localeCompare(b.d));
+      persist(); closeSheet(); renderProgress();
+    };
   }
 
   function renderProfile() {
     const T = t(), p = PROFILES[me];
-    $('#view').innerHTML = `<div class="card pcard"><button id="bigav" class="bigav">${avHtml(me)}<span class="pen">✏️</span></button><h2>${p.name}</h2><small class="mut">${T.weekPlan}</small></div>
+    $('#view').innerHTML = `<div class="card pcard"><button id="bigav" class="bigav">${avHtml(me)}<span class="pen">✏️</span></button><h2>${p.name}</h2><small class="mut">${p.h} cm${body.length && body[body.length - 1].w ? ` · ${fmt(body[body.length - 1].w)} kg` : ''} · ${T.weekPlan}</small></div>
       <div class="card"><div class="setrow"><span>🌐 ${T.language}</span>${langPill()}</div>
       <div class="setrow"><span>🔊 ${T.soundL}</span><button id="sndt" class="toggle ${sound ? 'on' : ''}"><i></i></button></div></div>
+      <div class="card"><h3>${T.remT}</h3><p class="mut sm">${T.remText}</p><div class="remrow"><input id="remt" type="time" value="${load('egz.rem.time', '18:00')}"><button class="btn pri" id="rema">${T.remBtn}</button></div></div>
+      <div class="card"><h3>${T.cloudT}</h3><div class="remrow"><span id="syncst" class="syncst ${syncSt}">${syncText()}</span>${pwOf(me) ? `<button class="btn sm" id="syncn">${T.syncNow}</button>` : ''}</div></div>
       <button class="btn dng wide" id="lo">${T.logoutL}</button><p class="credit">Photos: Pexels</p>`;
     $('#bigav').onclick = () => openAvatar(me, renderApp);
     $('#sndt').onclick = () => { sound = !sound; save('egz.sound.v1', sound); renderProfile(); };
+    $('#rema').onclick = () => { const v = $('#remt').value || '18:00'; save('egz.rem.time', v); const u = `/api/ics?t=${encodeURIComponent(v)}&l=${lang}`; const w = window.open(u, '_blank'); if (!w) location.href = u; };
+    const sn = $('#syncn'); if (sn) sn.onclick = push;
     $('#lo').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} tab = 'train'; showLogin(); };
   }
 
@@ -328,7 +481,7 @@
       h += `<div class="row"><button class="btn" id="exc">${T.close}</button></div></div>`;
       sheet.innerHTML = h;
       mountFigs(sheet);
-      sheet.querySelectorAll('.lvl').forEach(b => b.onclick = () => { lv[slot] = +b.dataset.i; save(KEY_LV, lv); paint(); render(); });
+      sheet.querySelectorAll('.lvl').forEach(b => b.onclick = () => { setLevel(slot, +b.dataset.i); paint(); render(); });
       $('#exc').onclick = closeSheet;
     };
     paint(); sheet.classList.remove('hidden');
@@ -356,7 +509,7 @@
     sheet.innerHTML = `<div><h2>${esc(T.iconFor(PROFILES[id].name))}</h2><div class="avgrid">` +
       AVATARS.map(e => `<button class="av pick ${e === cur ? 'cur' : ''}" data-e="${e}" style="background:${avBg(e)}">${e}</button>`).join('') +
       `</div><div class="row"><button class="btn" id="avc">${T.close}</button></div></div>`;
-    sheet.querySelectorAll('.pick').forEach(b => b.onclick = () => { save(`egz.${id}.avatar`, b.dataset.e); closeSheet(); after && after(); });
+    sheet.querySelectorAll('.pick').forEach(b => b.onclick = () => { save(`egz.${id}.avatar`, b.dataset.e); if (id === me) { meta.avT = Date.now(); persist(); } closeSheet(); after && after(); });
     $('#avc').onclick = closeSheet;
     sheet.classList.remove('hidden');
   }
@@ -485,8 +638,17 @@
   function finish() {
     clearInterval(PL.int); PL.int = null;
     const T = t();
-    log[dateKey(new Date())] = { done: true, day: PL.day };
-    save(KEY_LOG, log);
+    const tk = dateKey(new Date());
+    const slots = {}; PROG[PL.day].slots.forEach(s => slots[s] = Math.min(lv[s] || 0, SLOTS[s].length - 1));
+    log[tk] = { done: true, day: PL.day, slots };
+    persist();
+    $('#pFbQ').textContent = T.fbQ;
+    $('#pFb').innerHTML = ['h', 'g', 'e'].map(f => `<button data-f="${f}">${T.fb[f]}</button>`).join('');
+    $('#pFb').querySelectorAll('button').forEach(b => b.onclick = () => {
+      log[tk].fb = b.dataset.f; persist();
+      $('#pFb').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      $('#pFbQ').textContent = T.fbThanks;
+    });
     beep(990, 200); setTimeout(() => beep(1320, 350), 220);
     say(T.sayDone);
     $('#player').className = 'player fin';
@@ -544,7 +706,7 @@
       if (!pick) return;
       let ok = false;
       try { ok = (await sha($('#pwi').value.trim().toLowerCase())) === PROFILES[pick].hash; } catch {}
-      if (ok) { clearInterval(qInt); save(KEY_SESSION, pick); start(pick); }
+      if (ok) { clearInterval(qInt); save(`egz.${pick}.pw`, $('#pwi').value.trim().toLowerCase()); save(KEY_SESSION, pick); start(pick); }
       else { $('#pwe').textContent = T.pwWrong; $('#pwi').value = ''; $('#pw').classList.remove('shake'); void $('#pw').offsetWidth; $('#pw').classList.add('shake'); }
     };
   }
@@ -555,6 +717,10 @@
     KEY_LV = `egz.${id}.lv.v1`;
     log = load(KEY_LOG, {});
     lv = Object.assign({}, PROFILES[id].lv, load(KEY_LV, {}));
+    KEY_BODY = `egz.${id}.body.v1`; KEY_META = `egz.${id}.meta.v1`;
+    body = load(KEY_BODY, null) || [{ d: dateKey(new Date()), w: PROFILES[id].w, seed: true }];
+    meta = load(KEY_META, {});
+    syncSt = 'off';
     sel = todayIdx();
     $('#login').classList.add('hidden');
     $('#app').classList.remove('hidden');
@@ -562,6 +728,7 @@
     $('#who').onclick = () => openAvatar(id, renderApp);
     renderApp();
     window.scrollTo(0, 0);
+    pull();
   }
 
   const saved = load(KEY_SESSION, null);

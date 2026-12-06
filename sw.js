@@ -1,4 +1,4 @@
-const CACHE = 'egz-v8';
+const CACHE = 'egz-v9';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'fig.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -9,7 +9,7 @@ self.addEventListener('activate', e => {
 });
 // network first, fall back to cache (so updates arrive, still works offline)
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || new URL(e.request.url).pathname.startsWith('/api/')) return;
   e.respondWith(
     fetch(e.request).then(r => {
       const copy = r.clone();
