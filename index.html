@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Egzersiz Programı</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Egzersiz">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>💪 Egzersiz</h1>
+  <div id="streak" class="streak"></div>
+</header>
+
+<nav id="days"></nav>
+
+<main id="view"></main>
+
+<div id="timer" class="timer hidden">
+  <span id="timerText">00:00</span>
+  <button id="timerStop" aria-label="Kapat">✕</button>
+</div>
+
+<div id="sheet" class="sheet hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
