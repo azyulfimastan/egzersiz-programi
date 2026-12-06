@@ -137,6 +137,12 @@
   ];
   const ROUNDS = 4, WORK = 40, REST = 20;
 
+  // photos: Pexels (free license) — loaded from the Pexels image CDN
+  const PX = (id, w = 900) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+  const DAY_PHOTO = ['4162491', '8032754', null, '6389889', null, '4662340', null];
+  const REST_PHOTO = '9004779';
+  const LOGIN_PHOTOS = ['14139779', '13219899', '6389889', '4162491'];
+
   // ---------- profiles ----------
   const PROFILES = {
     ahmet: { name: 'Ahmet', hash: 'f0e264f5cba40e060332bcd1df862f98bcaae6e4749f288d28998624508fe0b1', lv: { push: 1 } },
@@ -243,13 +249,12 @@
     if (!D) {
       let n = 1; while (!PROG[(sel + n) % 7] && n < 7) n++;
       const ni = (sel + n) % 7;
-      h += `<div class="hero rest"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
-        <span class="chip">${esc(T.nextTrain(T.daysFull[ni], PROG[ni].title[lang]))}</span></div>${figHtml('breath', 'hfig')}</div>`;
+      h += `<div class="hero rest" style="--ph:url('${PX(REST_PHOTO)}')"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
+        <span class="chip">${esc(T.nextTrain(T.daysFull[ni], PROG[ni].title[lang]))}</span></div></div>`;
     } else {
       const done = isDone(dateOfIdx(sel));
-      h += `<div class="hero ${done ? 'done' : ''}"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
+      h += `<div class="hero ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[sel])}')"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
         <div class="chips">${T.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
-        ${figHtml(exOf(D.slots[0]), 'hfig', '--shirt:#fff')}
         ${done ? `<div class="donebadge">${T.completed}</div>` : ''}
         <button class="startbtn" id="go">▶ ${T.go}</button></div>`;
       h += `<div class="sec"><h3>${T.moves}</h3><small>${T.summary}</small></div>`;
@@ -298,7 +303,7 @@
     $('#view').innerHTML = `<div class="card pcard"><button id="bigav" class="bigav">${avHtml(me)}<span class="pen">✏️</span></button><h2>${p.name}</h2><small class="mut">${T.weekPlan}</small></div>
       <div class="card"><div class="setrow"><span>🌐 ${T.language}</span>${langPill()}</div>
       <div class="setrow"><span>🔊 ${T.soundL}</span><button id="sndt" class="toggle ${sound ? 'on' : ''}"><i></i></button></div></div>
-      <button class="btn dng wide" id="lo">${T.logoutL}</button>`;
+      <button class="btn dng wide" id="lo">${T.logoutL}</button><p class="credit">Photos: Pexels</p>`;
     $('#bigav').onclick = () => openAvatar(me, renderApp);
     $('#sndt').onclick = () => { sound = !sound; save('egz.sound.v1', sound); renderProfile(); };
     $('#lo').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} tab = 'train'; showLogin(); };
@@ -509,7 +514,7 @@
     $('#app').classList.add('hidden');
     const L = $('#login');
     L.classList.remove('hidden');
-    L.innerHTML = `<div class="blobs"><i></i><i></i><i></i></div><div class="logintop">${langPill()}</div>
+    L.innerHTML = `<div class="photos">${LOGIN_PHOTOS.map((id, i) => `<i style="background-image:url('${PX(id, 1000)}');animation-delay:${i * 6}s"></i>`).join('')}</div><div class="shade"></div><div class="logintop">${langPill()}</div>
       <div class="brand"><span class="logo">💪</span><h1>BE <b>STRONGER</b></h1></div>
       <div class="scene"><div class="spot"></div>${figHtml('squat', 'sfig', '--shirt:#ff7a3d')}${figHtml('jacks', 'sfig mid', '--shirt:#facc15')}${figHtml('pushup', 'sfig', '--shirt:#38bdf8')}</div>
       <p class="quote" id="quote"></p>
