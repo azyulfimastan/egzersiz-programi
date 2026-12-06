@@ -677,7 +677,7 @@
     $('#app').classList.add('hidden');
     const L = $('#login');
     L.classList.remove('hidden');
-    L.innerHTML = `<div class="photos">${LOGIN_PHOTOS.map((id, i) => `<i style="background-image:url('${PX(id, 1000)}');animation-delay:${i * 6}s"></i>`).join('')}</div><div class="shade"></div><div class="logintop">${langPill()}</div>
+    L.innerHTML = `<div class="photos">${['/api/bg', ...LOGIN_PHOTOS.slice(0, 3).map(id => PX(id, 1000))].map((u, i) => `<i style="background-image:url('${u}');animation-delay:${i * 6}s"></i>`).join('')}</div><div class="shade"></div><div class="logintop">${langPill()}</div>
       <div class="brand"><span class="logo">💪</span><h1>BE <b>STRONGER</b></h1></div>
       <div class="scene"><div class="spot"></div>${figHtml('squat', 'sfig', '--shirt:#ff7a3d')}${figHtml('jacks', 'sfig mid', '--shirt:#facc15')}${figHtml('pushup', 'sfig', '--shirt:#38bdf8')}</div>
       <p class="quote" id="quote"></p>
