@@ -19,27 +19,34 @@
 
 <div id="app" class="hidden">
   <header>
-    <button id="who" class="who" aria-label="İkonu değiştir"></button>
+    <button id="who" class="who"></button>
     <div class="hr">
-      <div id="langslot"></div>
       <div id="streak" class="streak"></div>
-      <button id="logout" class="out" aria-label="Çıkış">Çıkış</button>
+      <div id="langslot"></div>
+      <button id="logout" class="out"></button>
     </div>
   </header>
-
   <nav id="days"></nav>
-
   <main id="view"></main>
-
-  <div id="timer" class="timer hidden">
-    <span id="timerText">00:00</span>
-    <button id="timerStop" aria-label="Kapat">✕</button>
-  </div>
-
 </div>
 
 <div id="sheet" class="sheet hidden"></div>
 
+<div id="player" class="player hidden">
+  <div class="ptop"><span id="pPhase"></span><span id="pLeft" class="pleft"></span><button id="pX" aria-label="Kapat">✕</button></div>
+  <div class="pbar"><i id="pProg"></i></div>
+  <div class="pbody">
+    <div id="pFig" class="fig big"></div>
+    <h2 id="pName"></h2>
+    <p id="pSub" class="psub"></p>
+    <div id="pTime" class="ptime">00:00</div>
+    <p id="pNext" class="pnext"></p>
+  </div>
+  <div class="pctl"><button id="pSnd">🔊</button><button id="pPlay" class="big">⏸</button><button id="pSkip">⏭</button></div>
+  <div class="pfin"><div class="pfinbig">💪</div><h2 id="pFinT"></h2><p id="pFinX"></p><button id="pFinB" class="btn pri"></button></div>
+</div>
+
+<script src="fig.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
