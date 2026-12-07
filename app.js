@@ -175,7 +175,7 @@
     wallpush: { anim: 'wallpush', n: { tr: 'Duvar şınavı', pl: 'Pompki przy ścianie' },
       tip: { tr: ['Duvardan bir kol boyu uzakta dur, eller omuz hizasında.', 'Göğsü yavaşça duvara yaklaştır, sonra it.', 'Acele etme, nefesini tutma.'],
              pl: ['Stań na długość ręki od ściany, dłonie na wysokości barków.', 'Powoli zbliż klatkę do ściany, potem odepchnij.', 'Bez pośpiechu, nie wstrzymuj oddechu.'] } },
-    chair: { anim: 'squat', sp: 1.7, n: { tr: 'Sandalyeye otur-kalk', pl: 'Siad i wstawanie z krzesła' },
+    chair: { anim: 'chairsit', n: { tr: 'Sandalyeye otur-kalk', pl: 'Siad i wstawanie z krzesła' },
       tip: { tr: ['Sağlam bir sandalyenin önünde dur.', 'Yavaşça otur, ellerini kullanmadan kalk.', 'Baş dönerse dur ve otur.'],
              pl: ['Stań przed stabilnym krzesłem.', 'Powoli usiądź i wstań bez pomocy rąk.', 'Jeśli kręci się w głowie, przerwij i usiądź.'] } },
     birddog: { anim: 'birddog', n: { tr: 'Bird dog (denge)', pl: 'Bird dog (równowaga)' },

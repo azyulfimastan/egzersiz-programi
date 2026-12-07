@@ -117,11 +117,25 @@ main{padding:6px 16px 10px}
 .fig.sm{width:96px;height:68px;flex-shrink:0;background:radial-gradient(80% 90% at 50% 100%,#ff5e3a22,transparent),var(--bg2);border-radius:14px}
 .fig.xs{width:64px;height:46px;flex-shrink:0;background:var(--bg2);border-radius:10px}
 .fig.big{width:100%;max-width:380px;aspect-ratio:200/140;margin:0 auto}
-.gr{stroke:#ffffff1f;stroke-width:3;stroke-linecap:round}
-.lb,.lf{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:8}
-.lb{stroke:#6b7489}.lf{stroke:#eef2f8}
-.tr{stroke:var(--shirt);stroke-width:13;stroke-linecap:round}
-.hd{fill:#eef2f8}
+.gr{stroke:#ffffff24;stroke-width:2.5;stroke-linecap:round}
+.fig svg line{stroke-linecap:round}
+.fig .sd{fill:#000;opacity:.35}
+.fig .mat{fill:var(--b1);opacity:.22}
+.fig .wall{stroke:#ffffff38;stroke-width:4}
+.fig .pa{stroke:#d9dfea;stroke-width:11}.fig .pa.sh1,.fig .pa.sh2{stroke-width:9}
+.fig .pa.b{stroke:#7d879c}
+.fig .shoe{stroke:var(--b2);stroke-width:6.5}.fig .shoe.b{stroke:#b86e12}
+.fig .sk{stroke:#f2c6a0;stroke-width:7.5}.fig .sk.fa1,.fig .sk.fa2{stroke-width:6.5}
+.fig .sk.b{stroke:#b98a6c}
+.fig .sk.nk{stroke-width:6}
+.fig .hand{fill:#f2c6a0}.fig .hand.b{fill:#b98a6c}
+.fig .torso{stroke:var(--shirt);stroke-width:16}
+.fig .hd{fill:#f2c6a0}
+.fig .hair{fill:none;stroke:#3b2a22;stroke-width:4.6;stroke-linecap:round}
+.fig .eye{fill:#2a1d18}
+.fig .pchair line{stroke:#b07a4f;stroke-width:3.5}.fig .pchair .seat{stroke-width:5}
+.fig .pbench{fill:#4b5876}
+.fig .bag rect{fill:#2563eb;stroke:#1e3a8a;stroke-width:1.5}.fig .bag line{stroke:#93c5fd;stroke-width:1.5}.fig .bag .strap{fill:none;stroke:#1e3a8a;stroke-width:2.5}
 
 /* ---------- sheet ---------- */
 .sheet{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;animation:fade .2s}

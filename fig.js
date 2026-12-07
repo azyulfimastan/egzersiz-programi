@@ -26,65 +26,68 @@
     lunge: { anchor: 'f1', at: [128, 130], dur: 900, hold: 250, keys: [
       P({ a1: 125, f1: 30, a2: 125, f2: 30 }),
       P({ t: -87, a1: 125, f1: 30, a2: 125, f2: 30, l1: 5, s1: 90, l2: 120, s2: 170 })] },
-    bridge: { anchor: 'f1', at: [150, 128], dur: 900, hold: 450, keys: [
+    bridge: { mat: true, anchor: 'f1', at: [150, 128], dur: 900, hold: 450, keys: [
       P({ t: 180, h: 180, ...all(4, 0, -40, 62) }),
       P({ t: 160, h: 168, ...all(3, 0, -10, 74) })] },
-    bridge1: { anchor: 'f1', at: [150, 128], dur: 900, hold: 450, keys: [
+    bridge1: { mat: true, anchor: 'f1', at: [150, 128], dur: 900, hold: 450, keys: [
       P({ t: 180, h: 180, ...all(4, 0, -40, 62), l2: -30, s2: -30 }),
       P({ t: 160, h: 168, ...all(3, 0, -10, 74), l2: -20, s2: -20 })] },
-    pushup: { anchor: 'f1', at: [40, 128], dur: 800, hold: 150, keys: [
+    pushup: { mat: true, anchor: 'f1', at: [40, 128], dur: 800, hold: 150, keys: [
       P({ t: -25, h: -15, ...all(92, 92, 155, 155) }),
       P({ t: -8, h: 2, ...all(176, 41, 172, 172) })] },
-    pushupk: { anchor: 'k1', at: [62, 128], dur: 800, hold: 150, keys: [
+    pushupk: { mat: true, anchor: 'k1', at: [62, 128], dur: 800, hold: 150, keys: [
       P({ t: -37, h: -27, ...all(92, 92, 143, 205) }),
       P({ t: -12, h: -2, ...all(187, 61, 168, 205) })] },
-    pike: { anchor: 'f1', at: [55, 128], dur: 900, hold: 200, keys: [
+    pike: { mat: true, anchor: 'f1', at: [55, 128], dur: 900, hold: 200, keys: [
       P({ t: 37, h: 77, ...all(37, 37, 115, 115) }),
       P({ t: 30, h: 80, ...all(10, 81, 124, 124) })] },
-    superman: { anchor: 'hip', at: [82, 124], dur: 900, hold: 550, keys: [
+    superman: { mat: true, anchor: 'hip', at: [82, 124], dur: 900, hold: 550, keys: [
       P({ t: 0, h: 0, ...all(0, 0, 180, 180) }),
       P({ t: -12, h: -18, ...all(-16, -16, 190, 192) })] },
-    plank: { anchor: 'f1', at: [38, 128], dur: 1600, hold: 400, keys: [
+    plank: { mat: true, anchor: 'f1', at: [38, 128], dur: 1600, hold: 400, keys: [
       P({ t: -13.5, h: -6, ...all(90, 0, 166.5, 166.5) }),
       P({ t: -12.5, h: -4, ...all(90, 0, 167.5, 167.5) })] },
     wallpush: { anchor: 'f1', at: [62, 130], wall: 146, dur: 1100, hold: 250, keys: [
       P({ t: -62, h: -55, ...all(6, 6, 118, 118) }),
       P({ t: -50, h: -45, ...all(35, -65, 130, 130) })] },
-    birddog: { anchor: 'hip', at: [92, 105], dur: 1100, hold: 700, keys: [
+    birddog: { mat: true, anchor: 'hip', at: [92, 105], dur: 1100, hold: 700, keys: [
       P({ t: -22, h: -18, ...all(92, 92, 90, 180) }),
       P({ t: -22, h: -22, a1: -12, f1: -12, a2: 92, f2: 92, l1: 90, s1: 180, l2: 185, s2: 185 }),
       P({ t: -22, h: -18, ...all(92, 92, 90, 180) }),
       P({ t: -22, h: -22, a2: -12, f2: -12, a1: 92, f1: 92, l2: 90, s2: 180, l1: 185, s1: 185 })] },
-    deadbug: { anchor: 'hip', at: [108, 122], dur: 900, hold: 250, keys: [
+    deadbug: { mat: true, anchor: 'hip', at: [108, 122], dur: 900, hold: 250, keys: [
       DB,
       { ...DB, a1: -175, f1: -178, l2: -8, s2: -8 },
       DB,
       { ...DB, a2: -175, f2: -178, l1: -8, s1: -8 }] },
-    climber: { anchor: 'h1', at: [140, 130], dur: 300, hold: 60, keys: [
+    climber: { mat: true, anchor: 'h1', at: [140, 130], dur: 300, hold: 60, keys: [
       P({ t: -25, h: -15, a1: 92, f1: 92, a2: 92, f2: 92, l1: 40, s1: 160, l2: 155, s2: 155 }),
       P({ t: -25, h: -15, a1: 92, f1: 92, a2: 92, f2: 92, l2: 40, s2: 160, l1: 155, s1: 155 })] },
-    legraise: { anchor: 'hip', at: [108, 122], dur: 1100, hold: 250, keys: [
+    legraise: { mat: true, anchor: 'hip', at: [108, 122], dur: 1100, hold: 250, keys: [
       P({ t: 180, h: 180, a1: 0, f1: 0, a2: 0, f2: 0, l1: -90, s1: -90, l2: -90, s2: -90 }),
       P({ t: 180, h: 180, a1: 0, f1: 0, a2: 0, f2: 0, l1: -18, s1: -18, l2: -18, s2: -18 })] },
-    bicycle: { anchor: 'hip', at: [108, 122], dur: 650, hold: 60, keys: [
+    bicycle: { mat: true, anchor: 'hip', at: [108, 122], dur: 650, hold: 60, keys: [
       P({ t: 192, h: 200, a1: -60, f1: 148, a2: -60, f2: 148, l1: -105, s1: -5, l2: -20, s2: -20 }),
       P({ t: 192, h: 200, a1: -60, f1: 148, a2: -60, f2: 148, l2: -105, s2: -5, l1: -20, s1: -20 })] },
-    sideplank: { anchor: 'f1', at: [150, 129], dur: 1600, hold: 400, keys: [
+    sideplank: { mat: true, anchor: 'f1', at: [150, 129], dur: 1600, hold: 400, keys: [
       P({ t: -153, h: -153, a1: 90, f1: 90, a2: -90, f2: -90, l1: 27, s1: 27, l2: 27, s2: 27 }),
       P({ t: -151, h: -151, a1: 90, f1: 90, a2: -95, f2: -95, l1: 28, s1: 28, l2: 28, s2: 28 })] },
-    pushdec: { anchor: 'h1', at: [135, 129], dur: 800, hold: 150, keys: [
+    pushdec: { mat: true, prop: 'bench', anchor: 'h1', at: [135, 129], dur: 800, hold: 150, keys: [
       P({ t: -7, h: -3, a1: 92, f1: 92, a2: 92, f2: 92, l1: 173, s1: 173, l2: 173, s2: 173 }),
       P({ t: 10, h: 15, a1: 176, f1: 41, a2: 176, f2: 41, l1: 190, s1: 190, l2: 190, s2: 190 })] },
+    chairsit: { prop: 'chair', anchor: 'f1', at: [108, 130], dur: 1100, hold: 300, keys: [
+      P({ a1: 80, f1: 80, a2: 80, f2: 80 }),
+      P({ t: -62, h: -48, a1: -5, f1: -5, a2: -5, f2: -5, l1: 0, s1: 100, l2: 0, s2: 100 })] },
     squathold: { anchor: 'f1', at: [108, 130], dur: 900, hold: 900, keys: [
       P({ a1: 80, f1: 80, a2: 80, f2: 80 }),
       P({ t: -55, h: -40, ...all(-5, -5, 10, 110) })] },
-    curl: { anchor: 'f1', at: [100, 130], dur: 1100, hold: 250, keys: [
+    curl: { prop: 'bag', anchor: 'f1', at: [100, 130], dur: 1100, hold: 250, keys: [
       P({ a1: 88, f1: 90, a2: 88, f2: 90 }),
       P({ a1: 84, f1: -72, a2: 84, f2: -72 })] },
-    dips: { anchor: 'f1', at: [118, 129], dur: 900, hold: 250, keys: [
+    dips: { prop: 'chairH', anchor: 'h1', at: [96, 92], dur: 900, hold: 250, keys: [
       P({ t: -90, h: -90, a1: 100, f1: 80, a2: 100, f2: 80, l1: 45, s1: 90, l2: 45, s2: 90 }),
       P({ t: -85, h: -80, a1: 170, f1: 80, a2: 170, f2: 80, l1: 15, s1: 70, l2: 15, s2: 70 })] },
-    catcow: { anchor: 'hip', at: [92, 105], dur: 1500, hold: 500, keys: [
+    catcow: { mat: true, anchor: 'hip', at: [92, 105], dur: 1500, hold: 500, keys: [
       P({ t: -20, h: -48, ...all(92, 92, 90, 180) }),
       P({ t: -26, h: 22, ...all(92, 92, 90, 180) })] },
     chestopen: { anchor: 'f1', at: [100, 130], dur: 1500, hold: 900, keys: [
@@ -93,19 +96,19 @@
     wallangel: { anchor: 'f1', at: [104, 130], wallL: 95, dur: 1600, hold: 400, keys: [
       P({ a1: 96, f1: 104, a2: 96, f2: 104 }),
       P({ a1: -98, f1: -84, a2: -98, f2: -84 })] },
-    childpose: { anchor: 'hip', at: [86, 126], dur: 2200, hold: 900, keys: [
+    childpose: { mat: true, anchor: 'hip', at: [86, 126], dur: 2200, hold: 900, keys: [
       P({ t: -12, h: 8, ...all(10, 12, 10, 180) }),
       P({ t: -4, h: 20, ...all(4, 6, 10, 180) })] },
-    yraise: { anchor: 'hip', at: [82, 124], dur: 900, hold: 550, keys: [
+    yraise: { mat: true, anchor: 'hip', at: [82, 124], dur: 900, hold: 550, keys: [
       P({ t: 0, h: 0, ...all(0, 0, 180, 180) }),
       P({ t: -4, h: -14, ...all(-26, -30, 180, 180) })] },
-    bagrow: { anchor: 'f1', at: [98, 130], dur: 1100, hold: 300, keys: [
+    bagrow: { prop: 'bag', anchor: 'f1', at: [98, 130], dur: 1100, hold: 300, keys: [
       P({ t: -22, h: -35, a1: 92, f1: 92, a2: 92, f2: 92, l1: 80, s1: 95, l2: 80, s2: 95 }),
       P({ t: -22, h: -35, a1: 205, f1: 95, a2: 205, f2: 95, l1: 80, s1: 95, l2: 80, s2: 95 })] },
-    hipflex: { anchor: 'hip', at: [88, 106], dur: 1600, hold: 1000, keys: [
+    hipflex: { mat: true, anchor: 'hip', at: [88, 106], dur: 1600, hold: 1000, keys: [
       P({ t: -90, h: -90, a1: 90, f1: 90, a2: 90, f2: 90, l1: 0, s1: 90, l2: 90, s2: 180 }),
       P({ at: [98, 106], t: -92, h: -94, a1: -100, f1: -96, a2: -100, f2: -96, l1: 0, s1: 90, l2: 90, s2: 180 })] },
-    pelvtilt: { anchor: 'f1', at: [150, 128], dur: 1200, hold: 700, keys: [
+    pelvtilt: { mat: true, anchor: 'f1', at: [150, 128], dur: 1200, hold: 700, keys: [
       P({ t: 180, h: 180, ...all(4, 0, -40, 62) }),
       P({ t: 174, h: 176, ...all(4, 0, -42, 60) })] },
     fold: { anchor: 'f1', at: [95, 130], dur: 1600, hold: 1200, keys: [
@@ -156,6 +159,25 @@
     return { J, T: q => ad(q, off) };
   }
 
+  // world-space joints of a pose
+  function world(A, ms) { const { J, T } = placed(A, ms, 1); const W = {}; Object.keys(J).forEach(k => W[k] = T(J[k])); return W; }
+
+  // static props (chair, bench, mat) computed once per animation
+  const PROPS = {};
+  function props(name) {
+    if (PROPS[name]) return PROPS[name];
+    const A = ANIMS[name], cyc = (A.dur + A.hold) * A.keys.length, r = { items: [] };
+    const W0 = world(A, 0);
+    if (A.prop === 'chair') {
+      let hy = -1e9, hx = 0;
+      for (let i = 0; i < 48; i++) { const W = world(A, cyc * i / 48); if (W.hip[1] > hy) { hy = W.hip[1]; hx = W.hip[0]; } }
+      r.items.push({ t: 'chair', x: hx - 22, y: hy + 7, w: 30 });
+    }
+    if (A.prop === 'chairH') r.items.push({ t: 'chair', x: W0.h1[0] - 30, y: W0.h1[1] + 3, w: 32, flip: true });
+    if (A.prop === 'bench') { const f = W0.f1; r.items.push({ t: 'bench', x: f[0] - 14, y: f[1] + 4, w: 30 }); }
+    return (PROPS[name] = r);
+  }
+
   // fit the camera around the whole movement (cached per animation)
   const BOX = {};
   function box(name) {
@@ -165,10 +187,12 @@
     for (let i = 0; i < 48; i++) {
       const { J, T } = placed(A, cyc * i / 48, 1);
       Object.entries(J).forEach(([k, q]) => {
-        const r = k === 'head' ? 10.5 : 7, w = T(q);
+        const r = k === 'head' ? 12 : 8, w = T(q);
         x0 = Math.min(x0, w[0] - r); x1 = Math.max(x1, w[0] + r); y0 = Math.min(y0, w[1] - r); y1 = Math.max(y1, w[1] + r);
+        if (A.prop === 'bag' && (k === 'h1')) y1 = Math.max(y1, w[1] + 22);
       });
     }
+    props(name).items.forEach(p => { x0 = Math.min(x0, p.x - 4); x1 = Math.max(x1, p.x + p.w + 4); y0 = Math.min(y0, p.y - (p.t === 'chair' ? 34 : 4)); });
     if (A.wall) { x1 = Math.max(x1, A.wall + 6); y0 = Math.min(y0, 40); }
     if (A.wallL) { x0 = Math.min(x0, A.wallL - 6); y0 = Math.min(y0, 40); }
     let w = x1 - x0 + 20, h = y1 - y0 + 14;
@@ -179,18 +203,33 @@
     return (BOX[name] = { x: cx - w / 2, y: by - h, w, h });
   }
 
+  const f1x = n => n.toFixed(1);
+  const setL = (el, a, b) => { el.setAttribute('x1', f1x(a[0])); el.setAttribute('y1', f1x(a[1])); el.setAttribute('x2', f1x(b[0])); el.setAttribute('y2', f1x(b[1])); };
+  const pol = (c, r, a) => ad(c, v(a, r));
+
   function draw(f, ms) {
     const A = ANIMS[f.anim];
-    const { J, T } = placed(A, ms, f.sp);
+    const { p, at } = poseAt(A, ms, f.sp);
+    const J = joints(p, A.front), off = sb(at, J[A.anchor]), T = q => ad(q, off);
+    const W = {}; Object.keys(J).forEach(k => W[k] = T(J[k]));
     const g = f.g;
-    g.a2.setAttribute('points', pts(T(J.s2), T(J.e2), T(J.h2)));
-    g.l2.setAttribute('points', pts(T(J.p2), T(J.k2), T(J.f2)));
-    g.a1.setAttribute('points', pts(T(J.s1), T(J.e1), T(J.h1)));
-    g.l1.setAttribute('points', pts(T(J.p1), T(J.k1), T(J.f1)));
-    const hp = T(J.hip), nk = T(J.neck), hd = T(J.head);
-    g.tr.setAttribute('x1', hp[0].toFixed(1)); g.tr.setAttribute('y1', hp[1].toFixed(1));
-    g.tr.setAttribute('x2', nk[0].toFixed(1)); g.tr.setAttribute('y2', nk[1].toFixed(1));
-    g.hd.setAttribute('cx', hd[0].toFixed(1)); g.hd.setAttribute('cy', hd[1].toFixed(1));
+    // limbs
+    const foot = (sh, k, fa) => A.front ? ad(fa, [0, 0.1]) : ad(fa, v(Math.abs(Math.sin(sh * D2R)) < 0.45 ? sh : sh - 90, 7));
+    [[2, 'b'], [1, 'f']].forEach(([n]) => {
+      setL(g['th' + n], W['p' + n], W['k' + n]); setL(g['sh' + n], W['k' + n], W['f' + n]);
+      setL(g['ft' + n], W['f' + n], foot(p['s' + n], W['k' + n], W['f' + n]));
+      setL(g['ua' + n], W['s' + n], W['e' + n]); setL(g['fa' + n], W['e' + n], W['h' + n]);
+      g['hn' + n].setAttribute('cx', f1x(W['h' + n][0])); g['hn' + n].setAttribute('cy', f1x(W['h' + n][1]));
+    });
+    setL(g.tr, W.hip, W.neck);
+    const hc = W.head; setL(g.nk, W.neck, hc);
+    g.hd.setAttribute('cx', f1x(hc[0])); g.hd.setAttribute('cy', f1x(hc[1]));
+    const hd = p.h ?? p.t;
+    const a1 = A.front ? hd - 85 : hd - 115, a2 = A.front ? hd + 85 : hd + 20, h1 = pol(hc, 8.2, a1), h2 = pol(hc, 8.2, a2);
+    g.hr.setAttribute('d', `M${f1x(h1[0])},${f1x(h1[1])} A8.2,8.2 0 0 1 ${f1x(h2[0])},${f1x(h2[1])}`);
+    if (!A.front) { const e = pol(hc, 5, hd + 55); g.ey.setAttribute('cx', f1x(e[0])); g.ey.setAttribute('cy', f1x(e[1])); }
+    g.sd.setAttribute('cx', f1x(W.hip[0]));
+    if (g.bag) { const m = [(W.h1[0] + W.h2[0]) / 2, (W.h1[1] + W.h2[1]) / 2]; g.bag.setAttribute('transform', `translate(${f1x(m[0])},${f1x(m[1])})`); }
   }
 
   const FIGS = new Set();
@@ -204,19 +243,35 @@
     if (FIGS.size) requestAnimationFrame(loop); else running = false;
   }
 
+  function propSvg(p) {
+    if (p.t === 'bench') return `<rect class="pbench" x="${f1x(p.x)}" y="${f1x(p.y)}" width="${p.w}" height="${f1x(133 - p.y)}" rx="3"/>`;
+    // chair: seat at y, legs to floor, backrest on the far side
+    const x = p.x, y = p.y, w = p.w, bx = p.flip ? x : x + 3;
+    return `<g class="pchair"><line x1="${f1x(x)}" y1="${f1x(y)}" x2="${f1x(x + w)}" y2="${f1x(y)}" class="seat"/>` +
+      `<line x1="${f1x(x + 3)}" y1="${f1x(y)}" x2="${f1x(x + 3)}" y2="133"/><line x1="${f1x(x + w - 3)}" y1="${f1x(y)}" x2="${f1x(x + w - 3)}" y2="133"/>` +
+      `<line x1="${f1x(bx)}" y1="${f1x(y)}" x2="${f1x(bx - (p.flip ? 0 : 2))}" y2="${f1x(y - 30)}"/></g>`;
+  }
+
   function mount(el, anim, sp = 1, clock = null) {
     const A = ANIMS[anim];
     if (!A) return;
-    const back = A.front ? 'lf' : 'lb';
-    const B = box(anim);
-    el.innerHTML = `<svg viewBox="${B.x.toFixed(1)} ${B.y.toFixed(1)} ${B.w.toFixed(1)} ${B.h.toFixed(1)}" aria-hidden="true"><line class="gr" x1="${(B.x + 6).toFixed(1)}" y1="133" x2="${(B.x + B.w - 6).toFixed(1)}" y2="133"/>` +
-      (A.wall ? `<line class="gr" x1="${A.wall + 2}" y1="${(B.y + 6).toFixed(1)}" x2="${A.wall + 2}" y2="133"/>` : '') +
-      (A.wallL ? `<line class="gr" x1="${A.wallL}" y1="${(B.y + 6).toFixed(1)}" x2="${A.wallL}" y2="133"/>` : '') +
-      `<polyline class="${back} a2"/><polyline class="${back} l2"/><line class="tr"/><circle class="hd" r="9.5"/>` +
-      `<polyline class="lf l1"/><polyline class="lf a1"/></svg>`;
-    const s = el.firstChild;
-    const f = { el, anim, sp, clock, t0: performance.now() - Math.random() * 300,
-      g: { a1: s.querySelector('.a1'), a2: s.querySelector('.a2'), l1: s.querySelector('.l1'), l2: s.querySelector('.l2'), tr: s.querySelector('.tr'), hd: s.querySelector('.hd') } };
+    const B = box(anim), P = props(anim);
+    const L = c => `<line class="${c}"/>`;
+    el.innerHTML = `<svg viewBox="${f1x(B.x)} ${f1x(B.y)} ${f1x(B.w)} ${f1x(B.h)}" aria-hidden="true">` +
+      (A.mat ? `<rect class="mat" x="${f1x(B.x + 8)}" y="131" width="${f1x(B.w - 16)}" height="4" rx="2"/>` : '') +
+      `<line class="gr" x1="${f1x(B.x + 6)}" y1="134" x2="${f1x(B.x + B.w - 6)}" y2="134"/><ellipse class="sd" cy="134" rx="24" ry="2.6"/>` +
+      (A.wall ? `<line class="wall" x1="${A.wall + 2}" y1="${f1x(B.y + 6)}" x2="${A.wall + 2}" y2="134"/>` : '') +
+      (A.wallL ? `<line class="wall" x1="${A.wallL}" y1="${f1x(B.y + 6)}" x2="${A.wallL}" y2="134"/>` : '') +
+      P.items.map(propSvg).join('') +
+      L('pa b th2') + L('pa b sh2') + L('shoe b ft2') + L('sk b ua2') + L('sk b fa2') + `<circle class="hand b hn2" r="3.6"/>` +
+      L('torso tr') + L('sk nk') + `<circle class="hd" r="9.6"/><path class="hair hr"/>` + (A.front ? '' : `<circle class="eye ey" r="1.3"/>`) +
+      L('pa th1') + L('pa sh1') + L('shoe ft1') + L('sk ua1') + L('sk fa1') + `<circle class="hand hn1" r="3.6"/>` +
+      (A.prop === 'bag' ? `<g class="bag"><path class="strap" d="M-5,0 Q0,-5 5,0"/><rect x="-9" y="1" width="18" height="16" rx="4"/><line x1="-5" y1="8" x2="5" y2="8"/></g>` : '') +
+      `</svg>`;
+    const s = el.firstChild, q = c => s.querySelector('.' + c);
+    const g = {};
+    ['th1', 'sh1', 'ft1', 'ua1', 'fa1', 'hn1', 'th2', 'sh2', 'ft2', 'ua2', 'fa2', 'hn2', 'tr', 'nk', 'hd', 'hr', 'ey', 'sd', 'bag'].forEach(k => g[k] = q(k));
+    const f = { el, anim, sp, clock, t0: performance.now() - Math.random() * 300, g };
     draw(f, clock ? clock() : 0);
     FIGS.add(f);
     if (!running) { running = true; requestAnimationFrame(loop); }
