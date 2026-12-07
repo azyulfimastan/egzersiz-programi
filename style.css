@@ -394,3 +394,5 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .sheet .mus{justify-content:flex-start}
 .rphotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
 .rphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--card2)}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,select,textarea{font-size:16px}
