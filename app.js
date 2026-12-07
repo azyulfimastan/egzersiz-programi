@@ -50,7 +50,7 @@
       undo: '↺ Geri al', undoQ: 'Bu günün kaydı silinsin mi?', notSaved: 'Antrenmanın çoğu atlandığı için kaydedilmedi.', preM: 'Başlamadan önce: kilo ve bel', skip: 'Atla',
       protT: '🥩 Bugünkü protein', protOf: 'hedef', protOther: '+ Diğer', protNone: 'Henüz bir şey eklenmedi.', protDel: 'Bu kayıt silinsin mi?', protG: 'Protein (g)', protName: 'Ne yedin? (isteğe bağlı)', protGoalL: 'Günlük hedef (g)', protTip: 'Değerler yaklaşık. Hedef: kilo başına 1,8 g.', protHist: 'Protein, son 7 gün', protHit: 'Hedefi tutturdun 💪', protAddT: 'Protein ekle', protGoalT: 'Protein hedefi',
       foods: [['🥚 Yumurta', 6], ['🍗 Tavuk 100 g', 31], ['🐟 Ton balığı kutu', 25], ['🥛 Yoğurt 200 g', 8], ['🧀 Süzme peynir 100 g', 11], ['🥛 Süt bardak', 8], ['🥤 Protein tozu', 24], ['🫘 Mercimek/nohut kase', 13]],
-      testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', sPush: 'Şınav', tChair: 'Sandalyeden kalkma (30 sn, adet)', sChair: 'Sandalye (30 sn)', tWall: 'Duvar şınavı (adet)', sWall: 'Duvar şınavı', protTipG: 'Değerler yaklaşık. Hedef: kilo başına 1,4 g. Doktorun veya diyetisyeninle kontrol et.', testHowG: 'Sakin tempoda yap, zorlanırsan dur. Çarpıntı veya baş dönmesinde bırak.', testNoneG: 'Henüz test yapılmadı. Sakin tempoda yap, 4 haftada bir tekrarla.', testRemXG: 'Sandalyeden kalkma ve duvar şınavı testini sakin tempoda yap.', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
+      testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', amT: 'Sabah rutini', amSub: '4 dk · sırt ve omuz açma', amDone: 'Güne hazırsın ☀️', sPush: 'Şınav', tChair: 'Sandalyeden kalkma (30 sn, adet)', sChair: 'Sandalye (30 sn)', tWall: 'Duvar şınavı (adet)', sWall: 'Duvar şınavı', protTipG: 'Değerler yaklaşık. Hedef: kilo başına 1,4 g. Doktorun veya diyetisyeninle kontrol et.', testHowG: 'Sakin tempoda yap, zorlanırsan dur. Çarpıntı veya baş dönmesinde bırak.', testNoneG: 'Henüz test yapılmadı. Sakin tempoda yap, 4 haftada bir tekrarla.', testRemXG: 'Sandalyeden kalkma ve duvar şınavı testini sakin tempoda yap.', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -97,7 +97,7 @@
       undo: '↺ Cofnij', undoQ: 'Usunąć zapis z tego dnia?', notSaved: 'Trening nie został zapisany, bo większość pominięto.', preM: 'Przed startem: waga i talia', skip: 'Pomiń',
       protT: '🥩 Białko dzisiaj', protOf: 'cel', protOther: '+ Inne', protNone: 'Nic jeszcze nie dodano.', protDel: 'Usunąć ten wpis?', protG: 'Białko (g)', protName: 'Co zjadłeś? (opcjonalnie)', protGoalL: 'Dzienny cel (g)', protTip: 'Wartości przybliżone. Cel: 1,8 g na kg.', protHist: 'Białko, ostatnie 7 dni', protHit: 'Cel osiągnięty 💪', protAddT: 'Dodaj białko', protGoalT: 'Cel białka',
       foods: [['🥚 Jajko', 6], ['🍗 Kurczak 100 g', 31], ['🐟 Tuńczyk (puszka)', 25], ['🥛 Jogurt 200 g', 8], ['🧀 Twaróg 100 g', 11], ['🥛 Mleko szklanka', 8], ['🥤 Odżywka białkowa', 24], ['🫘 Soczewica/ciecierzyca miska', 13]],
-      testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', sPush: 'Pompki', tChair: 'Wstawanie z krzesła (30 s, ilość)', sChair: 'Krzesło (30 s)', tWall: 'Pompki przy ścianie (ilość)', sWall: 'Pompki przy ścianie', protTipG: 'Wartości przybliżone. Cel: 1,4 g na kg. Skonsultuj z lekarzem lub dietetykiem.', testHowG: 'Rób spokojnie, przerwij przy trudności. Przy kołataniu serca lub zawrotach głowy przestań.', testNoneG: 'Brak testu. Rób spokojnie, powtarzaj co 4 tygodnie.', testRemXG: 'Zrób test wstawania z krzesła i pompek przy ścianie, spokojnie.', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
+      testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', amT: 'Poranna rutyna', amSub: '4 min · plecy i barki', amDone: 'Gotowy na dzień ☀️', sPush: 'Pompki', tChair: 'Wstawanie z krzesła (30 s, ilość)', sChair: 'Krzesło (30 s)', tWall: 'Pompki przy ścianie (ilość)', sWall: 'Pompki przy ścianie', protTipG: 'Wartości przybliżone. Cel: 1,4 g na kg. Skonsultuj z lekarzem lub dietetykiem.', testHowG: 'Rób spokojnie, przerwij przy trudności. Przy kołataniu serca lub zawrotach głowy przestań.', testNoneG: 'Brak testu. Rób spokojnie, powtarzaj co 4 tygodnie.', testRemXG: 'Zrób test wstawania z krzesła i pompek przy ścianie, spokojnie.', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -189,6 +189,24 @@
     dips: { anim: 'dips', n: { tr: 'Sandalye dips (arka kol)', pl: 'Dipsy na krześle (triceps)' },
       tip: { tr: ['Sağlam sandalyeye sırtını dön, elleri kenarına koy, ayaklar önde.', 'Dirsekleri geriye bükerek in, güçlü it.', 'Omuzlar kulağa çıkmasın. Sandalye kaymayacak yerde olsun.'],
              pl: ['Plecami do stabilnego krzesła, dłonie na krawędzi, stopy z przodu.', 'Zginaj łokcie do tyłu, opuść się i mocno wypchnij.', 'Barki nie przy uszach. Krzesło ma się nie przesuwać.'] } },
+    catcow: { anim: 'catcow', n: { tr: 'Kedi-deve (sırt)', pl: 'Kot-krowa (plecy)' },
+      tip: { tr: ['Eller ve dizler yerde. Nefes alırken sırtı çukurlaştır, başı kaldır.', 'Nefes verirken sırtı yuvarla, çeneyi göğse yaklaştır.', 'Yavaş ve rahat, ağrıyı zorlama.'],
+             pl: ['Dłonie i kolana na podłodze. Wdech: wygnij plecy, unieś głowę.', 'Wydech: zaokrąglij plecy, broda do klatki.', 'Powoli i spokojnie, nie forsuj bólu.'] } },
+    chestopen: { anim: 'chestopen', n: { tr: 'Göğüs açma', pl: 'Otwieranie klatki' },
+      tip: { tr: ['Ayakta, ellerini arkada birleştir.', 'Kolları geriye ve yukarı çek, göğsü aç.', 'Omuzlar kulaklardan uzak, nefes al.'],
+             pl: ['Stań, złącz dłonie za plecami.', 'Odciągnij ręce do tyłu i w górę, otwórz klatkę.', 'Barki z dala od uszu, oddychaj.'] } },
+    wallangel: { anim: 'wallangel', n: { tr: 'Duvar melekleri', pl: 'Anioły przy ścianie' },
+      tip: { tr: ['Sırtın, kalçan ve başın duvara değsin.', 'Kollarını duvar boyunca yukarı kaydır, sonra indir.', 'Bel duvardan çok kopmasın, yavaş yap.'],
+             pl: ['Plecy, biodra i głowa przy ścianie.', 'Przesuwaj ręce po ścianie w górę i w dół.', 'Lędźwie nie odrywają się mocno, rób powoli.'] } },
+    childpose: { anim: 'childpose', n: { tr: 'Çocuk pozu', pl: 'Poza dziecka' },
+      tip: { tr: ['Dizlerin üstüne otur, kollarını öne uzat.', 'Kalçayı topuklara doğru bırak.', 'Derin nefes al, sırtın gevşesin.'],
+             pl: ['Usiądź na piętach, wyciągnij ręce do przodu.', 'Biodra opuść w stronę pięt.', 'Oddychaj głęboko, rozluźnij plecy.'] } },
+    yraise: { anim: 'yraise', n: { tr: 'Y kaldırma (kürek arası)', pl: 'Unoszenie Y (łopatki)' },
+      tip: { tr: ['Yüzüstü yat, kollar önde Y şeklinde, başparmaklar yukarı.', 'Kolları kürek kemiklerini sıkarak kaldır, 2 sn tut.', 'Boynunu zorlama, yavaş indir.'],
+             pl: ['Połóż się na brzuchu, ręce w kształcie Y, kciuki w górę.', 'Unieś ręce, ściągając łopatki, przytrzymaj 2 s.', 'Nie forsuj szyi, opuść powoli.'] } },
+    bagrow: { anim: 'bagrow', n: { tr: 'Çantalı kürek çekme', pl: 'Wiosłowanie z plecakiem' },
+      tip: { tr: ['Çantaya kitap veya su şişesi koy, öne eğil, sırt düz.', 'Dirsekleri geriye çek, kürek kemiklerini sık.', 'Yavaş indir, bel yuvarlanmasın.'],
+             pl: ['Włóż książki lub butelki do plecaka, pochyl się, plecy proste.', 'Pociągnij łokcie do tyłu, ściągnij łopatki.', 'Opuszczaj wolno, nie zaokrąglaj lędźwi.'] } },
     walk: { anim: 'march', sp: 1.3, n: { tr: 'Sakin yürüyüş', pl: 'Spokojny spacer' },
       tip: { tr: ['20-30 dk, konuşabileceğin tempoda yürü.', 'Su iç, sıcakta yürüme.', 'Çarpıntı veya baş dönmesinde dur.'],
              pl: ['20-30 min w tempie, w którym możesz rozmawiać.', 'Pij wodę, unikaj upału.', 'Przerwij przy kołataniu serca lub zawrotach głowy.'] } },
@@ -203,15 +221,15 @@
   // progressions: easy → hard
   const SLOTS = {
     push: ['pushupk', 'pushup', 'pushup_slow', 'pushdec'], squat: ['squat', 'squat_slow', 'squat_hold'], bridge: ['bridge', 'bridge1', 'bridge1_slow'],
-    core: ['deadbug', 'legraise'], bike: ['bicycle'], side: ['sideplank'], curl: ['curl'], dips: ['dips'],
+    core: ['deadbug', 'legraise'], bike: ['bicycle'], side: ['sideplank'], curl: ['curl'], dips: ['dips'], yt: ['yraise'], row: ['bagrow'],
     lunge: ['lunge'], pike: ['pike'], gwall: ['wallpush'], gchair: ['chair'], gbridge: ['bridge'], gdead: ['deadbug'], gbird: ['birddog'], superman: ['superman'], plank: ['plank'], deadbug: ['deadbug'], climber: ['climber']
   };
   // Mon, Tue, Wed, Thu, Fri, Sat, Sun
   const PROG_N = [
-    { title: { tr: 'Üst Vücut + Karın', pl: 'Góra ciała + brzuch' }, slots: ['push', 'pike', 'side', 'curl'] },
+    { title: { tr: 'Üst Vücut + Karın', pl: 'Góra ciała + brzuch' }, slots: ['push', 'yt', 'side', 'curl'] },
     { title: { tr: 'Alt Vücut + Alt Karın', pl: 'Dół ciała + dolny brzuch' }, slots: ['squat', 'lunge', 'bridge', 'core'] },
     null,
-    { title: { tr: 'Üst Vücut + Yan Karın', pl: 'Góra ciała + boczny brzuch' }, slots: ['push', 'dips', 'climber', 'bike'] },
+    { title: { tr: 'Üst Vücut + Yan Karın', pl: 'Góra ciała + boczny brzuch' }, slots: ['push', 'row', 'climber', 'bike'] },
     null,
     { title: { tr: 'Alt Vücut + Sırt + Karın', pl: 'Dół ciała + plecy + brzuch' }, slots: ['squat', 'bridge', 'superman', 'side'] },
     null
@@ -451,7 +469,12 @@
       ${protDay(k).length ? `<div class="plist">${protDay(k).slice().reverse().map(x => `<div class="pitem"><span>${x.n ? esc(x.n) + ' · ' : ''}<b>${x.g} g</b></span><button data-pdel="${x.id}" aria-label="x">✕</button></div>`).join('')}</div>` : `<small class="mut">${T.protNone}</small>`}
       <small class="mut">${me === 'beata' ? T.protTipG : T.protTip}</small></div>`;
   }
+  function amCard() {
+    const T = t(), done = load(`egz.${me}.amdone`, '') === dateKey(new Date());
+    return `<div class="card amcard"><div><b>🌅 ${T.amT}</b><small class="mut">${T.amSub}</small></div><button class="btn pri sm" id="amgo">${done ? '✓ ' : ''}▶</button></div>`;
+  }
   function bindProt() {
+    const ag = $('#amgo'); if (ag) ag.onclick = () => startSession('am');
     const v = $('#view');
     v.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => addProt(+b.dataset.pg, b.dataset.pn));
     v.querySelectorAll('[data-pdel]').forEach(b => b.onclick = () => {
@@ -547,14 +570,14 @@
       const ni = (sel + n) % 7;
       h += `<div class="hero rest" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
         <span class="chip">${esc(T.nextTrain(T.daysFull[ni], prog()[ni].title[lang]))}</span></div></div>`;
-      if (isA()) h += protCard();
+      if (isA()) h += protCard() + (me === 'ahmet' ? amCard() : '');
     } else {
       const done = isDone(dateOfIdx(sel));
       h += `<div class="hero ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[sel])}');--pp:${DAY_POS[sel]}"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
         <div class="chips">${(gentle() ? T.gChips : T.chips).map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
         ${done ? `<div class="donebadge">${T.completed} <button class="undo" data-undo="1">${T.undo}</button></div>` : ''}
         <button class="startbtn" id="go">▶ ${T.go}</button></div>`;
-      if (isA()) h += protCard();
+      if (isA()) h += protCard() + (me === 'ahmet' ? amCard() : '');
       h += `<div class="sec"><h3>${T.moves}</h3><small>${gentle() ? T.gSummary : T.summary}</small></div>`;
       D.slots.forEach((slot, k) => {
         const id = exOf(slot), n = SLOTS[slot].length, l = Math.min(lv[slot] || 0, n - 1);
@@ -769,7 +792,9 @@
   }
   async function keepAwake() { try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch {} }
 
+  const AM_IDS = ['catcow', 'chestopen', 'wallangel', 'childpose'];
   function buildSteps(dayIdx) {
+    if (dayIdx === 'am') return [{ ph: 'prep', sec: 5, nx: AM_IDS[0] }, ...AM_IDS.map(id => ({ ph: 'warm', id, sec: 60, label: t().amT }))];
     const ids = prog()[dayIdx].slots.map(exOf), C = CFG(), g = gentle();
     const s = g ? [{ ph: 'prep', sec: 5, nx: 'walk' }, { ph: 'warm', id: 'walk', sec: 90 }, { ph: 'warm', id: 'breath', sec: 90 }]
       : [{ ph: 'prep', sec: 5, nx: 'march' }, { ph: 'warm', id: 'march', sec: 60 }, { ph: 'warm', id: 'jacks', sec: 60 }];
@@ -808,7 +833,7 @@
     const pl = $('#player');
     pl.className = 'player ph-' + s.ph;
     const showId = s.id || s.nx;
-    const phase = s.ph === 'prep' ? T.prep : s.ph === 'warm' ? T.warm : s.ph === 'cool' ? T.cool : T.round(s.r, CFG().rounds);
+    const phase = s.label ? s.label : s.ph === 'prep' ? T.prep : s.ph === 'warm' ? T.warm : s.ph === 'cool' ? T.cool : T.round(s.r, CFG().rounds);
     $('#pPhase').textContent = phase;
     $('#pName').textContent = s.id ? EX[s.id].n[lang] : (s.ph === 'rest' ? T.rest : T.prep);
     $('#pSub').textContent = s.id ? EX[s.id].tip[lang][0] : `${T.next}: ${EX[showId].n[lang]}`;
@@ -872,6 +897,16 @@
     clearInterval(PL.int); PL.int = null;
     const T = t();
     const tk = dateKey(new Date());
+    if (PL.day === 'am') {
+      const okA = (Date.now() - PL.t0 - PL.pauseMs) / 1000 >= PL.total * 0.6;
+      if (okA) save(`egz.${me}.amdone`, tk);
+      $('#pFb').classList.add('hidden'); $('#pFbQ').textContent = '';
+      beep(990, 200); setTimeout(() => beep(1320, 350), 220); say(T.sayDone);
+      $('#player').className = 'player fin';
+      $('#pFinT').textContent = okA ? T.amDone : '⏭'; $('#pFinX').textContent = ''; $('#pFinB').textContent = T.close;
+      try { wake && wake.release(); } catch {} wake = null;
+      render(); return;
+    }
     const slots = {}; prog()[PL.day].slots.forEach(s => slots[s] = Math.min(lv[s] || 0, SLOTS[s].length - 1));
     const real = (Date.now() - PL.t0 - PL.pauseMs) / 1000, ok = real >= PL.total * 0.6;
     $('#pFb').classList.toggle('hidden', !ok);

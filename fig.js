@@ -84,6 +84,24 @@
     dips: { anchor: 'f1', at: [118, 129], dur: 900, hold: 250, keys: [
       P({ t: -90, h: -90, a1: 100, f1: 80, a2: 100, f2: 80, l1: 45, s1: 90, l2: 45, s2: 90 }),
       P({ t: -85, h: -80, a1: 170, f1: 80, a2: 170, f2: 80, l1: 15, s1: 70, l2: 15, s2: 70 })] },
+    catcow: { anchor: 'hip', at: [92, 105], dur: 1500, hold: 500, keys: [
+      P({ t: -20, h: -48, ...all(92, 92, 90, 180) }),
+      P({ t: -26, h: 22, ...all(92, 92, 90, 180) })] },
+    chestopen: { anchor: 'f1', at: [100, 130], dur: 1500, hold: 900, keys: [
+      P({ t: -88, h: -88 }),
+      P({ t: -95, h: -100, ...all(158, 165, 90, 90) })] },
+    wallangel: { anchor: 'f1', at: [104, 130], wallL: 95, dur: 1600, hold: 400, keys: [
+      P({ a1: 96, f1: 104, a2: 96, f2: 104 }),
+      P({ a1: -98, f1: -84, a2: -98, f2: -84 })] },
+    childpose: { anchor: 'hip', at: [86, 126], dur: 2200, hold: 900, keys: [
+      P({ t: -12, h: 8, ...all(10, 12, 10, 180) }),
+      P({ t: -4, h: 20, ...all(4, 6, 10, 180) })] },
+    yraise: { anchor: 'hip', at: [82, 124], dur: 900, hold: 550, keys: [
+      P({ t: 0, h: 0, ...all(0, 0, 180, 180) }),
+      P({ t: -4, h: -14, ...all(-26, -30, 180, 180) })] },
+    bagrow: { anchor: 'f1', at: [98, 130], dur: 1100, hold: 300, keys: [
+      P({ t: -22, h: -35, a1: 92, f1: 92, a2: 92, f2: 92, l1: 80, s1: 95, l2: 80, s2: 95 }),
+      P({ t: -22, h: -35, a1: 205, f1: 95, a2: 205, f2: 95, l1: 80, s1: 95, l2: 80, s2: 95 })] },
     fold: { anchor: 'f1', at: [95, 130], dur: 1600, hold: 1200, keys: [
       P({ a1: -92, f1: -90, a2: -92, f2: -90 }),
       P({ t: 30, h: 75, ...all(120, 140, 80, 80) })] },
@@ -146,6 +164,7 @@
       });
     }
     if (A.wall) { x1 = Math.max(x1, A.wall + 6); y0 = Math.min(y0, 40); }
+    if (A.wallL) { x0 = Math.min(x0, A.wallL - 6); y0 = Math.min(y0, 40); }
     let w = x1 - x0 + 20, h = y1 - y0 + 14;
     const R = 200 / 140;
     if (w / h < R) w = h * R; else h = w / R;
@@ -186,6 +205,7 @@
     const B = box(anim);
     el.innerHTML = `<svg viewBox="${B.x.toFixed(1)} ${B.y.toFixed(1)} ${B.w.toFixed(1)} ${B.h.toFixed(1)}" aria-hidden="true"><line class="gr" x1="${(B.x + 6).toFixed(1)}" y1="133" x2="${(B.x + B.w - 6).toFixed(1)}" y2="133"/>` +
       (A.wall ? `<line class="gr" x1="${A.wall + 2}" y1="${(B.y + 6).toFixed(1)}" x2="${A.wall + 2}" y2="133"/>` : '') +
+      (A.wallL ? `<line class="gr" x1="${A.wallL}" y1="${(B.y + 6).toFixed(1)}" x2="${A.wallL}" y2="133"/>` : '') +
       `<polyline class="${back} a2"/><polyline class="${back} l2"/><line class="tr"/><circle class="hd" r="9.5"/>` +
       `<polyline class="lf l1"/><polyline class="lf a1"/></svg>`;
     const s = el.firstChild;

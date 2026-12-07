@@ -307,3 +307,6 @@ main{padding:6px 16px 10px}
 .pb i.ok{background:#22c55e}
 .pb i.z{background:#ffffff1f}
 .pb small{font-size:10px;color:var(--mut)}
+
+.amcard{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.amcard small{display:block;margin-top:2px}
