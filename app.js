@@ -249,20 +249,19 @@
     pushup_slow: ['chest', 'arms', 'shoulders'], pushdec: ['chest', 'shoulders', 'arms'], wallpush: ['chest', 'arms'], pike: ['shoulders', 'arms'], superman: ['back', 'glutes'], plank: ['core', 'shoulders'],
     deadbug: ['core'], climber: ['core', 'hips', 'shoulders'], birddog: ['core', 'back'], walk: ['legs'], legraise: ['core', 'hips'], bicycle: ['core'], sideplank: ['core'], curl: ['arms'], dips: ['arms', 'chest'],
     catcow: ['back'], chestopen: ['chest', 'shoulders'], wallangel: ['shoulders', 'back'], childpose: ['back'], yraise: ['back', 'shoulders'], bagrow: ['back', 'arms'], hipflex: ['hips'], pelvtilt: ['core', 'glutes'], fold: ['legs', 'back'], breath: [] };
-  const PHOTO = { bicycle: 'bicycle', dips: 'dips', squat: 'squat', squat_slow: 'squat', squat_hold: 'squat', bridge: 'bridge', catcow: 'catcow', childpose: 'childpose', lunge: 'lunge', deadbug: 'deadbug', hipflex: 'hipflex', climber: 'climber', pelvtilt: 'pelvtilt', pushdec: 'pushdec', pushup: 'pushup', pushup_slow: 'pushup', sideplank: 'sideplank', bridge1: 'bridge1', bridge1_slow: 'bridge1', superman: 'superman' };
+  const PHOTO = { bicycle: 'bicycle', dips: 'dips', squat: 'squat', squat_slow: 'squat', squat_hold: 'squat', bridge: 'bridge', catcow: 'catcow', childpose: 'childpose', lunge: 'lunge', deadbug: 'deadbug', hipflex: 'hipflex', climber: 'climber', pelvtilt: 'pelvtilt', pushdec: 'pushdec', pushup: 'pushup', pushup_slow: 'pushup', sideplank: 'sideplank', bridge1: 'bridge1', bridge1_slow: 'bridge1', superman: 'superman', march: 'march', jacks: 'jacks', pushupk: 'pushupk', wallpush: 'wallpush', pike: 'pike', plank: 'plank', chair: 'chair', legraise: 'legraise', chestopen: 'chestopen', wallangel: 'wallangel', curl: 'curl', yraise: 'yraise', bagrow: 'bagrow', walk: 'walk', fold: 'fold', birddog: 'birddog', breath: 'breath' };
   const photoBlock = id => PHOTO[id] ? `<h4>${t().realT}</h4><div class="rphotos"><img src="img/ex/${PHOTO[id]}-0.jpg" alt="" loading="lazy"><img src="img/ex/${PHOTO[id]}-1.jpg" alt="" loading="lazy"></div><small class="mut">${t().realCredit}</small>` : '';
   function paintFig() {
     const f = $('#pFig'), id = PL.showId, ex = EX[id], T = t();
     f.removeAttribute('data-ex'); window.BSFig.unmount(f);
-    if (PHOTO[id] && load('egz.figmode', 'photo') === 'photo') {
+    if (PHOTO[id]) {
       f.className = 'fig big ph';
-      f.innerHTML = `<div class="rph"><img src="img/ex/${PHOTO[id]}-0.jpg" alt=""><img class="b" src="img/ex/${PHOTO[id]}-1.jpg" alt=""></div><span class="phsw">✏️ ${T.drawSw}</span>`;
+      f.innerHTML = `<div class="rph"><img src="img/ex/${PHOTO[id]}-0.jpg" alt=""><img class="b" src="img/ex/${PHOTO[id]}-1.jpg" alt=""></div>`;
     } else {
       f.className = 'fig big';
       window.BSFig.mount(f, ex.anim, ex.sp || 1, figClock, MUSM[id]);
-      if (PHOTO[id]) f.insertAdjacentHTML('beforeend', `<span class="phsw">📷 ${T.photoSw}</span>`);
     }
-    f.onclick = () => { if (!PHOTO[id]) return; save('egz.figmode', load('egz.figmode', 'photo') === 'photo' ? 'draw' : 'photo'); paintFig(); };
+    f.onclick = null;
   }
   const musChips = id => (MUSM[id] || []).length ? `<div class="mus">${MUSM[id].map(m => `<span>${t().musN[m]}</span>`).join('')}</div>` : '';
 
@@ -431,7 +430,9 @@
       window.BSFig.mount(el, ex.anim, ex.sp || 1, null, el.classList.contains('big') ? MUSM[el.dataset.ex] : null);
     });
   }
-  const figHtml = (id, cls = '', style = '') => `<div class="fig ${cls}" data-ex="${id}"${style ? ` style="${style}"` : ''}></div>`;
+  const figHtml = (id, cls = '', style = '') => PHOTO[id]
+    ? `<div class="fig ${cls} ph"><div class="rph"><img src="img/ex/${PHOTO[id]}-0.jpg" alt="" loading="lazy"><img class="b" src="img/ex/${PHOTO[id]}-1.jpg" alt="" loading="lazy"></div></div>`
+    : `<div class="fig ${cls}" data-ex="${id}"${style ? ` style="${style}"` : ''}></div>`;
   const ICON = {
     today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     food: '<svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>',
@@ -919,7 +920,7 @@
     const paint = () => {
       const id = exOf(slot), ex = EX[id], L = SLOTS[slot];
       let h = `<div><div class="figbig">${figHtml(id, 'big')}</div><h2>${esc(ex.n[lang])}</h2>${musChips(id)}
-        <h4>${T.howTo}</h4><ol class="tips">${ex.tip[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol>${photoBlock(id)}`;
+        <h4>${T.howTo}</h4><ol class="tips">${ex.tip[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
       if (L.length > 1) {
         h += `<h4>${T.chooseLevel}</h4><div class="levels">` + L.map((eid, i) =>
           `<button class="lvl ${eid === id ? 'on' : ''}" data-i="${i}">${figHtml(eid, 'xs')}<span><small>${T.level} ${i + 1}</small><b>${esc(EX[eid].n[lang])}</b></span></button>`).join('') + `</div>`;
@@ -1161,7 +1162,6 @@
     L.classList.remove('hidden');
     L.innerHTML = `<div class="photos">${['/api/bg', ...LOGIN_PHOTOS.slice(0, 3).map(id => PX(id, 1000))].map((u, i) => `<i style="background-image:url('${u}');animation-delay:${i * 6}s"></i>`).join('')}</div><div class="shade"></div><div class="logintop">${langPill()}</div>
       <div class="brand"><span class="logo">💪</span><h1>BE <b>STRONGER</b></h1></div>
-      <div class="scene"><div class="spot"></div>${figHtml('squat', 'sfig', '--shirt:#ff7a3d')}${figHtml('jacks', 'sfig mid', '--shirt:#facc15')}${figHtml('pushup', 'sfig', '--shirt:#38bdf8')}</div>
       <p class="quote" id="quote"></p>
       <p class="sub">${editMode ? T.pickEdit : T.pickProfile}</p><div class="profiles">` +
       Object.entries(PROFILES).map(([id, p]) => `<button class="prof ${editMode ? 'ed' : ''}" data-id="${id}">${avHtml(id)}<b>${p.name}</b>${editMode ? '<i class="pen">✏️</i>' : ''}</button>`).join('') +
