@@ -23,9 +23,11 @@
     squat: { anchor: 'f1', at: [108, 130], dur: 900, hold: 250, keys: [
       P({ a1: 80, f1: 80, a2: 80, f2: 80 }),
       P({ t: -55, h: -40, ...all(-5, -5, 10, 110) })] },
-    lunge: { anchor: 'f1', at: [128, 130], dur: 900, hold: 250, keys: [
+    lunge: { anchor: 'f1', at: [128, 130], dur: 700, hold: 200, keys: [
       P({ a1: 125, f1: 30, a2: 125, f2: 30 }),
-      P({ t: -87, a1: 125, f1: 30, a2: 125, f2: 30, l1: 5, s1: 90, l2: 120, s2: 170 })] },
+      P({ t: -89, a1: 125, f1: 30, a2: 125, f2: 30, l1: 70, s1: 92, l2: 112, s2: 125 }),
+      P({ t: -87, a1: 125, f1: 30, a2: 125, f2: 30, l1: 5, s1: 90, l2: 120, s2: 170 }),
+      P({ t: -89, a1: 125, f1: 30, a2: 125, f2: 30, l1: 70, s1: 92, l2: 112, s2: 125 })] },
     bridge: { mat: true, anchor: 'f1', at: [150, 128], dur: 900, hold: 450, keys: [
       P({ t: 180, h: 180, ...all(4, 0, -40, 62) }),
       P({ t: 160, h: 168, ...all(3, 0, -10, 74) })] },
@@ -72,7 +74,7 @@
     sideplank: { mat: true, anchor: 'f1', at: [150, 129], dur: 1600, hold: 400, keys: [
       P({ t: -153, h: -153, a1: 90, f1: 90, a2: -90, f2: -90, l1: 27, s1: 27, l2: 27, s2: 27 }),
       P({ t: -151, h: -151, a1: 90, f1: 90, a2: -95, f2: -95, l1: 28, s1: 28, l2: 28, s2: 28 })] },
-    pushdec: { mat: true, prop: 'bench', anchor: 'h1', at: [135, 129], dur: 800, hold: 150, keys: [
+    pushdec: { pin: true, mat: true, prop: 'bench', anchor: 'h1', at: [135, 129], dur: 800, hold: 150, keys: [
       P({ t: -7, h: -3, a1: 92, f1: 92, a2: 92, f2: 92, l1: 173, s1: 173, l2: 173, s2: 173 }),
       P({ t: 10, h: 15, a1: 176, f1: 41, a2: 176, f2: 41, l1: 190, s1: 190, l2: 190, s2: 190 })] },
     chairsit: { prop: 'chair', anchor: 'f1', at: [108, 130], dur: 1100, hold: 300, keys: [
@@ -84,7 +86,7 @@
     curl: { prop: 'bag', anchor: 'f1', at: [100, 130], dur: 1100, hold: 250, keys: [
       P({ a1: 88, f1: 90, a2: 88, f2: 90 }),
       P({ a1: 84, f1: -72, a2: 84, f2: -72 })] },
-    dips: { prop: 'chairH', anchor: 'h1', at: [96, 92], dur: 900, hold: 250, keys: [
+    dips: { pin: true, prop: 'chairH', anchor: 'h1', at: [96, 92], dur: 900, hold: 250, keys: [
       P({ t: -90, h: -90, a1: 100, f1: 80, a2: 100, f2: 80, l1: 45, s1: 90, l2: 45, s2: 90 }),
       P({ t: -85, h: -80, a1: 170, f1: 80, a2: 170, f2: 80, l1: 15, s1: 70, l2: 15, s2: 70 })] },
     catcow: { mat: true, anchor: 'hip', at: [92, 105], dur: 1500, hold: 500, keys: [
@@ -162,6 +164,10 @@
   // world-space joints of a pose
   function world(A, ms) { const { J, T } = placed(A, ms, 1); const W = {}; Object.keys(J).forEach(k => W[k] = T(J[k])); return W; }
 
+  const PINS = {};
+  function pins(name) { return PINS[name] || (PINS[name] = world(ANIMS[name], 0)); }
+  const MUS = { chest: ['chest'], shoulders: ['sh1', 'sh2'], arms: ['ua1', 'ua2'], back: ['back'], core: ['abs'], glutes: ['glute'], legs: ['th1', 'th2'], calves: ['cf1', 'cf2'], hips: ['hf1', 'hf2'] };
+
   // static props (chair, bench, mat) computed once per animation
   const PROPS = {};
   function props(name) {
@@ -209,9 +215,18 @@
 
   function draw(f, ms) {
     const A = ANIMS[f.anim];
-    const { p, at } = poseAt(A, ms, f.sp);
+    const { p: p0, at } = poseAt(A, ms, f.sp), p = Object.assign({}, p0);
     const J = joints(p, A.front), off = sb(at, J[A.anchor]), T = q => ad(q, off);
     const W = {}; Object.keys(J).forEach(k => W[k] = T(J[k]));
+    if (A.pin) {
+      const PN = pins(f.anim);
+      [1, 2].forEach(n => {
+        const hp = W['p' + n], ft = PN['f' + n], d = sb(ft, hp), L = Math.min(Math.hypot(d[0], d[1]), SEG.TH + SEG.SH - 0.1);
+        const base = Math.atan2(d[1], d[0]) / D2R, al = Math.acos(L / (SEG.TH + SEG.SH)) / D2R;
+        W['k' + n] = ad(hp, v(base - al, SEG.TH)); W['f' + n] = ft;
+        const kf = sb(ft, W['k' + n]); p['s' + n] = Math.atan2(kf[1], kf[0]) / D2R;
+      });
+    }
     const g = f.g;
     // limbs
     const foot = (sh, k, fa) => A.front ? ad(fa, [0, 0.1]) : ad(fa, v(Math.abs(Math.sin(sh * D2R)) < 0.45 ? sh : sh - 90, 7));
@@ -229,6 +244,12 @@
     g.hr.setAttribute('d', `M${f1x(h1[0])},${f1x(h1[1])} A8.2,8.2 0 0 1 ${f1x(h2[0])},${f1x(h2[1])}`);
     if (!A.front) { const e = pol(hc, 5, hd + 55); g.ey.setAttribute('cx', f1x(e[0])); g.ey.setAttribute('cy', f1x(e[1])); }
     g.sd.setAttribute('cx', f1x(W.hip[0]));
+    if (f.mus) {
+      const mid = [(W.hip[0] + W.neck[0]) / 2, (W.hip[1] + W.neck[1]) / 2], lp = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+      const SEGS = { chest: [mid, W.neck], abs: [W.hip, mid], back: [W.hip, W.neck], glute: [W.hip, lp(W.hip, lp(W.k1, W.k2, 0.5), 0.3)],
+        ua1: [W.s1, W.e1], ua2: [W.s2, W.e2], sh1: [W.s1, lp(W.s1, W.e1, 0.4)], sh2: [W.s2, lp(W.s2, W.e2, 0.4)], th1: [W.p1, W.k1], th2: [W.p2, W.k2], cf1: [W.k1, W.f1], cf2: [W.k2, W.f2], hf1: [W.p1, lp(W.p1, W.k1, 0.45)], hf2: [W.p2, lp(W.p2, W.k2, 0.45)] };
+      f.mus.forEach(([k, el]) => setL(el, SEGS[k][0], SEGS[k][1]));
+    }
     if (g.bag) { const m = [(W.h1[0] + W.h2[0]) / 2, (W.h1[1] + W.h2[1]) / 2]; g.bag.setAttribute('transform', `translate(${f1x(m[0])},${f1x(m[1])})`); }
   }
 
@@ -252,7 +273,7 @@
       `<line x1="${f1x(bx)}" y1="${f1x(y)}" x2="${f1x(bx - (p.flip ? 0 : 2))}" y2="${f1x(y - 30)}"/></g>`;
   }
 
-  function mount(el, anim, sp = 1, clock = null) {
+  function mount(el, anim, sp = 1, clock = null, mus = null) {
     const A = ANIMS[anim];
     if (!A) return;
     const B = box(anim), P = props(anim);
@@ -263,6 +284,7 @@
       (A.wall ? `<line class="wall" x1="${A.wall + 2}" y1="${f1x(B.y + 6)}" x2="${A.wall + 2}" y2="134"/>` : '') +
       (A.wallL ? `<line class="wall" x1="${A.wallL}" y1="${f1x(B.y + 6)}" x2="${A.wallL}" y2="134"/>` : '') +
       P.items.map(propSvg).join('') +
+      (mus && mus.length ? [...new Set(mus.flatMap(m => MUS[m] || []))].map(k => `<line class="mg mg-${k}"/>`).join('') : '') +
       L('pa b th2') + L('pa b sh2') + L('shoe b ft2') + L('sk b ua2') + L('sk b fa2') + `<circle class="hand b hn2" r="3.6"/>` +
       L('torso tr') + L('sk nk') + `<circle class="hd" r="9.6"/><path class="hair hr"/>` + (A.front ? '' : `<circle class="eye ey" r="1.3"/>`) +
       L('pa th1') + L('pa sh1') + L('shoe ft1') + L('sk ua1') + L('sk fa1') + `<circle class="hand hn1" r="3.6"/>` +
@@ -272,6 +294,7 @@
     const g = {};
     ['th1', 'sh1', 'ft1', 'ua1', 'fa1', 'hn1', 'th2', 'sh2', 'ft2', 'ua2', 'fa2', 'hn2', 'tr', 'nk', 'hd', 'hr', 'ey', 'sd', 'bag'].forEach(k => g[k] = q(k));
     const f = { el, anim, sp, clock, t0: performance.now() - Math.random() * 300, g };
+    if (mus && mus.length) f.mus = [...new Set(mus.flatMap(m => MUS[m] || []))].map(k => [k, s.querySelector('.mg-' + k)]);
     draw(f, clock ? clock() : 0);
     FIGS.add(f);
     if (!running) { running = true; requestAnimationFrame(loop); }

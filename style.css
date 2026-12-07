@@ -386,3 +386,11 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .chart.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
 .chart.empty small{color:var(--mut)}
 .card .plist{margin-bottom:0}
+.fig .mg{stroke:#ff2d55;stroke-width:21;opacity:.5;animation:mgp 1.6s ease-in-out infinite}
+.fig .mg-chest,.fig .mg-abs,.fig .mg-back,.fig .mg-glute{stroke-width:26}
+@keyframes mgp{50%{opacity:.18}}
+.mus{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 2px}
+.mus span{background:#ff2d5526;border:1px solid #ff2d5555;color:#ffb3c1;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700}
+.sheet .mus{justify-content:flex-start}
+.rphotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.rphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--card2)}
