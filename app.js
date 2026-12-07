@@ -24,7 +24,7 @@
       level: 'Seviye', chooseLevel: 'Seviye seç', howTo: 'Nasıl yapılır',
       start: '▶ Antrenmanı başlat · 20 dk', completed: '✓ Bu antrenman tamamlandı',
       tapTip: 'Harekete dokun, nasıl yapıldığını gör.', safety: 'Ağrı olursa dur.',
-      history: '📅 Geçmiş', last6: 'Son 6 hafta', legend: 'Yeşil = antrenman tamamlandı.', close: 'Kapat',
+      history: '📅 Geçmiş', last6: 'Son 6 hafta', legend: 'Yeşil = antrenman tamamlandı. Silmek için yeşil güne dokun.', close: 'Kapat',
       iconFor: n => `${n} için ikon seç`, changeIcon: 'İkonu değiştir',
       prep: 'Hazırlan', warm: 'Isınma', cool: 'Esneme', round: (r, n) => `Tur ${r}/${n}`, rest: 'Dinlen', next: 'Sıradaki',
       quit: 'Antrenman bitsin mi? Kaydedilmeyecek.', finTitle: 'Tebrikler!', finText: '20 dakikalık antrenman tamamlandı.',
@@ -68,7 +68,7 @@
       level: 'Poziom', chooseLevel: 'Wybierz poziom', howTo: 'Jak wykonać',
       start: '▶ Rozpocznij trening · 20 min', completed: '✓ Trening ukończony',
       tapTip: 'Dotknij ćwiczenia, aby zobaczyć, jak je wykonać.', safety: 'Przerwij przy bólu.',
-      history: '📅 Historia', last6: 'Ostatnie 6 tygodni', legend: 'Zielony = trening ukończony.', close: 'Zamknij',
+      history: '📅 Historia', last6: 'Ostatnie 6 tygodni', legend: 'Zielony = trening ukończony. Dotknij zielonego dnia, aby usunąć.', close: 'Zamknij',
       iconFor: n => `Wybierz ikonę: ${n}`, changeIcon: 'Zmień ikonę',
       prep: 'Przygotuj się', warm: 'Rozgrzewka', cool: 'Rozciąganie', round: (r, n) => `Runda ${r}/${n}`, rest: 'Odpoczynek', next: 'Następne',
       quit: 'Zakończyć trening? Nie zostanie zapisany.', finTitle: 'Brawo!', finText: '20-minutowy trening ukończony.',
@@ -461,7 +461,7 @@
     for (let i = 0; i < 42; i++) {
       const d = new Date(startD); d.setDate(startD.getDate() + i);
       const k = dateKey(d);
-      cells.push(`<div class="${isDone(k) ? 'ok' : ''} ${k === dateKey(t0) ? 'now' : ''}">${d.getDate()}</div>`);
+      cells.push(`<div class="${isDone(k) ? 'ok' : ''} ${k === dateKey(t0) ? 'now' : ''}" ${isDone(k) ? `data-k="${k}"` : ''}>${d.getDate()}</div>`);
     }
     let h = `<div class="stats">${stats.map(([e, v, l]) => `<div class="stat"><span>${e}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>
       ${bodyCard()}
@@ -474,6 +474,7 @@
     h += `</div>`;
     $('#view').innerHTML = h;
     mountFigs($('#view'));
+    $('#view').querySelectorAll('.hist [data-k]').forEach(c => c.onclick = () => { if (!confirm(`${c.dataset.k}\n${t().undoQ}`)) return; log[c.dataset.k] = { done: false, del: Date.now() }; persist(); render(); });
     $('#view').querySelectorAll('.lvrow').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
     if (bodyM === 'arm') bodyM = 'w';
     $('#view').querySelectorAll('.mchip').forEach(b => b.onclick = () => { bodyM = b.dataset.m; renderProgress(); });
