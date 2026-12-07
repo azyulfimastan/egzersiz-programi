@@ -37,7 +37,14 @@
       mTip: 'Haftada bir, sabah aç karnına ölç. Kolu en kalın yerinden, beli göbek hizasından ölç.', save: 'Kaydet', cancel: 'İptal', since: 'başlangıçtan beri',
       remT: '⏰ Hatırlatma', remText: 'Pzt, Sal, Per ve Cmt günleri bu saatte telefon takvimine hatırlatma eklenir.', remBtn: '📅 Takvime ekle',
       cloudT: '☁️ Bulut yedeği', cloudOk: x => `Açık · son yedek ${x}`, cloudWait: 'Yedekleniyor…', cloudErr: 'Bağlantı yok, sonra tekrar denenecek', cloudNeed: 'Açmak için çıkış yapıp tekrar giriş yap', syncNow: 'Şimdi yedekle',
-      hello: 'Merhaba,', today: 'BUGÜN', thisWeek: d => `Bu hafta ${d}/4`, moves: 'Hareketler',
+      gTitle: '🩺 Hafif mod (doktor önerisi)', gOn: 'Açık: sadece yürüyüş ve hafif egzersiz.', gOffQ: 'Doktorun yoğun egzersize onay verdi mi?',
+      gSummary: '4 hareket · 2 tur · 30 sn çalış / 40 sn dinlen', gExtra: '+ 3 dk ısınma, 1,5 dk nefes · yaklaşık 13 dk', gChips: ['⏱ 13 dk', '🩺 Hafif', '🗣 Konuşabileceğin tempo'],
+      walkText: 'Bugün 20-30 dakika, konuşabileceğin tempoda sakin bir yürüyüş yap.', walkDone: '✓ Yürüyüşü tamamladım', walkOk: '✓ Yürüyüş tamamlandı',
+      chkT: 'Başlamadan önce', chk: ['Çarpıntı veya göğüs ağrısı var mı?', 'Baş dönmesi veya aşırı halsizlik var mı?', 'Ateş veya boğaz ağrısı var mı?'],
+      chkFood: 'Son 2-3 saatte bir şey yedim', chkStop: 'Bugün antrenman yapma, dinlen. Şikayet sürerse doktoruna danış.', chkFever: 'Ateş veya boğaz ağrısında doktoruna hemen haber ver.',
+      chkEat: 'Aç karnına başlama, önce hafif bir şey ye.', chkGo: '▶ Başla', yes: 'Evet', no: 'Hayır',
+      safeLine: 'Göğüs ağrısı, çarpıntı, nefes darlığı veya baş dönmesinde DUR.',
+      hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
       tabTrain: 'Antrenman', tabProg: 'İlerleme', tabProf: 'Profil',
@@ -70,7 +77,14 @@
       mTip: 'Mierz raz w tygodniu, rano na czczo. Ramię w najszerszym miejscu, talię na wysokości pępka.', save: 'Zapisz', cancel: 'Anuluj', since: 'od początku',
       remT: '⏰ Przypomnienie', remText: 'Przypomnienie w kalendarzu telefonu w pon, wt, czw i sob o tej godzinie.', remBtn: '📅 Dodaj do kalendarza',
       cloudT: '☁️ Kopia w chmurze', cloudOk: x => `Włączona · ostatnio ${x}`, cloudWait: 'Zapisywanie…', cloudErr: 'Brak połączenia, spróbuję później', cloudNeed: 'Aby włączyć, wyloguj się i zaloguj ponownie', syncNow: 'Zapisz teraz',
-      hello: 'Cześć,', today: 'DZISIAJ', thisWeek: d => `W tym tygodniu ${d}/4`, moves: 'Ćwiczenia',
+      gTitle: '🩺 Tryb łagodny (zalecenie lekarza)', gOn: 'Włączony: tylko spacery i lekkie ćwiczenia.', gOffQ: 'Czy lekarz pozwolił na intensywny wysiłek?',
+      gSummary: '4 ćwiczenia · 2 rundy · 30 s pracy / 40 s przerwy', gExtra: '+ 3 min rozgrzewki, 1,5 min oddechu · ok. 13 min', gChips: ['⏱ 13 min', '🩺 Łagodnie', '🗣 Tempo rozmowy'],
+      walkText: 'Dziś 20-30 minut spokojnego spaceru w tempie, w którym możesz rozmawiać.', walkDone: '✓ Spacer zrobiony', walkOk: '✓ Spacer ukończony',
+      chkT: 'Przed startem', chk: ['Czy masz kołatanie serca lub ból w klatce?', 'Czy masz zawroty głowy lub silne osłabienie?', 'Czy masz gorączkę lub ból gardła?'],
+      chkFood: 'Jadłam coś w ciągu ostatnich 2-3 godzin', chkStop: 'Dziś nie ćwicz, odpocznij. Jeśli objawy trwają, skontaktuj się z lekarzem.', chkFever: 'Przy gorączce lub bólu gardła od razu skontaktuj się z lekarzem.',
+      chkEat: 'Nie ćwicz na czczo, najpierw zjedz coś lekkiego.', chkGo: '▶ Start', yes: 'Tak', no: 'Nie',
+      safeLine: 'Przy bólu w klatce, kołataniu, duszności lub zawrotach głowy PRZERWIJ.',
+      hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
       tabTrain: 'Trening', tabProg: 'Postępy', tabProf: 'Profil',
@@ -128,6 +142,18 @@
     climber: { anim: 'climber', n: { tr: 'Mountain climber', pl: 'Mountain climbers' },
       tip: { tr: ['Şınav pozisyonunda başla.', 'Dizleri sırayla göğse çek.', 'Kalça yukarı kalkmasın.'],
              pl: ['Zacznij w pozycji pompki.', 'Przyciągaj kolana na zmianę do klatki.', 'Biodra nisko.'] } },
+    wallpush: { anim: 'wallpush', n: { tr: 'Duvar şınavı', pl: 'Pompki przy ścianie' },
+      tip: { tr: ['Duvardan bir kol boyu uzakta dur, eller omuz hizasında.', 'Göğsü yavaşça duvara yaklaştır, sonra it.', 'Acele etme, nefesini tutma.'],
+             pl: ['Stań na długość ręki od ściany, dłonie na wysokości barków.', 'Powoli zbliż klatkę do ściany, potem odepchnij.', 'Bez pośpiechu, nie wstrzymuj oddechu.'] } },
+    chair: { anim: 'squat', sp: 1.7, n: { tr: 'Sandalyeye otur-kalk', pl: 'Siad i wstawanie z krzesła' },
+      tip: { tr: ['Sağlam bir sandalyenin önünde dur.', 'Yavaşça otur, ellerini kullanmadan kalk.', 'Baş dönerse dur ve otur.'],
+             pl: ['Stań przed stabilnym krzesłem.', 'Powoli usiądź i wstań bez pomocy rąk.', 'Jeśli kręci się w głowie, przerwij i usiądź.'] } },
+    birddog: { anim: 'birddog', n: { tr: 'Bird dog (denge)', pl: 'Bird dog (równowaga)' },
+      tip: { tr: ['Eller ve dizler yerde, sırt düz.', 'Karşı kol ve bacağı yavaşça uzat, 2 sn tut.', 'Her tekrarda taraf değiştir.'],
+             pl: ['Dłonie i kolana na podłodze, plecy proste.', 'Powoli wyprostuj przeciwną rękę i nogę, przytrzymaj 2 s.', 'Zmieniaj stronę co powtórzenie.'] } },
+    walk: { anim: 'march', sp: 1.3, n: { tr: 'Sakin yürüyüş', pl: 'Spokojny spacer' },
+      tip: { tr: ['20-30 dk, konuşabileceğin tempoda yürü.', 'Su iç, sıcakta yürüme.', 'Çarpıntı veya baş dönmesinde dur.'],
+             pl: ['20-30 min w tempie, w którym możesz rozmawiać.', 'Pij wodę, unikaj upału.', 'Przerwij przy kołataniu serca lub zawrotach głowy.'] } },
     fold: { anim: 'fold', n: { tr: 'Öne eğilme esnemesi', pl: 'Skłon w przód' },
       tip: { tr: ['Dizler hafif bükük, öne eğil.', 'Ellerini bacaklarından aşağı kaydır.', 'Derin nefes al, zorlama.'],
              pl: ['Kolana lekko ugięte, pochyl się.', 'Przesuń dłonie wzdłuż nóg w dół.', 'Oddychaj głęboko, bez forsowania.'] } },
@@ -139,10 +165,10 @@
   // progressions: easy → hard
   const SLOTS = {
     push: ['pushupk', 'pushup', 'pushup_slow'], squat: ['squat', 'squat_slow'], bridge: ['bridge', 'bridge1'],
-    lunge: ['lunge'], pike: ['pike'], superman: ['superman'], plank: ['plank'], deadbug: ['deadbug'], climber: ['climber']
+    lunge: ['lunge'], pike: ['pike'], gwall: ['wallpush'], gchair: ['chair'], gbridge: ['bridge'], gdead: ['deadbug'], gbird: ['birddog'], superman: ['superman'], plank: ['plank'], deadbug: ['deadbug'], climber: ['climber']
   };
   // Mon, Tue, Wed, Thu, Fri, Sat, Sun
-  const PROG = [
+  const PROG_N = [
     { title: { tr: 'Üst Vücut + Karın', pl: 'Góra ciała + brzuch' }, slots: ['push', 'superman', 'pike', 'plank'] },
     { title: { tr: 'Alt Vücut', pl: 'Dół ciała' }, slots: ['squat', 'lunge', 'bridge', 'deadbug'] },
     null,
@@ -151,7 +177,13 @@
     { title: { tr: 'Alt Vücut + Karın', pl: 'Dół ciała + brzuch' }, slots: ['squat', 'bridge', 'lunge', 'plank'] },
     null
   ];
-  const ROUNDS = 4, WORK = 40, REST = 20;
+  const GA = { title: { tr: 'Hafif Güç', pl: 'Lekka siła' }, slots: ['gwall', 'gchair', 'gbridge', 'gdead'] };
+  const GB = { title: { tr: 'Hafif Güç + Denge', pl: 'Lekka siła + równowaga' }, slots: ['gchair', 'gwall', 'gbird', 'gbridge'] };
+  const GW = { walk: true, title: { tr: 'Sakin yürüyüş', pl: 'Spokojny spacer' }, slots: [] };
+  const PROG_G = [GA, GW, GB, GW, GA, GW, null];
+  const gentle = () => me === 'beata' && meta.gentle !== false;
+  const prog = () => (gentle() ? PROG_G : PROG_N);
+  const CFG = () => (gentle() ? { rounds: 2, work: 30, rest: 40, target: 6 } : { rounds: 4, work: 40, rest: 20, target: 4 });
 
   // photos: Pexels (free license) — loaded from the Pexels image CDN
   const PX = (id, w = 900) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -197,7 +229,7 @@
     for (let i = 0; i < 400; i++) {
       const k = dateKey(d), idx = (d.getDay() + 6) % 7;
       if (isDone(k)) n++;
-      else if (PROG[idx] && i > 0) break;
+      else if (prog()[idx] && !prog()[idx].walk && i > 0) break;
       d.setDate(d.getDate() - 1);
     }
     return n;
@@ -222,6 +254,7 @@
     body = Object.values(map).sort((a, b) => a.d.localeCompare(b.d));
     const rm = d.meta || {};
     if ((rm.lvT || 0) > (meta.lvT || 0)) { lv = Object.assign({}, PROFILES[me].lv, d.lv); meta.lvT = rm.lvT; }
+    if ((rm.gT || 0) > (meta.gT || 0)) { meta.gentle = rm.gentle; meta.gT = rm.gT; }
     if ((rm.avT || 0) > (meta.avT || 0) && d.avatar) { save(`egz.${me}.avatar`, d.avatar); meta.avT = rm.avT; }
   }
   async function pull() {
@@ -330,14 +363,26 @@
 
   function weekStrip() {
     const T = t(), wd = weekDone();
-    return `<div class="weekcard"><div class="wtop"><b>${T.thisWeek(wd)}</b><div class="wbar"><i style="width:${Math.min(100, wd / 4 * 100)}%"></i></div></div><div class="days">` +
-      T.days.map((d, i) => `<button class="${i === sel ? 'sel' : ''} ${i === todayIdx() ? 'today' : ''} ${PROG[i] ? '' : 'off'} ${isDone(dateOfIdx(i)) ? 'ok' : ''}" data-i="${i}"><span>${d}</span><i>${isDone(dateOfIdx(i)) ? '✓' : PROG[i] ? '●' : '·'}</i></button>`).join('') +
+    return `<div class="weekcard"><div class="wtop"><b>${T.thisWeek(wd, CFG().target)}</b><div class="wbar"><i style="width:${Math.min(100, wd / CFG().target * 100)}%"></i></div></div><div class="days">` +
+      T.days.map((d, i) => `<button class="${i === sel ? 'sel' : ''} ${i === todayIdx() ? 'today' : ''} ${prog()[i] ? '' : 'off'} ${isDone(dateOfIdx(i)) ? 'ok' : ''}" data-i="${i}"><span>${d}</span><i>${isDone(dateOfIdx(i)) ? '✓' : prog()[i] ? '●' : '·'}</i></button>`).join('') +
       `</div></div>`;
   }
 
   function renderTrain() {
-    const T = t(), D = PROG[sel];
+    const T = t(), D = prog()[sel];
     let h = weekStrip();
+    if (D && D.walk) {
+      const label0 = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase(), wd0 = isDone(dateOfIdx(sel));
+      h += `<div class="hero rest ${wd0 ? 'done' : ''}" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label0}</small><h2>${D.title[lang]}</h2><p>${T.walkText}</p></div>
+        ${wd0 ? `<div class="donebadge">${T.walkOk}</div>` : sel <= todayIdx() ? `<button class="startbtn" id="walked">${T.walkDone}</button>` : ''}</div>`;
+      h += `<div class="sec"><h3>${T.howTo}</h3></div><button class="excard" data-ex="walk">${figHtml('walk', 'sm')}<div class="exinfo"><b>${EX.walk.n[lang]}</b><small>20-30 min</small></div><span class="chev">›</span></button>`;
+      h += `<div class="advice down"><b>${T.gTitle}</b><p>${T.safeLine}</p></div>`;
+      $('#view').innerHTML = h; mountFigs($('#view'));
+      $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
+      $('#view').querySelector('[data-ex=walk]').onclick = () => openExercise('walk');
+      const wb = $('#walked'); if (wb) wb.onclick = () => { log[dateOfIdx(sel)] = { done: true, walk: true, min: 25 }; persist(); render(); };
+      return;
+    }
     if (D) {
       [...new Set(D.slots)].map(levelAdvice).filter(Boolean).forEach(a => {
         const L = SLOTS[a.slot], up = a.to > a.cur;
@@ -347,31 +392,31 @@
     }
     const label = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase();
     if (!D) {
-      let n = 1; while (!PROG[(sel + n) % 7] && n < 7) n++;
+      let n = 1; while (!prog()[(sel + n) % 7] && n < 7) n++;
       const ni = (sel + n) % 7;
       h += `<div class="hero rest" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
-        <span class="chip">${esc(T.nextTrain(T.daysFull[ni], PROG[ni].title[lang]))}</span></div></div>`;
+        <span class="chip">${esc(T.nextTrain(T.daysFull[ni], prog()[ni].title[lang]))}</span></div></div>`;
     } else {
       const done = isDone(dateOfIdx(sel));
       h += `<div class="hero ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[sel])}');--pp:${DAY_POS[sel]}"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
-        <div class="chips">${T.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
+        <div class="chips">${(gentle() ? T.gChips : T.chips).map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
         ${done ? `<div class="donebadge">${T.completed}</div>` : ''}
         <button class="startbtn" id="go">▶ ${T.go}</button></div>`;
-      h += `<div class="sec"><h3>${T.moves}</h3><small>${T.summary}</small></div>`;
+      h += `<div class="sec"><h3>${T.moves}</h3><small>${gentle() ? T.gSummary : T.summary}</small></div>`;
       D.slots.forEach((slot, k) => {
         const id = exOf(slot), n = SLOTS[slot].length, l = Math.min(lv[slot] || 0, n - 1);
         h += `<button class="excard" data-slot="${slot}"><span class="num">${k + 1}</span>${figHtml(id, 'sm')}<div class="exinfo"><b>${esc(EX[id].n[lang])}</b>` +
-          `<small>${n > 1 ? `${T.level} ${l + 1}/${n} · ` : ''}40 sn × 4</small>` +
+          `<small>${n > 1 ? `${T.level} ${l + 1}/${n} · ` : ''}${CFG().work} s × ${CFG().rounds}</small>` +
           (n > 1 ? `<span class="lvdots">${SLOTS[slot].map((_, j) => `<i class="${j <= l ? 'on' : ''}"></i>`).join('')}</span>` : '') +
           `</div><span class="chev">›</span></button>`;
       });
-      h += `<p class="hint">${T.tapTip} ${T.extra}. ${T.safety}</p>`;
+      h += `<p class="hint">${T.tapTip} ${gentle() ? T.gExtra : T.extra}. ${gentle() ? T.safeLine : T.safety}</p>`;
     }
     $('#view').innerHTML = h;
     mountFigs($('#view'));
     $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
     $('#view').querySelectorAll('.excard').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
-    const go = $('#go'); if (go) go.onclick = () => startSession(sel);
+    const go = $('#go'); if (go) go.onclick = () => (gentle() ? openCheck(sel) : startSession(sel));
     $('#view').querySelectorAll('[data-apply]').forEach(b => b.onclick = () => { setLevel(b.dataset.apply, +b.dataset.to); render(); });
     $('#view').querySelectorAll('[data-later]').forEach(b => b.onclick = () => { save(`egz.${me}.dism`, [...dismissed(), b.dataset.later].slice(-50)); render(); });
   }
@@ -379,7 +424,7 @@
   function renderProgress() {
     const T = t();
     const total = Object.values(log).filter(x => x && x.done).length;
-    const stats = [['🏋️', total, T.stTotal], ['🔥', streak(), T.stStreak], ['📅', `${weekDone()}/4`, T.stWeek], ['⏱', total * 20, T.stMin]];
+    const stats = [['🏋️', total, T.stTotal], ['🔥', streak(), T.stStreak], ['📅', `${weekDone()}/${CFG().target}`, T.stWeek], ['⏱', Object.values(log).reduce((a, x) => a + (x && x.done ? (x.min || 20) : 0), 0), T.stMin]];
     const cells = [];
     const t0 = new Date(), startD = new Date(t0); startD.setDate(t0.getDate() - todayIdx() - 7 * 5);
     for (let i = 0; i < 42; i++) {
@@ -453,6 +498,7 @@
     $('#view').innerHTML = `<div class="card pcard"><button id="bigav" class="bigav">${avHtml(me)}<span class="pen">✏️</span></button><h2>${p.name}</h2><small class="mut">${p.h} cm${body.length && body[body.length - 1].w ? ` · ${fmt(body[body.length - 1].w)} kg` : ''} · ${T.weekPlan}</small></div>
       <div class="card"><div class="setrow"><span>🌐 ${T.language}</span>${langPill()}</div>
       <div class="setrow"><span>🔊 ${T.soundL}</span><button id="sndt" class="toggle ${sound ? 'on' : ''}"><i></i></button></div></div>
+      ${me === 'beata' ? `<div class="card"><div class="setrow"><span>${T.gTitle}</span><button id="gt" class="toggle ${gentle() ? 'on' : ''}"><i></i></button></div><small class="mut">${gentle() ? T.gOn : ''}</small></div>` : ''}
       <div class="card"><h3>${T.remT}</h3><p class="mut sm">${T.remText}</p><div class="remrow"><input id="remt" type="time" value="${load('egz.rem.time', '18:00')}"><button class="btn pri" id="rema">${T.remBtn}</button></div></div>
       <div class="card"><h3>${T.cloudT}</h3><div class="remrow"><span id="syncst" class="syncst ${syncSt}">${syncText()}</span>${pwOf(me) ? `<button class="btn sm" id="syncn">${T.syncNow}</button>` : ''}</div></div>
       <button class="btn dng wide" id="lo">${T.logoutL}</button><p class="credit">Photos: Pexels</p>`;
@@ -460,6 +506,7 @@
     $('#sndt').onclick = () => { sound = !sound; save('egz.sound.v1', sound); renderProfile(); };
     $('#rema').onclick = () => { const v = $('#remt').value || '18:00'; save('egz.rem.time', v); const u = `/api/ics?t=${encodeURIComponent(v)}&l=${lang}`; const w = window.open(u, '_blank'); if (!w) location.href = u; };
     const sn = $('#syncn'); if (sn) sn.onclick = push;
+    const gt = $('#gt'); if (gt) gt.onclick = () => { if (gentle() && !confirm(T.gOffQ)) return; meta.gentle = !gentle(); meta.gT = Date.now(); persist(); renderProfile(); };
     $('#lo').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} tab = 'train'; showLogin(); };
   }
 
@@ -469,6 +516,7 @@
   sheet.onclick = e => { if (e.target === sheet) closeSheet(); };
 
   function openExercise(slot) {
+    if (slot === 'walk') SLOTS.walk = ['walk'];
     const T = t();
     const paint = () => {
       const id = exOf(slot), ex = EX[id], L = SLOTS[slot];
@@ -483,6 +531,24 @@
       mountFigs(sheet);
       sheet.querySelectorAll('.lvl').forEach(b => b.onclick = () => { setLevel(slot, +b.dataset.i); paint(); render(); });
       $('#exc').onclick = closeSheet;
+    };
+    paint(); sheet.classList.remove('hidden');
+  }
+
+  function openCheck(dayIdx) {
+    const T = t(), ans = [null, null, null];
+    let ate = false;
+    const paint = () => {
+      const red = ans.slice(0, 2).some(x => x === true), fever = ans[2] === true, all = ans.every(x => x !== null);
+      sheet.innerHTML = `<div><h2>${T.chkT}</h2>` + T.chk.map((q, i) => `<div class="chk"><span>${q}</span><div class="yn"><button data-q="${i}" data-v="1" class="${ans[i] === true ? 'on bad' : ''}">${T.yes}</button><button data-q="${i}" data-v="0" class="${ans[i] === false ? 'on' : ''}">${T.no}</button></div></div>`).join('') +
+        `<label class="chk food"><input type="checkbox" id="ate" ${ate ? 'checked' : ''}><span>${T.chkFood}</span></label>` +
+        (fever ? `<div class="warnbox">${T.chkFever}</div>` : '') + (red || fever ? `<div class="warnbox">${T.chkStop}</div>` : '') +
+        (all && !red && !fever && !ate ? `<div class="infobox">${T.chkEat}</div>` : '') +
+        `<div class="row"><button class="btn" id="chc">${T.close}</button><button class="btn pri" id="chg" ${all && !red && !fever ? '' : 'disabled'}>${T.chkGo}</button></div></div>`;
+      sheet.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { ans[+b.dataset.q] = b.dataset.v === '1'; paint(); });
+      $('#ate').onchange = e => { ate = e.target.checked; paint(); };
+      $('#chc').onclick = closeSheet;
+      $('#chg').onclick = () => { closeSheet(); startSession(dayIdx); };
     };
     paint(); sheet.classList.remove('hidden');
   }
@@ -540,16 +606,18 @@
   async function keepAwake() { try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch {} }
 
   function buildSteps(dayIdx) {
-    const ids = PROG[dayIdx].slots.map(exOf);
-    const s = [{ ph: 'prep', sec: 5, nx: 'march' }, { ph: 'warm', id: 'march', sec: 60 }, { ph: 'warm', id: 'jacks', sec: 60 }];
-    for (let r = 1; r <= ROUNDS; r++) {
+    const ids = prog()[dayIdx].slots.map(exOf), C = CFG(), g = gentle();
+    const s = g ? [{ ph: 'prep', sec: 5, nx: 'walk' }, { ph: 'warm', id: 'walk', sec: 90 }, { ph: 'warm', id: 'breath', sec: 90 }]
+      : [{ ph: 'prep', sec: 5, nx: 'march' }, { ph: 'warm', id: 'march', sec: 60 }, { ph: 'warm', id: 'jacks', sec: 60 }];
+    for (let r = 1; r <= C.rounds; r++) {
       ids.forEach((id, j) => {
-        s.push({ ph: 'work', id, sec: WORK, r });
-        const last = r === ROUNDS && j === ids.length - 1;
-        if (!last) s.push({ ph: 'rest', sec: REST, r: j === ids.length - 1 ? r + 1 : r, nx: ids[(j + 1) % ids.length] });
+        s.push({ ph: 'work', id, sec: C.work, r });
+        const last = r === C.rounds && j === ids.length - 1;
+        if (!last) s.push({ ph: 'rest', sec: C.rest, r: j === ids.length - 1 ? r + 1 : r, nx: ids[(j + 1) % ids.length] });
       });
     }
-    s.push({ ph: 'cool', id: 'fold', sec: 60 }, { ph: 'cool', id: 'breath', sec: 60 });
+    if (g) s.push({ ph: 'cool', id: 'breath', sec: 90 });
+    else s.push({ ph: 'cool', id: 'fold', sec: 60 }, { ph: 'cool', id: 'breath', sec: 60 });
     return s;
   }
 
@@ -560,6 +628,7 @@
     keepAwake();
     PL.steps = buildSteps(dayIdx); PL.day = dayIdx; PL.paused = false;
     PL.total = PL.steps.reduce((a, s) => a + s.sec, 0);
+    $('#pSafe').textContent = gentle() ? t().safeLine : '';
     $('#player').classList.remove('hidden', 'fin');
     $('#pSnd').textContent = sound ? '🔊' : '🔇';
     $('#pPlay').textContent = '⏸';
@@ -575,7 +644,7 @@
     const pl = $('#player');
     pl.className = 'player ph-' + s.ph;
     const showId = s.id || s.nx;
-    const phase = s.ph === 'prep' ? T.prep : s.ph === 'warm' ? T.warm : s.ph === 'cool' ? T.cool : T.round(s.r, ROUNDS);
+    const phase = s.ph === 'prep' ? T.prep : s.ph === 'warm' ? T.warm : s.ph === 'cool' ? T.cool : T.round(s.r, CFG().rounds);
     $('#pPhase').textContent = phase;
     $('#pName').textContent = s.id ? EX[s.id].n[lang] : (s.ph === 'rest' ? T.rest : T.prep);
     $('#pSub').textContent = s.id ? EX[s.id].tip[lang][0] : `${T.next}: ${EX[showId].n[lang]}`;
@@ -639,8 +708,8 @@
     clearInterval(PL.int); PL.int = null;
     const T = t();
     const tk = dateKey(new Date());
-    const slots = {}; PROG[PL.day].slots.forEach(s => slots[s] = Math.min(lv[s] || 0, SLOTS[s].length - 1));
-    log[tk] = { done: true, day: PL.day, slots };
+    const slots = {}; prog()[PL.day].slots.forEach(s => slots[s] = Math.min(lv[s] || 0, SLOTS[s].length - 1));
+    log[tk] = { done: true, day: PL.day, slots, min: Math.round(PL.total / 60) };
     persist();
     $('#pFbQ').textContent = T.fbQ;
     $('#pFb').innerHTML = ['h', 'g', 'e'].map(f => `<button data-f="${f}">${T.fb[f]}</button>`).join('');
@@ -652,7 +721,7 @@
     beep(990, 200); setTimeout(() => beep(1320, 350), 220);
     say(T.sayDone);
     $('#player').className = 'player fin';
-    $('#pFinT').textContent = T.finTitle; $('#pFinX').textContent = T.finText; $('#pFinB').textContent = T.close;
+    $('#pFinT').textContent = T.finTitle; $('#pFinX').textContent = gentle() ? `${Math.round(PL.total / 60)} min ✓` : T.finText; $('#pFinB').textContent = T.close;
     try { wake && wake.release(); } catch {} wake = null;
     render();
   }

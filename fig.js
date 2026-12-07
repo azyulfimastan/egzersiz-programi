@@ -47,6 +47,14 @@
     plank: { anchor: 'f1', at: [38, 128], dur: 1600, hold: 400, keys: [
       P({ t: -13.5, h: -6, ...all(90, 0, 166.5, 166.5) }),
       P({ t: -12.5, h: -4, ...all(90, 0, 167.5, 167.5) })] },
+    wallpush: { anchor: 'f1', at: [62, 130], wall: 146, dur: 1100, hold: 250, keys: [
+      P({ t: -62, h: -55, ...all(6, 6, 118, 118) }),
+      P({ t: -50, h: -45, ...all(35, -65, 130, 130) })] },
+    birddog: { anchor: 'hip', at: [92, 105], dur: 1100, hold: 700, keys: [
+      P({ t: -22, h: -18, ...all(92, 92, 90, 180) }),
+      P({ t: -22, h: -22, a1: -12, f1: -12, a2: 92, f2: 92, l1: 90, s1: 180, l2: 185, s2: 185 }),
+      P({ t: -22, h: -18, ...all(92, 92, 90, 180) }),
+      P({ t: -22, h: -22, a2: -12, f2: -12, a1: 92, f1: 92, l2: 90, s2: 180, l1: 185, s1: 185 })] },
     deadbug: { anchor: 'hip', at: [108, 122], dur: 900, hold: 250, keys: [
       DB,
       { ...DB, a1: -175, f1: -178, l2: -8, s2: -8 },
@@ -116,6 +124,7 @@
         x0 = Math.min(x0, w[0] - r); x1 = Math.max(x1, w[0] + r); y0 = Math.min(y0, w[1] - r); y1 = Math.max(y1, w[1] + r);
       });
     }
+    if (A.wall) { x1 = Math.max(x1, A.wall + 6); y0 = Math.min(y0, 40); }
     let w = x1 - x0 + 20, h = y1 - y0 + 14;
     const R = 200 / 140;
     if (w / h < R) w = h * R; else h = w / R;
@@ -155,6 +164,7 @@
     const back = A.front ? 'lf' : 'lb';
     const B = box(anim);
     el.innerHTML = `<svg viewBox="${B.x.toFixed(1)} ${B.y.toFixed(1)} ${B.w.toFixed(1)} ${B.h.toFixed(1)}" aria-hidden="true"><line class="gr" x1="${(B.x + 6).toFixed(1)}" y1="133" x2="${(B.x + B.w - 6).toFixed(1)}" y2="133"/>` +
+      (A.wall ? `<line class="gr" x1="${A.wall + 2}" y1="${(B.y + 6).toFixed(1)}" x2="${A.wall + 2}" y2="133"/>` : '') +
       `<polyline class="${back} a2"/><polyline class="${back} l2"/><line class="tr"/><circle class="hd" r="9.5"/>` +
       `<polyline class="lf l1"/><polyline class="lf a1"/></svg>`;
     const s = el.firstChild;
