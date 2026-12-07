@@ -199,7 +199,7 @@
   // ---------- profiles ----------
   const PROFILES = {
     ahmet: { name: 'Ahmet', hash: 'f0e264f5cba40e060332bcd1df862f98bcaae6e4749f288d28998624508fe0b1', lv: { push: 1 }, w: 70, h: 170 },
-    beata: { name: 'Beata', hash: '618d663af0f1ec88a5a19defa65a2f80d06582a832510b12f475d80870bdb3ab', lv: { push: 0 }, w: 68, h: 165 }
+    beata: { name: 'Beata', hash: '618d663af0f1ec88a5a19defa65a2f80d06582a832510b12f475d80870bdb3ab', lv: { push: 0 }, w: 68, h: 160 }
   };
   const AVATARS = ['🦁','🦊','🐼','🐯','🐻','🦅','🐺','🦄','🐲','🔥','⚡','🚀','🌸','🌟','🏆','🎯','🥊','🏋️','🧘','🏃','🚴','💎','🌈','🦋'];
   const COLORS = ['#ef4444','#f59e0b','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#14b8a6'];
