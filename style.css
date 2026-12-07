@@ -235,7 +235,7 @@ main{padding:6px 16px 10px}
 .ctop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .ctop h3{margin:0}
 .btn.sm{flex:none;padding:8px 12px;font-size:13px;border-radius:12px}
-.mvals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.mvals{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
 .mchip{background:var(--card2);border:1.5px solid transparent;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:1px}
 .mchip.on{border-color:var(--b2)}
 .mchip small{color:var(--mut);font-size:11px;font-weight:700}

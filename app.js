@@ -34,7 +34,7 @@
       downTitle: '🫶 Biraz hafifletelim mi?', downText: (a, b) => `Son 2 antrenman zor geldi: ${a} → ${b}`,
       apply: 'Değiştir', later: 'Sonra',
       bodyT: 'Vücut ölçüleri', addM: '+ Ölçü ekle', mW: 'Kilo', mWaist: 'Bel', mArm: 'Kol', noData: 'Henüz ölçü yok',
-      mTip: 'Haftada bir, sabah aç karnına ölç. Kolu en kalın yerinden, beli göbek hizasından ölç.', save: 'Kaydet', cancel: 'İptal', since: 'başlangıçtan beri',
+      mTip: 'Haftada bir, sabah aç karnına ölç. Beli göbek hizasından ölç.', save: 'Kaydet', cancel: 'İptal', since: 'başlangıçtan beri',
       remT: '⏰ Hatırlatma', remText: 'Pzt, Sal, Per ve Cmt günleri bu saatte telefon takvimine hatırlatma eklenir.', remBtn: '📅 Takvime ekle',
       cloudT: '☁️ Bulut yedeği', cloudOk: x => `Açık · son yedek ${x}`, cloudWait: 'Yedekleniyor…', cloudErr: 'Bağlantı yok, sonra tekrar denenecek', cloudNeed: 'Açmak için çıkış yapıp tekrar giriş yap', syncNow: 'Şimdi yedekle',
       gTitle: '🩺 Hafif mod (doktor önerisi)', gOn: 'Açık: sadece yürüyüş ve hafif egzersiz.', gOffQ: 'Doktorun yoğun egzersize onay verdi mi?',
@@ -77,7 +77,7 @@
       downTitle: '🫶 Może trochę lżej?', downText: (a, b) => `Ostatnie 2 treningi były ciężkie: ${a} → ${b}`,
       apply: 'Zmień', later: 'Później',
       bodyT: 'Pomiary ciała', addM: '+ Dodaj pomiar', mW: 'Waga', mWaist: 'Talia', mArm: 'Ramię', noData: 'Brak pomiarów',
-      mTip: 'Mierz raz w tygodniu, rano na czczo. Ramię w najszerszym miejscu, talię na wysokości pępka.', save: 'Zapisz', cancel: 'Anuluj', since: 'od początku',
+      mTip: 'Mierz raz w tygodniu, rano na czczo. Talię na wysokości pępka.', save: 'Zapisz', cancel: 'Anuluj', since: 'od początku',
       remT: '⏰ Przypomnienie', remText: 'Przypomnienie w kalendarzu telefonu w pon, wt, czw i sob o tej godzinie.', remBtn: '📅 Dodaj do kalendarza',
       cloudT: '☁️ Kopia w chmurze', cloudOk: x => `Włączona · ostatnio ${x}`, cloudWait: 'Zapisywanie…', cloudErr: 'Brak połączenia, spróbuję później', cloudNeed: 'Aby włączyć, wyloguj się i zaloguj ponownie', syncNow: 'Zapisz teraz',
       gTitle: '🩺 Tryb łagodny (zalecenie lekarza)', gOn: 'Włączony: tylko spacery i lekkie ćwiczenia.', gOffQ: 'Czy lekarz pozwolił na intensywny wysiłek?',
@@ -468,11 +468,12 @@
     $('#view').innerHTML = h;
     mountFigs($('#view'));
     $('#view').querySelectorAll('.lvrow').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
+    if (bodyM === 'arm') bodyM = 'w';
     $('#view').querySelectorAll('.mchip').forEach(b => b.onclick = () => { bodyM = b.dataset.m; renderProgress(); });
     $('#addm').onclick = openBody;
   }
 
-  const MET = [['w', 'mW', 'kg'], ['waist', 'mWaist', 'cm'], ['arm', 'mArm', 'cm']];
+  const MET = [['w', 'mW', 'kg'], ['waist', 'mWaist', 'cm']];
   const fmt = v => (Math.round(v * 10) / 10).toLocaleString(lang === 'pl' ? 'pl-PL' : 'tr-TR');
   function bodyCard() {
     const T = t();
