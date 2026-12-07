@@ -276,3 +276,5 @@ main{padding:6px 16px 10px}
 
 .card.nut{background:linear-gradient(135deg,#22c55e1f,#15803d0d);border-color:#22c55e40}
 .card.nut b{font-size:15px}.card.nut p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#dcfce7}
+
+.undo{margin-left:8px;border:0;background:#0003;color:#fff;border-radius:10px;padding:4px 10px;font-size:12px;font-weight:800}

@@ -47,6 +47,7 @@
       mRemT: '📏 Haftalık ölçüm zamanı', mRemX: 'Belini ve kilonu ölç. İlerlemeyi en iyi bel ölçüsü gösterir.', mRemB: 'Ölç',
       nutT: '🥗 Beslenme ipucu', nut: ['Her öğünde bir protein kaynağı olsun: yumurta, et, balık, yoğurt, lor, baklagil.', 'Aç karnına antrenman yapma; 1-2 saat önce hafif bir şey ye.', 'Gün boyu su iç; antrenmandan sonra bir bardak fazladan.', 'Antrenmandan sonra protein içeren bir öğün kasların toparlanmasına yardım eder.', 'Şekerli içecekler ve beyaz unlu ürünler yerine sebze ve tam tahıl seç.'],
       gPlan: 'Pzt, Çar, Cum hafif güç · Sal, Per, Cmt yürüyüş', gRem: 'Pazar hariç her gün bu saatte telefon takvimine hatırlatma eklenir.',
+      undo: '↺ Geri al', undoQ: 'Bu günün kaydı silinsin mi?', notSaved: 'Antrenmanın çoğu atlandığı için kaydedilmedi.', preM: 'Başlamadan önce: kilo ve bel', skip: 'Atla',
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -90,6 +91,7 @@
       mRemT: '📏 Czas na cotygodniowy pomiar', mRemX: 'Zmierz talię i wagę. Postępy najlepiej pokazuje obwód talii.', mRemB: 'Zmierz',
       nutT: '🥗 Wskazówka żywieniowa', nut: ['W każdym posiłku miej źródło białka: jajka, mięso, ryby, jogurt, twaróg, strączki.', 'Nie ćwicz na czczo; zjedz coś lekkiego 1-2 godziny wcześniej.', 'Pij wodę przez cały dzień; po treningu jedną szklankę więcej.', 'Posiłek z białkiem po treningu pomaga mięśniom się zregenerować.', 'Zamiast słodkich napojów i białej mąki wybieraj warzywa i produkty pełnoziarniste.'],
       gPlan: 'Pon, Śr, Pt lekka siła · Wt, Czw, Sob spacer', gRem: 'Przypomnienie w kalendarzu codziennie oprócz niedzieli o tej godzinie.',
+      undo: '↺ Cofnij', undoQ: 'Usunąć zapis z tego dnia?', notSaved: 'Trening nie został zapisany, bo większość pominięto.', preM: 'Przed startem: waga i talia', skip: 'Pomiń',
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -252,8 +254,9 @@
   function merge(d) {
     if (!d || !d.v) return;
     Object.entries(d.log || {}).forEach(([k, e]) => {
-      if (!log[k]) log[k] = e;
-      else if (!log[k].fb && e && e.fb) log[k].fb = e.fb;
+      const st = x => (x && (x.del || x.ts)) || 0;
+      if (!log[k] || st(e) > st(log[k])) log[k] = e;
+      else if (log[k].done && !log[k].fb && e && e.fb) log[k].fb = e.fb;
     });
     const map = {}; (d.body || []).forEach(x => map[x.d] = x);
     (d.body && d.body.length ? body.filter(x => !x.seed) : body).forEach(x => map[x.d] = Object.assign({}, map[x.d], x));
@@ -386,6 +389,7 @@
   }
   function bindTrainExtras() {
     const mb = $('#mrem'); if (mb) mb.onclick = () => { tab = 'prog'; renderApp(); openBody(); };
+    const ub = $('#view').querySelector('[data-undo]'); if (ub) ub.onclick = () => { if (!confirm(t().undoQ)) return; log[dateOfIdx(sel)] = { done: false, del: Date.now() }; persist(); render(); };
     const ml = $('#mlater'); if (ml) ml.onclick = () => { save(`egz.${me}.mlater`, dateKey(new Date())); render(); };
   }
 
@@ -396,13 +400,13 @@
     if (D && D.walk) {
       const label0 = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase(), wd0 = isDone(dateOfIdx(sel));
       h += `<div class="hero rest ${wd0 ? 'done' : ''}" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label0}</small><h2>${D.title[lang]}</h2><p>${T.walkText}</p></div>
-        ${wd0 ? `<div class="donebadge">${T.walkOk}</div>` : sel <= todayIdx() ? `<button class="startbtn" id="walked">${T.walkDone}</button>` : ''}</div>`;
+        ${wd0 ? `<div class="donebadge">${T.walkOk} <button class="undo" data-undo="1">${T.undo}</button></div>` : sel <= todayIdx() ? `<button class="startbtn" id="walked">${T.walkDone}</button>` : ''}</div>`;
       h += `<div class="sec"><h3>${T.howTo}</h3></div><button class="excard" data-ex="walk">${figHtml('walk', 'sm')}<div class="exinfo"><b>${EX.walk.n[lang]}</b><small>20-30 min</small></div><span class="chev">›</span></button>`;
       h += `<div class="advice down"><b>${T.gTitle}</b><p>${T.safeLine}</p></div>` + nutCard();
       $('#view').innerHTML = h; mountFigs($('#view')); bindTrainExtras();
       $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
       $('#view').querySelector('[data-ex=walk]').onclick = () => openExercise('walk');
-      const wb = $('#walked'); if (wb) wb.onclick = () => { log[dateOfIdx(sel)] = { done: true, walk: true, min: 25 }; persist(); render(); };
+      const wb = $('#walked'); if (wb) wb.onclick = () => { log[dateOfIdx(sel)] = { done: true, walk: true, min: 25, ts: Date.now() }; persist(); render(); };
       return;
     }
     if (D) {
@@ -422,7 +426,7 @@
       const done = isDone(dateOfIdx(sel));
       h += `<div class="hero ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[sel])}');--pp:${DAY_POS[sel]}"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
         <div class="chips">${(gentle() ? T.gChips : T.chips).map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
-        ${done ? `<div class="donebadge">${T.completed}</div>` : ''}
+        ${done ? `<div class="donebadge">${T.completed} <button class="undo" data-undo="1">${T.undo}</button></div>` : ''}
         <button class="startbtn" id="go">▶ ${T.go}</button></div>`;
       h += `<div class="sec"><h3>${T.moves}</h3><small>${gentle() ? T.gSummary : T.summary}</small></div>`;
       D.slots.forEach((slot, k) => {
@@ -440,7 +444,10 @@
     mountFigs($('#view'));
     $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
     $('#view').querySelectorAll('.excard').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
-    const go = $('#go'); if (go) go.onclick = () => (gentle() ? openCheck(sel) : startSession(sel));
+    const go = $('#go'); if (go) go.onclick = () => {
+      const run = () => (gentle() ? openCheck(sel) : startSession(sel));
+      if (needMeasure()) openBody(run); else run();
+    };
     $('#view').querySelectorAll('[data-apply]').forEach(b => b.onclick = () => { setLevel(b.dataset.apply, +b.dataset.to); render(); });
     $('#view').querySelectorAll('[data-later]').forEach(b => b.onclick = () => { save(`egz.${me}.dism`, [...dismissed(), b.dataset.later].slice(-50)); render(); });
   }
@@ -502,19 +509,20 @@
       xy.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#fff"/>`).join('') +
       `<text x="${P}" y="11" class="cl">${fmt(mx)}</text><text x="${P}" y="${H - 2}" class="cl">${fmt(mn)}</text><text x="${W - P}" y="${H - 2}" class="cl" text-anchor="end">${pts[pts.length - 1].d.slice(5).split('-').reverse().join('.')}</text></svg>`;
   }
-  function openBody() {
+  function openBody(after) {
     const T = t(), last = body[body.length - 1] || {};
-    sheet.innerHTML = `<div><h2>${T.bodyT}</h2><p class="mut">${T.mTip}</p><div class="mform">` +
+    sheet.innerHTML = `<div><h2>${after ? T.preM : T.bodyT}</h2><p class="mut">${T.mTip}</p><div class="mform">` +
       MET.map(([k, lab, u]) => `<label><span>${T[lab]} (${u})</span><input id="m_${k}" type="number" inputmode="decimal" step="0.1" min="0" value="${last[k] != null ? last[k] : ''}"></label>`).join('') +
-      `</div><div class="row"><button class="btn" id="mc">${T.cancel}</button><button class="btn pri" id="ms">${T.save}</button></div></div>`;
+      `</div><div class="row"><button class="btn" id="mc">${after ? T.skip : T.cancel}</button><button class="btn pri" id="ms">${T.save}</button></div></div>`;
     sheet.classList.remove('hidden');
-    $('#mc').onclick = closeSheet;
+    $('#mc').onclick = () => { closeSheet(); if (after) { save(`egz.${me}.mlater`, dateKey(new Date())); after(); } };
     $('#ms').onclick = () => {
       const e = { d: dateKey(new Date()) };
       MET.forEach(([k]) => { const v = parseFloat(String($('#m_' + k).value).replace(',', '.')); if (v > 0 && v < 500) e[k] = v; });
       if (Object.keys(e).length < 2) return;
       body = body.filter(x => x.d !== e.d).concat(e).sort((a, b) => a.d.localeCompare(b.d));
-      persist(); closeSheet(); renderProgress();
+      persist(); closeSheet();
+      if (after) { render(); after(); } else if (tab === 'prog') renderProgress(); else render();
     };
   }
 
@@ -651,7 +659,7 @@
   function startSession(dayIdx) {
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); } catch {}
     keepAwake();
-    PL.steps = buildSteps(dayIdx); PL.day = dayIdx; PL.paused = false;
+    PL.steps = buildSteps(dayIdx); PL.day = dayIdx; PL.paused = false; PL.t0 = Date.now(); PL.pauseMs = 0;
     PL.total = PL.steps.reduce((a, s) => a + s.sec, 0);
     $('#pSafe').textContent = gentle() ? t().safeLine : '';
     $('#player').classList.remove('hidden', 'fin');
@@ -713,10 +721,10 @@
 
   function togglePause() {
     if (PL.paused) {
-      PL.paused = false; PL.end = Date.now() + PL.rem; PL.figAt = performance.now();
+      PL.paused = false; PL.end = Date.now() + PL.rem; PL.figAt = performance.now(); PL.pauseMs += Date.now() - PL.pauseAt;
       $('#pPlay').textContent = '⏸'; keepAwake();
     } else {
-      PL.paused = true; PL.rem = Math.max(0, PL.end - Date.now()); PL.figBase = figClock();
+      PL.paused = true; PL.pauseAt = Date.now(); PL.rem = Math.max(0, PL.end - Date.now()); PL.figBase = figClock();
       $('#pPlay').textContent = '▶';
     }
   }
@@ -734,9 +742,10 @@
     const T = t();
     const tk = dateKey(new Date());
     const slots = {}; prog()[PL.day].slots.forEach(s => slots[s] = Math.min(lv[s] || 0, SLOTS[s].length - 1));
-    log[tk] = { done: true, day: PL.day, slots, min: Math.round(PL.total / 60) };
-    persist();
-    $('#pFbQ').textContent = T.fbQ;
+    const real = (Date.now() - PL.t0 - PL.pauseMs) / 1000, ok = real >= PL.total * 0.6;
+    $('#pFb').classList.toggle('hidden', !ok);
+    if (ok) { log[tk] = { done: true, day: PL.day, slots, min: Math.round(PL.total / 60), ts: Date.now() }; persist(); }
+    $('#pFbQ').textContent = ok ? T.fbQ : T.notSaved;
     $('#pFb').innerHTML = ['h', 'g', 'e'].map(f => `<button data-f="${f}">${T.fb[f]}</button>`).join('');
     $('#pFb').querySelectorAll('button').forEach(b => b.onclick = () => {
       log[tk].fb = b.dataset.f; persist();
@@ -746,13 +755,13 @@
     beep(990, 200); setTimeout(() => beep(1320, 350), 220);
     say(T.sayDone);
     $('#player').className = 'player fin';
-    $('#pFinT').textContent = T.finTitle; $('#pFinX').textContent = gentle() ? `${Math.round(PL.total / 60)} min ✓` : T.finText; $('#pFinB').textContent = T.close;
+    $('#pFinT').textContent = ok ? T.finTitle : '⏭'; $('#pFinX').textContent = !ok ? '' : gentle() ? `${Math.round(PL.total / 60)} min ✓` : T.finText; $('#pFinB').textContent = T.close;
     try { wake && wake.release(); } catch {} wake = null;
     render();
   }
 
   $('#pPlay').onclick = togglePause;
-  $('#pSkip').onclick = () => { if (PL.i < PL.steps.length) { PL.paused = false; $('#pPlay').textContent = '⏸'; go(PL.i + 1); } };
+  $('#pSkip').onclick = () => { if (PL.i < PL.steps.length) { if (PL.paused) PL.pauseMs += Date.now() - PL.pauseAt; PL.paused = false; $('#pPlay').textContent = '⏸'; go(PL.i + 1); } };
   $('#pX').onclick = () => { if (!PL.paused) togglePause(); if (confirm(t().quit)) stopPlayer(); else togglePause(); };
   $('#pSnd').onclick = () => { sound = !sound; save('egz.sound.v1', sound); $('#pSnd').textContent = sound ? '🔊' : '🔇'; if (!sound) try { speechSynthesis.cancel(); } catch {} };
   $('#pFinB').onclick = stopPlayer;
