@@ -51,6 +51,14 @@
       protT: '🥩 Bugünkü protein', protOf: 'hedef', protOther: '+ Diğer', protNone: 'Henüz bir şey eklenmedi.', protDel: 'Bu kayıt silinsin mi?', protG: 'Protein (g)', protName: 'Ne yedin? (isteğe bağlı)', protGoalL: 'Günlük hedef (g)', protTip: 'Değerler yaklaşık. Hedef: kilo başına 1,8 g.', protHist: 'Protein, son 7 gün', protHit: 'Hedefi tutturdun 💪', protAddT: 'Protein ekle', protGoalT: 'Protein hedefi',
       foods: [['🥚 Yumurta', 6], ['🍗 Tavuk 100 g', 31], ['🐟 Ton balığı kutu', 25], ['🥛 Yoğurt 200 g', 8], ['🧀 Süzme peynir 100 g', 11], ['🥛 Süt bardak', 8], ['🥤 Protein tozu', 24], ['🫘 Mercimek/nohut kase', 13]],
       testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', amT: 'Sabah rutini', amSub: '5 dk · sırt, kalça ve omuz açma', amDone: 'Güne hazırsın ☀️', sPush: 'Şınav', tChair: 'Sandalyeden kalkma (30 sn, adet)', sChair: 'Sandalye (30 sn)', tWall: 'Duvar şınavı (adet)', sWall: 'Duvar şınavı', protTipG: 'Değerler yaklaşık. Hedef: kilo başına 1,4 g. Doktorun veya diyetisyeninle kontrol et.', testHowG: 'Sakin tempoda yap, zorlanırsan dur. Çarpıntı veya baş dönmesinde bırak.', testNoneG: 'Henüz test yapılmadı. Sakin tempoda yap, 4 haftada bir tekrarla.', testRemXG: 'Sandalyeden kalkma ve duvar şınavı testini sakin tempoda yap.', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
+      tabToday: 'Bugün', tabPlan: 'Program', tabFood: 'Beslenme',
+      todoT: 'Bugünün listesi', todoTrain: 'Antrenman', todoWalk: 'Yürüyüş', todoProt: 'Protein', todoAll: 'Bugünkü her şey tamam 🎉',
+      chipLine: '20 dk · 4 hareket · 4 tur', gChipLine: '13 dk · hafif · konuşabileceğin tempo',
+      left: n => `${n} g kaldı`, quickT: 'Hızlı ekle', quick: 'Sık kullandıkların en üstte', need2: 'Grafik için en az 2 ölçüm gerekli', todayList: 'Bugün yediklerin', deleted: 'Silindi', undoT: 'Geri al',
+      subBody: 'Vücut', subPower: 'Güç', subHist: 'Geçmiş', see: 'Gör', ok: 'Tamam', del: 'Sil', yesStop: 'Bitir', goOn: 'Devam et',
+      finSum: (m, n) => `${m} dk · ${n} hareket`, finProt: n => `Protein hedefine ${n} g kaldı 🥩`, finProtOk: 'Protein hedefi bugün tamam ✓',
+      tour: [['☀️ Bugün', 'Günün listesi burada: sabah rutini, antrenman ve protein. Tek dokunuşla başla.'], ['📋 Program · 🥩 Beslenme', 'Program: haftalık plan ve hareketler. Beslenme: proteinini tek dokunuşla ekle.'], ['📈 İlerleme · 👤 Profil', 'İlerleme: ölçüler, güç testi, geçmiş. Profil ve ayarlar için sol üstteki resmine dokun.']],
+      next2: 'İleri', letsGo: 'Hadi başlayalım', advT: 'Seviye önerisi var', noTest: 'Henüz test yok.',
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -98,6 +106,14 @@
       protT: '🥩 Białko dzisiaj', protOf: 'cel', protOther: '+ Inne', protNone: 'Nic jeszcze nie dodano.', protDel: 'Usunąć ten wpis?', protG: 'Białko (g)', protName: 'Co zjadłeś? (opcjonalnie)', protGoalL: 'Dzienny cel (g)', protTip: 'Wartości przybliżone. Cel: 1,8 g na kg.', protHist: 'Białko, ostatnie 7 dni', protHit: 'Cel osiągnięty 💪', protAddT: 'Dodaj białko', protGoalT: 'Cel białka',
       foods: [['🥚 Jajko', 6], ['🍗 Kurczak 100 g', 31], ['🐟 Tuńczyk (puszka)', 25], ['🥛 Jogurt 200 g', 8], ['🧀 Twaróg 100 g', 11], ['🥛 Mleko szklanka', 8], ['🥤 Odżywka białkowa', 24], ['🫘 Soczewica/ciecierzyca miska', 13]],
       testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', amT: 'Poranna rutyna', amSub: '5 min · plecy, biodra i barki', amDone: 'Gotowy na dzień ☀️', sPush: 'Pompki', tChair: 'Wstawanie z krzesła (30 s, ilość)', sChair: 'Krzesło (30 s)', tWall: 'Pompki przy ścianie (ilość)', sWall: 'Pompki przy ścianie', protTipG: 'Wartości przybliżone. Cel: 1,4 g na kg. Skonsultuj z lekarzem lub dietetykiem.', testHowG: 'Rób spokojnie, przerwij przy trudności. Przy kołataniu serca lub zawrotach głowy przestań.', testNoneG: 'Brak testu. Rób spokojnie, powtarzaj co 4 tygodnie.', testRemXG: 'Zrób test wstawania z krzesła i pompek przy ścianie, spokojnie.', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
+      tabToday: 'Dziś', tabPlan: 'Plan', tabFood: 'Odżywianie',
+      todoT: 'Lista na dziś', todoTrain: 'Trening', todoWalk: 'Spacer', todoProt: 'Białko', todoAll: 'Wszystko na dziś zrobione 🎉',
+      chipLine: '20 min · 4 ćwiczenia · 4 rundy', gChipLine: '13 min · lekko · tempo rozmowy',
+      left: n => `zostało ${n} g`, quickT: 'Szybko dodaj', quick: 'Najczęstsze na górze', need2: 'Wykres pojawi się po 2 pomiarach', todayList: 'Zjedzone dziś', deleted: 'Usunięto', undoT: 'Cofnij',
+      subBody: 'Ciało', subPower: 'Siła', subHist: 'Historia', see: 'Zobacz', ok: 'OK', del: 'Usuń', yesStop: 'Zakończ', goOn: 'Kontynuuj',
+      finSum: (m, n) => `${m} min · ${n} ćwiczeń`, finProt: n => `Do celu białka brakuje ${n} g 🥩`, finProtOk: 'Cel białka na dziś osiągnięty ✓',
+      tour: [['☀️ Dziś', 'Tu jest lista dnia: poranna rutyna, trening i białko. Start jednym dotknięciem.'], ['📋 Plan · 🥩 Odżywianie', 'Plan: tygodniowy plan i ćwiczenia. Odżywianie: dodawaj białko jednym dotknięciem.'], ['📈 Postępy · 👤 Profil', 'Postępy: pomiary, test siły, historia. Profil i ustawienia: dotknij zdjęcia w lewym górnym rogu.']],
+      next2: 'Dalej', letsGo: 'Zaczynamy', advT: 'Jest propozycja poziomu', noTest: 'Brak testu.',
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -391,6 +407,8 @@
   }
   const figHtml = (id, cls = '', style = '') => `<div class="fig ${cls}" data-ex="${id}"${style ? ` style="${style}"` : ''}></div>`;
   const ICON = {
+    today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    food: '<svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>',
     train: '<svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>',
     prog: '<svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11M3 20h18"/></svg>',
     prof: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'
@@ -408,7 +426,7 @@
   document.documentElement.lang = lang;
 
   // ---------- main view ----------
-  let tab = 'train';
+  let tab = 'today', lastTab = '', psub = 'body';
   const weekDone = () => [0, 1, 2, 3, 4, 5, 6].filter(i => isDone(dateOfIdx(i))).length;
 
   function renderApp() {
@@ -416,19 +434,56 @@
     document.body.style.setProperty('--shirt', avBg(getAv(me)));
     $('#who').innerHTML = `${avHtml(me, 'sm')}<span class="hi"><small>${T.hello}</small>${p.name}</span>`;
     $('#who').setAttribute('aria-label', T.changeIcon);
-    $('#tabs').innerHTML = [['train', T.tabTrain], ['prog', T.tabProg], ['prof', T.tabProf]].map(([k, l]) =>
+    $('#tabs').innerHTML = [['today', T.tabToday], ['train', T.tabPlan], ['food', T.tabFood], ['prog', T.tabProg]].map(([k, l]) =>
       `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${ICON[k]}<span>${l}</span></button>`).join('');
     $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; window.scrollTo(0, 0); renderApp(); });
     render();
+    maybeTour();
   }
+  const goTab = k => { tab = k; window.scrollTo(0, 0); renderApp(); };
 
   function render() {
     const s = streak();
     $('#streak').innerHTML = s ? `🔥 <b>${s}</b>` : '';
     $('#streak').classList.toggle('hidden', !s);
+    const v = $('#view');
+    if (tab !== lastTab) { v.classList.remove('vin'); void v.offsetWidth; v.classList.add('vin'); lastTab = tab; }
     if (tab === 'prog') return renderProgress();
     if (tab === 'prof') return renderProfile();
+    if (tab === 'food') return renderFood();
+    if (tab === 'today') return renderToday();
     renderTrain();
+  }
+
+  // ---------- dialogs, toast, tour ----------
+  function ask(msg, okL, danger) {
+    const T = t(), d = $('#dlg');
+    d.innerHTML = `<div class="dbox"><p>${esc(msg).replace(/\n/g, '<br>')}</p><div class="row"><button class="btn" id="dlgNo">${T.cancel}</button><button class="btn ${danger ? 'dngf' : 'pri'}" id="dlgOk">${okL || T.ok}</button></div></div>`;
+    d.classList.remove('hidden');
+    return new Promise(res => {
+      const end = v => { d.classList.add('hidden'); d.innerHTML = ''; res(v); };
+      $('#dlgOk').onclick = () => end(true); $('#dlgNo').onclick = () => end(false);
+      d.onclick = e => { if (e.target === d) end(false); };
+    });
+  }
+  let toastT = null;
+  function toast(msg, undo) {
+    const el = $('#toast');
+    el.innerHTML = `<span>${esc(msg)}</span>${undo ? `<button id="toastU">${t().undoT}</button>` : ''}`;
+    el.classList.remove('hidden'); el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => { el.classList.remove('show'); el.classList.add('hidden'); }, 4500);
+    const u = $('#toastU'); if (u) u.onclick = () => { clearTimeout(toastT); el.classList.add('hidden'); el.classList.remove('show'); undo(); };
+  }
+  function maybeTour() {
+    if (load(`egz.${me}.tour1`, false) || !$('#dlg').classList.contains('hidden')) return;
+    const T = t(), d = $('#dlg');
+    let i = 0;
+    const paint = () => {
+      const [h, x] = T.tour[i], last = i === T.tour.length - 1;
+      d.innerHTML = `<div class="dbox tour"><div class="tdots">${T.tour.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div><h3>${h}</h3><p>${x}</p><div class="row"><button class="btn pri" id="tourNext">${last ? T.letsGo : T.next2}</button></div></div>`;
+      $('#tourNext').onclick = () => { if (last) { save(`egz.${me}.tour1`, true); d.classList.add('hidden'); d.innerHTML = ''; } else { i++; paint(); } };
+    };
+    d.onclick = null; d.classList.remove('hidden'); paint();
   }
 
   function weekStrip() {
@@ -449,8 +504,8 @@
     return `<div class="card nut"><b>${T.nutT}</b><p>${esc(T.nut[i])}</p></div>`;
   }
   function bindTrainExtras() {
-    const mb = $('#mrem'); if (mb) mb.onclick = () => { tab = 'prog'; renderApp(); openBody(); };
-    const ub = $('#view').querySelector('[data-undo]'); if (ub) ub.onclick = () => { if (!confirm(t().undoQ)) return; log[dateOfIdx(sel)] = { done: false, del: Date.now() }; persist(); render(); };
+    const mb = $('#mrem'); if (mb) mb.onclick = () => openBody();
+    const ub = $('#view').querySelector('[data-undo]'); if (ub) ub.onclick = () => undoDay(ub.dataset.undo);
     const tl = $('#tlater'); if (tl) tl.onclick = () => { save(`egz.${me}.tlater`, dateKey(new Date())); render(); };
     const tg = $('#tgo'); if (tg) tg.onclick = () => openTest();
     const ml = $('#mlater'); if (ml) ml.onclick = () => { save(`egz.${me}.mlater`, dateKey(new Date())); render(); };
@@ -463,32 +518,89 @@
   const lastW = () => { const w = body.filter(x => x.w != null); return w.length ? w[w.length - 1].w : PROFILES[me].w; };
   const protGoal = () => meta.pg || Math.max(60, Math.round(lastW() * (me === 'beata' ? 1.4 : 1.8) / 5) * 5);
   function addProt(g, n) {
-    prot.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d: dateKey(new Date()), g, n, ts: Date.now() });
-    persist(); render();
+    const e = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d: dateKey(new Date()), g, n, ts: Date.now() };
+    prot.push(e); persist(); render();
+    toast(`+${g} g${n ? ' · ' + n : ''}`, () => { e.del = Date.now(); persist(); render(); });
   }
-  function protCard() {
-    const T = t(), k = dateKey(new Date()), sum = protSum(k), goal = protGoal(), pct = Math.min(1, sum / goal), C = 2 * Math.PI * 34;
-    const hit = sum >= goal;
-    return `<div class="card prot"><div class="prtop"><div class="pring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="pbg"/><circle cx="40" cy="40" r="34" class="pfg ${hit ? 'hit' : ''}" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b>${sum}</b></div>
-      <div class="pinfo"><h3>${T.protT}</h3><div>${hit ? T.protHit : `<span class="mut">${T.protOf}:</span> <button class="plink" id="pgoal">${goal} g</button>`}</div></div></div>
-      <div class="pfoods">${T.foods.map(([n, g]) => `<button class="pf" data-pg="${g}" data-pn="${esc(n.replace(/^\S+\s/, ''))}"><span>${esc(n)}</span><i>+${g}</i></button>`).join('')}<button class="pf oth" id="poth">${T.protOther}</button></div>
-      ${protDay(k).length ? `<div class="plist">${protDay(k).slice().reverse().map(x => `<div class="pitem"><span>${x.n ? esc(x.n) + ' · ' : ''}<b>${x.g} g</b></span><button data-pdel="${x.id}" aria-label="x">✕</button></div>`).join('')}</div>` : `<small class="mut">${T.protNone}</small>`}
-      <small class="mut">${me === 'beata' ? T.protTipG : T.protTip}</small></div>`;
+  function foodList() {
+    const T = t(), cnt = {}, custom = {}, cut = Date.now() - 60 * 864e5;
+    const live = prot.filter(x => !x.del && x.n).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    live.filter(x => (x.ts || 0) > cut).forEach(x => { cnt[x.n] = (cnt[x.n] || 0) + 1; });
+    const defs = T.foods.map(([lab, g], i) => ({ lab, n: lab.replace(/^\S+\s/, ''), g, i }));
+    const dn = new Set(defs.map(d => d.n));
+    live.filter(x => !dn.has(x.n)).forEach(x => { custom[x.n] = { lab: '⭐ ' + x.n, n: x.n, g: x.g, i: 100 }; });
+    return [...defs, ...Object.values(custom)].sort((a, b) => (cnt[b.n] || 0) - (cnt[a.n] || 0) || a.i - b.i);
   }
-  function amCard() {
-    const T = t(), done = load(`egz.${me}.amdone`, '') === dateKey(new Date());
-    return `<div class="card amcard"><div><b>🌅 ${T.amT}</b><small class="mut">${T.amSub}</small></div><button class="btn pri sm" id="amgo">${done ? '✓ ' : ''}▶</button></div>`;
+  function renderFood() {
+    const T = t(), k = dateKey(new Date()), sum = protSum(k), goal = protGoal(), pct = Math.min(1, sum / goal), C = 2 * Math.PI * 52, hit = sum >= goal;
+    let h = `<div class="card bigprot"><div class="bring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="pbg"/><circle cx="60" cy="60" r="52" class="pfg ${hit ? 'hit' : ''}" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div><b>${sum}</b><small>/ ${goal} g</small></div></div>
+      <div class="binfo"><h3>${T.protT}</h3><p class="${hit ? 'okt' : ''}">${hit ? T.protHit : T.left(goal - sum)}</p><button class="plink" id="pgoal">${T.protGoalT}: ${goal} g ✏️</button></div></div>`;
+    h += `<div class="sec"><h3>${T.quickT}</h3><small>${T.quick}</small></div><div class="pfoods">${foodList().map(f => `<button class="pf" data-pg="${f.g}" data-pn="${esc(f.n)}"><span>${esc(f.lab)}</span><i>+${f.g}</i></button>`).join('')}<button class="pf oth" id="poth">${T.protOther}</button></div>`;
+    h += `<div class="card"><h3>${T.todayList}</h3>${protDay(k).length ? `<div class="plist">${protDay(k).slice().reverse().map(x => `<div class="pitem"><span>${x.n ? esc(x.n) + ' · ' : ''}<b>${x.g} g</b></span><button data-pdel="${x.id}" aria-label="${T.del}">✕</button></div>`).join('')}</div>` : `<small class="mut">${T.protNone}</small>`}</div>`;
+    h += protHist() + nutCard() + `<p class="hint">${me === 'beata' ? T.protTipG : T.protTip}</p>`;
+    $('#view').innerHTML = h;
+    bindProt();
   }
   function bindProt() {
-    const ag = $('#amgo'); if (ag) ag.onclick = () => startSession('am');
-    const v = $('#view');
+    const v = $('#view'), T = t();
     v.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => addProt(+b.dataset.pg, b.dataset.pn));
     v.querySelectorAll('[data-pdel]').forEach(b => b.onclick = () => {
-      if (!confirm(t().protDel)) return;
-      const e = prot.find(x => x.id === b.dataset.pdel); if (e) { e.del = Date.now(); persist(); render(); }
+      const e = prot.find(x => x.id === b.dataset.pdel); if (!e) return;
+      e.del = Date.now(); persist(); render();
+      toast(T.deleted, () => { delete e.del; e.ts = Date.now(); persist(); render(); });
     });
     const po = $('#poth'); if (po) po.onclick = () => openProt();
     const pg = $('#pgoal'); if (pg) pg.onclick = () => openGoal();
+  }
+
+  // ---------- today ----------
+  function startDay(i) {
+    const run = () => (gentle() ? openCheck(i) : startSession(i));
+    if (needMeasure()) openBody(run); else run();
+  }
+  function markWalk(k) { log[k] = { done: true, walk: true, min: 25, ts: Date.now() }; persist(); render(); }
+  async function undoDay(k) {
+    const T = t();
+    if (!(await ask(`${k}\n${T.undoQ}`, T.del, true))) return;
+    const old = log[k]; log[k] = { done: false, del: Date.now() }; persist(); render();
+    toast(T.deleted, () => { log[k] = Object.assign({}, old, { ts: Date.now() }); persist(); render(); });
+  }
+  const strip = (ic, txt, id, btn, x) => `<div class="strip"><span class="si">${ic}</span><b>${txt}</b><button class="btn pri sm" id="${id}">${btn}</button>${x ? `<button class="sx" id="${x}" aria-label="x">✕</button>` : ''}</div>`;
+  function renderToday() {
+    const T = t(), ti = todayIdx(), D = prog()[ti], k = dateKey(new Date()), done = isDone(k);
+    let h = '';
+    if (needMeasure()) h += strip('📏', T.mRemT.replace(/^\S+\s/, ''), 'mrem', T.mRemB, 'mlater');
+    else if (needTest()) h += strip('💪', T.testRemT, 'tgo', T.testGo, 'tlater');
+    const adv = [...new Set(prog().filter(Boolean).flatMap(d => d.slots))].map(levelAdvice).filter(Boolean);
+    if (adv.length) h += strip('📈', T.advT, 'advgo', T.see);
+    if (D && D.walk) {
+      h += `<div class="hero rest sm ${done ? 'done' : ''}" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${T.today}</small><h2>${D.title[lang]}</h2><p>${T.walkText}</p></div>
+        ${done ? `<div class="donebadge">${T.walkOk} <button class="undo" data-undo="${k}">${T.undo}</button></div>` : `<button class="startbtn" id="walked">${T.walkDone}</button>`}</div>`;
+    } else if (D) {
+      h += `<div class="hero sm ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[ti])}');--pp:${DAY_POS[ti]}"><div class="htext"><small>${T.today}</small><h2>${D.title[lang]}</h2><div class="chips"><span class="chip">${gentle() ? T.gChipLine : T.chipLine}</span></div></div>
+        ${done ? `<div class="donebadge">${T.completed} <button class="undo" data-undo="${k}">${T.undo}</button></div>` : `<button class="startbtn" id="go">▶ ${T.go}</button>`}</div>`;
+    } else {
+      let n = 1; while (!prog()[(ti + n) % 7] && n < 7) n++;
+      const ni = (ti + n) % 7;
+      h += `<div class="hero rest sm" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${T.today}</small><h2>${T.restTitle}</h2><p>${T.restText}</p><span class="chip">${esc(T.nextTrain(T.daysFull[ni], prog()[ni].title[lang]))}</span></div></div>`;
+    }
+    const sum = protSum(k), goal = protGoal(), items = [];
+    if (me === 'ahmet') items.push({ id: 't_am', ok: load(`egz.${me}.amdone`, '') === k, l: `🌅 ${T.amT}`, s: T.amSub });
+    if (D) items.push({ id: 't_tr', ok: done, l: D.walk ? `🚶 ${T.todoWalk}` : `🏋️ ${T.todoTrain}`, s: D.title[lang] });
+    items.push({ id: 't_pr', ok: sum >= goal, l: `🥩 ${T.todoProt}`, s: `${sum} / ${goal} g`, bar: Math.min(1, sum / goal) });
+    const all = items.every(x => x.ok);
+    h += `<div class="card todo"><div class="ctop"><h3>${T.todoT}</h3><small class="mut">${items.filter(x => x.ok).length}/${items.length}</small></div>${all ? `<p class="okt">${T.todoAll}</p>` : ''}` +
+      items.map(x => `<button class="trow ${x.ok ? 'ok' : ''}" id="${x.id}"><span class="tck">${x.ok ? '✓' : ''}</span><span class="tx"><b>${x.l}</b><small>${x.s}</small>${x.bar != null ? `<i class="tbar"><i style="width:${Math.round(x.bar * 100)}%"></i></i>` : ''}</span><span class="chev">›</span></button>`).join('') + `</div>`;
+    h += weekStrip();
+    $('#view').innerHTML = h;
+    bindTrainExtras();
+    $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; goTab('train'); });
+    const go = $('#go'); if (go) go.onclick = () => startDay(ti);
+    const wb = $('#walked'); if (wb) wb.onclick = () => markWalk(k);
+    const ag = $('#advgo'); if (ag) ag.onclick = () => { const a = adv[0]; const di = prog().findIndex(d => d && d.slots.includes(a.slot)); if (di >= 0) sel = di; goTab('train'); };
+    $('#t_pr').onclick = () => goTab('food');
+    const am = $('#t_am'); if (am) am.onclick = () => startSession('am');
+    const tr = $('#t_tr'); if (tr) tr.onclick = () => { if (done || D.walk) { sel = ti; goTab('train'); } else startDay(ti); };
   }
   function openProt() {
     const T = t();
@@ -516,6 +628,7 @@
   const needTest = () => {
     if (!isA()) return false;
     if (load(`egz.${me}.tlater`, '') === dateKey(new Date())) return false;
+    const D = prog()[todayIdx()]; if (D && !D.walk) return false;
     const l = tests[tests.length - 1];
     return !l || (new Date(dateKey(new Date())) - new Date(l.d)) / 864e5 >= 28;
   };
@@ -549,18 +662,16 @@
   function renderTrain() {
     const T = t(), D = prog()[sel];
     let h = weekStrip();
-    if (needMeasure()) h += `<div class="advice"><b>${T.mRemT}</b><p>${T.mRemX}</p><div class="row"><button class="btn" id="mlater">${T.later}</button><button class="btn pri" id="mrem">${T.mRemB}</button></div></div>`;
-    if (!needMeasure() && needTest()) h += `<div class="advice"><b>${T.testRemT}</b><p>${me === 'beata' ? T.testRemXG : T.testRemX}</p><div class="row"><button class="btn" id="tlater">${T.later}</button><button class="btn pri" id="tgo">${T.testGo}</button></div></div>`;
     if (D && D.walk) {
       const label0 = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase(), wd0 = isDone(dateOfIdx(sel));
       h += `<div class="hero rest ${wd0 ? 'done' : ''}" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label0}</small><h2>${D.title[lang]}</h2><p>${T.walkText}</p></div>
-        ${wd0 ? `<div class="donebadge">${T.walkOk} <button class="undo" data-undo="1">${T.undo}</button></div>` : sel <= todayIdx() ? `<button class="startbtn" id="walked">${T.walkDone}</button>` : ''}</div>`;
+        ${wd0 ? `<div class="donebadge">${T.walkOk} <button class="undo" data-undo="${dateOfIdx(sel)}">${T.undo}</button></div>` : sel <= todayIdx() ? `<button class="startbtn" id="walked">${T.walkDone}</button>` : ''}</div>`;
       h += `<div class="sec"><h3>${T.howTo}</h3></div><button class="excard" data-ex="walk">${figHtml('walk', 'sm')}<div class="exinfo"><b>${EX.walk.n[lang]}</b><small>20-30 min</small></div><span class="chev">›</span></button>`;
-      h += `<div class="advice down"><b>${T.gTitle}</b><p>${T.safeLine}</p></div>` + nutCard();
+      h += `<div class="advice down"><b>${T.gTitle}</b><p>${T.safeLine}</p></div>`;
       $('#view').innerHTML = h; mountFigs($('#view')); bindTrainExtras();
       $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
       $('#view').querySelector('[data-ex=walk]').onclick = () => openExercise('walk');
-      const wb = $('#walked'); if (wb) wb.onclick = () => { log[dateOfIdx(sel)] = { done: true, walk: true, min: 25, ts: Date.now() }; persist(); render(); };
+      const wb = $('#walked'); if (wb) wb.onclick = () => markWalk(dateOfIdx(sel));
       return;
     }
     if (D) {
@@ -576,35 +687,28 @@
       const ni = (sel + n) % 7;
       h += `<div class="hero rest" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
         <span class="chip">${esc(T.nextTrain(T.daysFull[ni], prog()[ni].title[lang]))}</span></div></div>`;
-      if (isA()) h += protCard() + (me === 'ahmet' ? amCard() : '');
     } else {
       const done = isDone(dateOfIdx(sel));
       h += `<div class="hero ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[sel])}');--pp:${DAY_POS[sel]}"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
-        <div class="chips">${(gentle() ? T.gChips : T.chips).map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
-        ${done ? `<div class="donebadge">${T.completed} <button class="undo" data-undo="1">${T.undo}</button></div>` : ''}
+        <div class="chips"><span class="chip">${gentle() ? T.gChipLine : T.chipLine}</span></div></div>
+        ${done ? `<div class="donebadge">${T.completed} <button class="undo" data-undo="${dateOfIdx(sel)}">${T.undo}</button></div>` : ''}
         <button class="startbtn" id="go">▶ ${T.go}</button></div>`;
-      if (isA()) h += protCard() + (me === 'ahmet' ? amCard() : '');
       h += `<div class="sec"><h3>${T.moves}</h3><small>${gentle() ? T.gSummary : T.summary}</small></div>`;
       D.slots.forEach((slot, k) => {
         const id = exOf(slot), n = SLOTS[slot].length, l = Math.min(lv[slot] || 0, n - 1);
         h += `<button class="excard" data-slot="${slot}"><span class="num">${k + 1}</span>${figHtml(id, 'sm')}<div class="exinfo"><b>${esc(EX[id].n[lang])}</b>` +
-          `<small>${n > 1 ? `${T.level} ${l + 1}/${n} · ` : ''}${CFG().work} s × ${CFG().rounds}</small>` +
+          `<small>${CFG().work} s × ${CFG().rounds}</small>` +
           (n > 1 ? `<span class="lvdots">${SLOTS[slot].map((_, j) => `<i class="${j <= l ? 'on' : ''}"></i>`).join('')}</span>` : '') +
           `</div><span class="chev">›</span></button>`;
       });
       h += `<p class="hint">${T.tapTip} ${gentle() ? T.gExtra : T.extra}. ${gentle() ? T.safeLine : T.safety}</p>`;
     }
-    h += nutCard();
     $('#view').innerHTML = h;
     bindTrainExtras();
-    if (isA()) bindProt();
     mountFigs($('#view'));
     $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
     $('#view').querySelectorAll('.excard').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
-    const go = $('#go'); if (go) go.onclick = () => {
-      const run = () => (gentle() ? openCheck(sel) : startSession(sel));
-      if (needMeasure()) openBody(run); else run();
-    };
+    const go = $('#go'); if (go) go.onclick = () => startDay(sel);
     $('#view').querySelectorAll('[data-apply]').forEach(b => b.onclick = () => { setLevel(b.dataset.apply, +b.dataset.to); render(); });
     $('#view').querySelectorAll('[data-later]').forEach(b => b.onclick = () => { save(`egz.${me}.dism`, [...dismissed(), b.dataset.later].slice(-50)); render(); });
   }
@@ -620,23 +724,28 @@
       const k = dateKey(d);
       cells.push(`<div class="${isDone(k) ? 'ok' : ''} ${k === dateKey(t0) ? 'now' : ''}" ${isDone(k) ? `data-k="${k}"` : ''}>${d.getDate()}</div>`);
     }
-    let h = `<div class="stats">${stats.map(([e, v, l]) => `<div class="stat"><span>${e}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>
-      ${bodyCard()}
-      ${isA() ? testCard() + protHist() : ''}
-      <div class="card"><h3>${T.last6}</h3><div class="hist">${T.days.map(d => `<div class="hd">${d}</div>`).join('')}${cells.join('')}</div><small class="mut">${T.legend}</small></div>
-      <div class="card"><h3>${T.levels}</h3>`;
-    ['push', 'squat', 'bridge', 'core'].forEach(slot => {
-      const L = SLOTS[slot], l = Math.min(lv[slot] || 0, L.length - 1);
-      h += `<button class="lvrow" data-slot="${slot}">${figHtml(L[l], 'xs')}<span><b>${esc(EX[L[l]].n[lang])}</b><small>${T.level} ${l + 1}/${L.length}</small></span><span class="lvdots">${L.map((_, j) => `<i class="${j <= l ? 'on' : ''}"></i>`).join('')}</span></button>`;
-    });
-    h += `</div>`;
+    let h = `<div class="seg">${[['body', T.subBody], ['power', T.subPower], ['hist', T.subHist]].map(([k, l]) => `<button data-sub="${k}" class="${psub === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    if (psub === 'body') h += bodyCard();
+    else if (psub === 'power') {
+      const lvSlots = gentle() ? [] : ['push', 'squat', 'bridge', 'core'];
+      h += testCard() + (lvSlots.length ? `<div class="card"><h3>${T.levels}</h3>` : '');
+      lvSlots.forEach(slot => {
+        const L = SLOTS[slot], l = Math.min(lv[slot] || 0, L.length - 1);
+        h += `<button class="lvrow" data-slot="${slot}">${figHtml(L[l], 'xs')}<span><b>${esc(EX[L[l]].n[lang])}</b><small>${T.level} ${l + 1}/${L.length}</small></span><span class="lvdots">${L.map((_, j) => `<i class="${j <= l ? 'on' : ''}"></i>`).join('')}</span></button>`;
+      });
+      h += lvSlots.length ? `</div>` : '';
+    } else {
+      h += `<div class="stats">${stats.map(([e, v, l]) => `<div class="stat"><span>${e}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+      <div class="card"><h3>${T.last6}</h3><div class="hist">${T.days.map(d => `<div class="hd">${d}</div>`).join('')}${cells.join('')}</div><small class="mut">${T.legend}</small></div>`;
+    }
     $('#view').innerHTML = h;
     mountFigs($('#view'));
-    $('#view').querySelectorAll('.hist [data-k]').forEach(c => c.onclick = () => { if (!confirm(`${c.dataset.k}\n${t().undoQ}`)) return; log[c.dataset.k] = { done: false, del: Date.now() }; persist(); render(); });
+    $('#view').querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { psub = b.dataset.sub; renderProgress(); });
+    $('#view').querySelectorAll('.hist [data-k]').forEach(c => c.onclick = () => undoDay(c.dataset.k));
     $('#view').querySelectorAll('.lvrow').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
     if (bodyM === 'arm') bodyM = 'w';
     $('#view').querySelectorAll('.mchip').forEach(b => b.onclick = () => { bodyM = b.dataset.m; renderProgress(); });
-    $('#addm').onclick = openBody;
+    const am = $('#addm'); if (am) am.onclick = () => openBody();
     const at = $('#addt'); if (at) at.onclick = openTest;
   }
 
@@ -658,7 +767,7 @@
   function chart(k) {
     const T = t();
     const pts = body.filter(x => x[k] != null);
-    if (pts.length < 2) return `<div class="chart empty">${pts.length ? `${fmt(pts[0][k])} · ${pts[0].d}` : T.noData}</div>`;
+    if (pts.length < 2) return `<div class="chart empty">${pts.length ? `<span>${T.need2}</span><small>${fmt(pts[0][k])} · ${pts[0].d.split('-').reverse().join('.')}</small>` : T.noData}</div>`;
     const W = 320, H = 120, P = 14;
     const vs = pts.map(x => x[k]), mn = Math.min(...vs), mx = Math.max(...vs), rg = mx - mn || 1;
     const xy = pts.map((x, i) => [P + i * (W - 2 * P) / (pts.length - 1), H - P - (x[k] - mn) / rg * (H - 2 * P)]);
@@ -699,8 +808,8 @@
     $('#sndt').onclick = () => { sound = !sound; save('egz.sound.v1', sound); renderProfile(); };
     $('#rema').onclick = () => { const v = $('#remt').value || '18:00'; save('egz.rem.time', v); const u = `/api/ics?t=${encodeURIComponent(v)}&l=${lang}${gentle() ? '&g=1' : ''}`; const w = window.open(u, '_blank'); if (!w) location.href = u; };
     const sn = $('#syncn'); if (sn) sn.onclick = push;
-    const gt = $('#gt'); if (gt) gt.onclick = () => { if (gentle() && !confirm(T.gOffQ)) return; meta.gentle = !gentle(); meta.gT = Date.now(); persist(); renderProfile(); };
-    $('#lo').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} tab = 'train'; showLogin(); };
+    const gt = $('#gt'); if (gt) gt.onclick = async () => { if (gentle() && !(await ask(T.gOffQ, T.ok))) return; meta.gentle = !gentle(); meta.gT = Date.now(); persist(); renderProfile(); };
+    $('#lo').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} tab = 'today'; showLogin(); };
   }
 
   // ---------- sheets ----------
@@ -927,14 +1036,17 @@
     beep(990, 200); setTimeout(() => beep(1320, 350), 220);
     say(T.sayDone);
     $('#player').className = 'player fin';
-    $('#pFinT').textContent = ok ? T.finTitle : '⏭'; $('#pFinX').textContent = !ok ? '' : gentle() ? `${Math.round(PL.total / 60)} min ✓` : T.finText; $('#pFinB').textContent = T.close;
+    const nMv = new Set(PL.steps.filter(x => x.ph === 'work').map(x => x.id)).size, pl = protGoal() - protSum(tk);
+    $('#pFinT').textContent = ok ? T.finTitle : '⏭';
+    $('#pFinX').innerHTML = !ok ? '' : `<b>${T.finSum(Math.round(PL.total / 60), nMv)}</b><br><span class="mut">${pl > 0 ? T.finProt(pl) : T.finProtOk}</span>`;
+    $('#pFinB').textContent = T.close;
     try { wake && wake.release(); } catch {} wake = null;
     render();
   }
 
   $('#pPlay').onclick = togglePause;
   $('#pSkip').onclick = () => { if (PL.i < PL.steps.length) { if (PL.paused) PL.pauseMs += Date.now() - PL.pauseAt; PL.paused = false; $('#pPlay').textContent = '⏸'; go(PL.i + 1); } };
-  $('#pX').onclick = () => { if (!PL.paused) togglePause(); if (confirm(t().quit)) stopPlayer(); else togglePause(); };
+  $('#pX').onclick = async () => { if (!PL.paused) togglePause(); if (await ask(t().quit, t().yesStop, true)) stopPlayer(); else togglePause(); };
   $('#pSnd').onclick = () => { sound = !sound; save('egz.sound.v1', sound); $('#pSnd').textContent = sound ? '🔊' : '🔇'; if (!sound) try { speechSynthesis.cancel(); } catch {} };
   $('#pFinB').onclick = stopPlayer;
   document.addEventListener('visibilitychange', () => {
@@ -1001,8 +1113,8 @@
     sel = todayIdx();
     $('#login').classList.add('hidden');
     $('#app').classList.remove('hidden');
-    tab = 'train';
-    $('#who').onclick = () => openAvatar(id, renderApp);
+    tab = 'today';
+    $('#who').onclick = () => goTab('prof');
     renderApp();
     window.scrollTo(0, 0);
     pull();
