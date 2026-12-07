@@ -279,3 +279,31 @@ main{padding:6px 16px 10px}
 
 .undo{margin-left:8px;border:0;background:#0003;color:#fff;border-radius:10px;padding:4px 10px;font-size:12px;font-weight:800}
 .hist .ok{cursor:pointer}
+
+/* protein + tests */
+.mform input[type=text]{width:170px}
+.mvals.tst{grid-template-columns:repeat(3,1fr)}
+.mvals.tst .mchip small{font-size:11px;line-height:1.2}
+.prot .prtop{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.pring{position:relative;width:78px;height:78px;flex:none}
+.pring svg{width:100%;height:100%}
+.pring .pbg{fill:none;stroke:#ffffff14;stroke-width:9}
+.pring .pfg{fill:none;stroke:var(--b1);stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .4s}
+.pring .pfg.hit{stroke:#22c55e}
+.pring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.pinfo h3{margin:0 0 4px}
+.plink{white-space:nowrap;background:none;border:0;color:var(--b2);font:inherit;font-weight:800;text-decoration:underline;padding:0}
+.pfoods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px;border-radius:12px;border:1px solid #ffffff1a;background:var(--card2);color:var(--text);font:inherit;font-size:13px;text-align:left}
+.pf span{line-height:1.2}
+.pf i{font-style:normal;font-weight:800;color:var(--b2);flex:none}
+.pf.oth{justify-content:center;color:var(--b2);font-weight:800}
+.plist{margin:6px 0 8px}
+.pitem{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;border-top:1px solid #ffffff12;font-size:14px}
+.pitem button{background:none;border:0;color:var(--mut);font-size:16px;padding:4px 8px}
+.pbars{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;height:112px;margin:8px 0}
+.pb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%}
+.pb i{width:100%;border-radius:6px;background:var(--grad);display:block}
+.pb i.ok{background:#22c55e}
+.pb i.z{background:#ffffff1f}
+.pb small{font-size:10px;color:var(--mut)}

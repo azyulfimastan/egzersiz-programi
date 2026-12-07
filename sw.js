@@ -1,4 +1,4 @@
-const CACHE = 'egz-v17';
+const CACHE = 'egz-v18';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'fig.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

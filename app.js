@@ -48,6 +48,9 @@
       nutT: '🥗 Beslenme ipucu', nut: ['Her öğünde bir protein kaynağı olsun: yumurta, et, balık, yoğurt, lor, baklagil.', 'Aç karnına antrenman yapma; 1-2 saat önce hafif bir şey ye.', 'Gün boyu su iç; antrenmandan sonra bir bardak fazladan.', 'Antrenmandan sonra protein içeren bir öğün kasların toparlanmasına yardım eder.', 'Şekerli içecekler ve beyaz unlu ürünler yerine sebze ve tam tahıl seç.'],
       gPlan: 'Pzt, Çar, Cum hafif güç · Sal, Per, Cmt yürüyüş', gRem: 'Pazar hariç her gün bu saatte telefon takvimine hatırlatma eklenir.',
       undo: '↺ Geri al', undoQ: 'Bu günün kaydı silinsin mi?', notSaved: 'Antrenmanın çoğu atlandığı için kaydedilmedi.', preM: 'Başlamadan önce: kilo ve bel', skip: 'Atla',
+      protT: '🥩 Bugünkü protein', protOf: 'hedef', protOther: '+ Diğer', protNone: 'Henüz bir şey eklenmedi.', protDel: 'Bu kayıt silinsin mi?', protG: 'Protein (g)', protName: 'Ne yedin? (isteğe bağlı)', protGoalL: 'Günlük hedef (g)', protTip: 'Değerler yaklaşık. Hedef: kilo başına 1,8 g.', protHist: 'Protein, son 7 gün', protHit: 'Hedefi tutturdun 💪', protAddT: 'Protein ekle', protGoalT: 'Protein hedefi',
+      foods: [['🥚 Yumurta', 6], ['🍗 Tavuk 100 g', 31], ['🐟 Ton balığı kutu', 25], ['🥛 Yoğurt 200 g', 8], ['🧀 Süzme peynir 100 g', 11], ['🥛 Süt bardak', 8], ['🥤 Protein tozu', 24], ['🫘 Mercimek/nohut kase', 13]],
+      testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', sPush: 'Şınav', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -92,6 +95,9 @@
       nutT: '🥗 Wskazówka żywieniowa', nut: ['W każdym posiłku miej źródło białka: jajka, mięso, ryby, jogurt, twaróg, strączki.', 'Nie ćwicz na czczo; zjedz coś lekkiego 1-2 godziny wcześniej.', 'Pij wodę przez cały dzień; po treningu jedną szklankę więcej.', 'Posiłek z białkiem po treningu pomaga mięśniom się zregenerować.', 'Zamiast słodkich napojów i białej mąki wybieraj warzywa i produkty pełnoziarniste.'],
       gPlan: 'Pon, Śr, Pt lekka siła · Wt, Czw, Sob spacer', gRem: 'Przypomnienie w kalendarzu codziennie oprócz niedzieli o tej godzinie.',
       undo: '↺ Cofnij', undoQ: 'Usunąć zapis z tego dnia?', notSaved: 'Trening nie został zapisany, bo większość pominięto.', preM: 'Przed startem: waga i talia', skip: 'Pomiń',
+      protT: '🥩 Białko dzisiaj', protOf: 'cel', protOther: '+ Inne', protNone: 'Nic jeszcze nie dodano.', protDel: 'Usunąć ten wpis?', protG: 'Białko (g)', protName: 'Co zjadłeś? (opcjonalnie)', protGoalL: 'Dzienny cel (g)', protTip: 'Wartości przybliżone. Cel: 1,8 g na kg.', protHist: 'Białko, ostatnie 7 dni', protHit: 'Cel osiągnięty 💪', protAddT: 'Dodaj białko', protGoalT: 'Cel białka',
+      foods: [['🥚 Jajko', 6], ['🍗 Kurczak 100 g', 31], ['🐟 Tuńczyk (puszka)', 25], ['🥛 Jogurt 200 g', 8], ['🧀 Twaróg 100 g', 11], ['🥛 Mleko szklanka', 8], ['🥤 Odżywka białkowa', 24], ['🫘 Soczewica/ciecierzyca miska', 13]],
+      testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', sPush: 'Pompki', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -159,6 +165,24 @@
     birddog: { anim: 'birddog', n: { tr: 'Bird dog (denge)', pl: 'Bird dog (równowaga)' },
       tip: { tr: ['Eller ve dizler yerde, sırt düz.', 'Karşı kol ve bacağı yavaşça uzat, 2 sn tut.', 'Her tekrarda taraf değiştir.'],
              pl: ['Dłonie i kolana na podłodze, plecy proste.', 'Powoli wyprostuj przeciwną rękę i nogę, przytrzymaj 2 s.', 'Zmieniaj stronę co powtórzenie.'] } },
+    legraise: { anim: 'legraise', n: { tr: 'Bacak kaldırma (alt karın)', pl: 'Unoszenie nóg (dolny brzuch)' },
+      tip: { tr: ['Sırtüstü yat, eller kalçanın yanında.', 'Düz bacakları yavaşça yukarı kaldır, yavaşça indir.', 'Bel yerden kalkmasın, ayaklar yere değmesin.'],
+             pl: ['Połóż się na plecach, ręce przy biodrach.', 'Powoli unieś proste nogi i opuść.', 'Lędźwie przy podłodze, stopy nie dotykają ziemi.'] } },
+    bicycle: { anim: 'bicycle', n: { tr: 'Bisiklet crunch (yan karın)', pl: 'Rowerek (boczny brzuch)' },
+      tip: { tr: ['Eller kafanın arkasında, omuzlar yerden hafif kalkık.', 'Sağ dirsek sol dize, sonra sol dirsek sağ dize.', 'Yavaş ve kontrollü, boynunu çekme.'],
+             pl: ['Ręce za głową, barki lekko uniesione.', 'Prawy łokieć do lewego kolana, potem odwrotnie.', 'Powoli i kontrolowanie, nie ciągnij szyi.'] } },
+    sideplank: { anim: 'sideplank', n: { tr: 'Yan plank (bel/yan)', pl: 'Deska boczna (talia)' },
+      tip: { tr: ['Yan yat, dirsek omuzun altında, kalçayı kaldır.', 'Baştan ayağa düz çizgi, kalça düşmesin.', 'Süre sonunda tarafı değiştir.'],
+             pl: ['Połóż się na boku, łokieć pod barkiem, unieś biodra.', 'Linia prosta od głowy do stóp.', 'Po czasie zmień stronę.'] } },
+    pushdec: { anim: 'pushdec', n: { tr: 'Ayak yüksek şınav', pl: 'Pompki ze stopami na podwyższeniu' },
+      tip: { tr: ['Ayaklarını sandalye/koltuğa koy, eller yerde.', 'Vücut düz çizgi, karın sıkı.', 'Göğsü yere yaklaştır, güçlü it.'],
+             pl: ['Stopy na krześle lub sofie, dłonie na ziemi.', 'Ciało w linii prostej, brzuch napięty.', 'Opuść klatkę blisko podłogi, mocno wypchnij.'] } },
+    squat_hold: { anim: 'squathold', n: { tr: 'Squat + dipte bekle (2 sn)', pl: 'Przysiad + pauza (2 s)' },
+      tip: { tr: ['Aşağıda 2 saniye bekle, sonra güçlü kalk.', 'Topuklar yerde, göğüs dik.', 'Dizler ayak ucu yönünde.'],
+             pl: ['Zatrzymaj się na dole 2 s, potem mocno wstań.', 'Pięty na ziemi, klatka wyprostowana.', 'Kolana w kierunku palców stóp.'] } },
+    bridge1_slow: { anim: 'bridge1', sp: 2.2, n: { tr: 'Yavaş tek bacak köprü', pl: 'Wolny mostek na jednej nodze' },
+      tip: { tr: ['3 saniyede kaldır, üstte 1 sn sık, 3 saniyede in.', 'Kalça düşmesin.', 'Her turda bacak değiştir.'],
+             pl: ['Unoś 3 s, na górze 1 s napnij, opuszczaj 3 s.', 'Biodra nie opadają.', 'Zmieniaj nogę co rundę.'] } },
     walk: { anim: 'march', sp: 1.3, n: { tr: 'Sakin yürüyüş', pl: 'Spokojny spacer' },
       tip: { tr: ['20-30 dk, konuşabileceğin tempoda yürü.', 'Su iç, sıcakta yürüme.', 'Çarpıntı veya baş dönmesinde dur.'],
              pl: ['20-30 min w tempie, w którym możesz rozmawiać.', 'Pij wodę, unikaj upału.', 'Przerwij przy kołataniu serca lub zawrotach głowy.'] } },
@@ -172,17 +196,18 @@
 
   // progressions: easy → hard
   const SLOTS = {
-    push: ['pushupk', 'pushup', 'pushup_slow'], squat: ['squat', 'squat_slow'], bridge: ['bridge', 'bridge1'],
+    push: ['pushupk', 'pushup', 'pushup_slow', 'pushdec'], squat: ['squat', 'squat_slow', 'squat_hold'], bridge: ['bridge', 'bridge1', 'bridge1_slow'],
+    core: ['deadbug', 'legraise'], bike: ['bicycle'], side: ['sideplank'],
     lunge: ['lunge'], pike: ['pike'], gwall: ['wallpush'], gchair: ['chair'], gbridge: ['bridge'], gdead: ['deadbug'], gbird: ['birddog'], superman: ['superman'], plank: ['plank'], deadbug: ['deadbug'], climber: ['climber']
   };
   // Mon, Tue, Wed, Thu, Fri, Sat, Sun
   const PROG_N = [
-    { title: { tr: 'Üst Vücut + Karın', pl: 'Góra ciała + brzuch' }, slots: ['push', 'superman', 'pike', 'plank'] },
-    { title: { tr: 'Alt Vücut', pl: 'Dół ciała' }, slots: ['squat', 'lunge', 'bridge', 'deadbug'] },
+    { title: { tr: 'Üst Vücut + Karın', pl: 'Góra ciała + brzuch' }, slots: ['push', 'pike', 'plank', 'side'] },
+    { title: { tr: 'Alt Vücut + Alt Karın', pl: 'Dół ciała + dolny brzuch' }, slots: ['squat', 'lunge', 'bridge', 'core'] },
     null,
-    { title: { tr: 'Üst Vücut + Kondisyon', pl: 'Góra ciała + kondycja' }, slots: ['push', 'pike', 'superman', 'climber'] },
+    { title: { tr: 'Üst Vücut + Yan Karın', pl: 'Góra ciała + boczny brzuch' }, slots: ['push', 'superman', 'climber', 'bike'] },
     null,
-    { title: { tr: 'Alt Vücut + Karın', pl: 'Dół ciała + brzuch' }, slots: ['squat', 'bridge', 'lunge', 'plank'] },
+    { title: { tr: 'Alt Vücut + Karın', pl: 'Dół ciała + brzuch' }, slots: ['squat', 'bridge', 'side', 'core'] },
     null
   ];
   const GA = { title: { tr: 'Hafif Güç', pl: 'Lekka siła' }, slots: ['gwall', 'gchair', 'gbridge', 'gdead'] };
@@ -213,7 +238,8 @@
   const avHtml = (id, cls = '') => { const e = getAv(id); return `<span class="av ${cls}" style="background:${avBg(e)}">${e}</span>`; };
   let editMode = false;
   const KEY_SESSION = 'egz.session.v1';
-  let me = null, KEY_LOG = '', KEY_LV = '', KEY_BODY = '', KEY_META = '';
+  let me = null, KEY_LOG = '', KEY_LV = '', KEY_BODY = '', KEY_META = '', KEY_PROT = '', KEY_TEST = '';
+  let prot = [], tests = [];
   let body = [], meta = {}, bodyM = 'w';
   async function sha(s) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -247,10 +273,10 @@
   const pwOf = id => load(`egz.${id}.pw`, null);
   let syncSt = 'off', pushT = null;
   function persist() {
-    save(KEY_LOG, log); save(KEY_LV, lv); save(KEY_BODY, body); save(KEY_META, meta);
+    save(KEY_LOG, log); save(KEY_LV, lv); save(KEY_BODY, body); save(KEY_META, meta); save(KEY_PROT, prot); save(KEY_TEST, tests);
     schedulePush();
   }
-  const bundle = () => ({ v: 1, log, lv, body, meta, avatar: getAv(me) });
+  const bundle = () => ({ v: 1, log, lv, body, meta, prot, tests, avatar: getAv(me) });
   function merge(d) {
     if (!d || !d.v) return;
     Object.entries(d.log || {}).forEach(([k, e]) => {
@@ -261,7 +287,12 @@
     const map = {}; (d.body || []).forEach(x => map[x.d] = x);
     (d.body && d.body.length ? body.filter(x => !x.seed) : body).forEach(x => map[x.d] = Object.assign({}, map[x.d], x));
     body = Object.values(map).sort((a, b) => a.d.localeCompare(b.d));
+    const pm = {}; prot.concat(d.prot || []).forEach(x => { const st = y => (y.del || y.ts || 0); if (!pm[x.id] || st(x) > st(pm[x.id])) pm[x.id] = x; });
+    prot = Object.values(pm).filter(x => !x.del || Date.now() - x.del < 30 * 864e5);
+    const tm = {}; (d.tests || []).forEach(x => tm[x.d] = x); tests.forEach(x => tm[x.d] = Object.assign({}, tm[x.d], x));
+    tests = Object.values(tm).sort((a, b) => a.d.localeCompare(b.d));
     const rm = d.meta || {};
+    if ((rm.pgT || 0) > (meta.pgT || 0)) { meta.pg = rm.pg; meta.pgT = rm.pgT; }
     if ((rm.lvT || 0) > (meta.lvT || 0)) { lv = Object.assign({}, PROFILES[me].lv, d.lv); meta.lvT = rm.lvT; }
     if ((rm.gT || 0) > (meta.gT || 0)) { meta.gentle = rm.gentle; meta.gT = rm.gT; }
     if ((rm.avT || 0) > (meta.avT || 0) && d.avatar) { save(`egz.${me}.avatar`, d.avatar); meta.avT = rm.avT; }
@@ -275,7 +306,7 @@
       const d = await r.json();
       if (me !== who) return;
       merge(d);
-      save(KEY_LOG, log); save(KEY_LV, lv); save(KEY_BODY, body); save(KEY_META, meta);
+      save(KEY_LOG, log); save(KEY_LV, lv); save(KEY_BODY, body); save(KEY_META, meta); save(KEY_PROT, prot); save(KEY_TEST, tests);
       if (!PL.int) renderApp();
       push();
     } catch { syncSt = 'err'; paintSync(); }
@@ -390,13 +421,101 @@
   function bindTrainExtras() {
     const mb = $('#mrem'); if (mb) mb.onclick = () => { tab = 'prog'; renderApp(); openBody(); };
     const ub = $('#view').querySelector('[data-undo]'); if (ub) ub.onclick = () => { if (!confirm(t().undoQ)) return; log[dateOfIdx(sel)] = { done: false, del: Date.now() }; persist(); render(); };
+    const tl = $('#tlater'); if (tl) tl.onclick = () => { save(`egz.${me}.tlater`, dateKey(new Date())); render(); };
+    const tg = $('#tgo'); if (tg) tg.onclick = () => openTest();
     const ml = $('#mlater'); if (ml) ml.onclick = () => { save(`egz.${me}.mlater`, dateKey(new Date())); render(); };
+  }
+
+  // ---------- protein + strength tests (Ahmet) ----------
+  const isA = () => me === 'ahmet';
+  const protDay = k => prot.filter(x => x.d === k && !x.del);
+  const protSum = k => protDay(k).reduce((a, x) => a + x.g, 0);
+  const lastW = () => { const w = body.filter(x => x.w != null); return w.length ? w[w.length - 1].w : PROFILES[me].w; };
+  const protGoal = () => meta.pg || Math.max(60, Math.round(lastW() * 1.8 / 5) * 5);
+  function addProt(g, n) {
+    prot.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d: dateKey(new Date()), g, n, ts: Date.now() });
+    persist(); render();
+  }
+  function protCard() {
+    const T = t(), k = dateKey(new Date()), sum = protSum(k), goal = protGoal(), pct = Math.min(1, sum / goal), C = 2 * Math.PI * 34;
+    const hit = sum >= goal;
+    return `<div class="card prot"><div class="prtop"><div class="pring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="pbg"/><circle cx="40" cy="40" r="34" class="pfg ${hit ? 'hit' : ''}" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b>${sum}</b></div>
+      <div class="pinfo"><h3>${T.protT}</h3><div>${hit ? T.protHit : `<span class="mut">${T.protOf}:</span> <button class="plink" id="pgoal">${goal} g</button>`}</div></div></div>
+      <div class="pfoods">${T.foods.map(([n, g]) => `<button class="pf" data-pg="${g}" data-pn="${esc(n.replace(/^\S+\s/, ''))}"><span>${esc(n)}</span><i>+${g}</i></button>`).join('')}<button class="pf oth" id="poth">${T.protOther}</button></div>
+      ${protDay(k).length ? `<div class="plist">${protDay(k).slice().reverse().map(x => `<div class="pitem"><span>${x.n ? esc(x.n) + ' · ' : ''}<b>${x.g} g</b></span><button data-pdel="${x.id}" aria-label="x">✕</button></div>`).join('')}</div>` : `<small class="mut">${T.protNone}</small>`}
+      <small class="mut">${T.protTip}</small></div>`;
+  }
+  function bindProt() {
+    const v = $('#view');
+    v.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => addProt(+b.dataset.pg, b.dataset.pn));
+    v.querySelectorAll('[data-pdel]').forEach(b => b.onclick = () => {
+      if (!confirm(t().protDel)) return;
+      const e = prot.find(x => x.id === b.dataset.pdel); if (e) { e.del = Date.now(); persist(); render(); }
+    });
+    const po = $('#poth'); if (po) po.onclick = () => openProt();
+    const pg = $('#pgoal'); if (pg) pg.onclick = () => openGoal();
+  }
+  function openProt() {
+    const T = t();
+    sheet.innerHTML = `<div><h2>${T.protAddT}</h2><div class="mform"><label><span>${T.protG}</span><input id="p_g" type="number" inputmode="numeric" min="1" max="200"></label>
+      <label class="wide"><span>${T.protName}</span><input id="p_n" type="text" maxlength="30"></label></div>
+      <div class="row"><button class="btn" id="pc">${T.cancel}</button><button class="btn pri" id="ps">${T.save}</button></div></div>`;
+    sheet.classList.remove('hidden');
+    $('#pc').onclick = closeSheet;
+    $('#ps').onclick = () => { const g = Math.round(parseFloat(String($('#p_g').value).replace(',', '.'))); if (!(g > 0 && g <= 200)) return; const n = $('#p_n').value.trim(); closeSheet(); addProt(g, n); };
+  }
+  function openGoal() {
+    const T = t();
+    sheet.innerHTML = `<div><h2>${T.protGoalT}</h2><div class="mform"><label class="wide"><span>${T.protGoalL}</span><input id="p_goal" type="number" inputmode="numeric" min="40" max="300" value="${protGoal()}"></label></div>
+      <p class="mut">${T.protTip}</p><div class="row"><button class="btn" id="pc">${T.cancel}</button><button class="btn pri" id="ps">${T.save}</button></div></div>`;
+    sheet.classList.remove('hidden');
+    $('#pc').onclick = closeSheet;
+    $('#ps').onclick = () => { const g = Math.round(+$('#p_goal').value); if (!(g >= 40 && g <= 300)) return; meta.pg = g; meta.pgT = Date.now(); persist(); closeSheet(); render(); };
+  }
+  function protHist() {
+    const T = t(), goal = protGoal(), days = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push([d, protSum(dateKey(d))]); }
+    const mx = Math.max(goal, ...days.map(x => x[1]));
+    return `<div class="card"><h3>${T.protHist}</h3><div class="pbars">${days.map(([d, v]) => `<div class="pb"><small>${v || ''}</small><i class="${v >= goal ? 'ok' : v ? '' : 'z'}" style="height:${Math.max(3, Math.round(v / mx * 70))}px"></i><small>${T.days[(d.getDay() + 6) % 7]}</small></div>`).join('')}</div><small class="mut">${T.protOf}: ${goal} g</small></div>`;
+  }
+  const needTest = () => {
+    if (!isA()) return false;
+    if (load(`egz.${me}.tlater`, '') === dateKey(new Date())) return false;
+    const l = tests[tests.length - 1];
+    return !l || (new Date(dateKey(new Date())) - new Date(l.d)) / 864e5 >= 28;
+  };
+  const TST = [['push', 'tPush'], ['plank', 'tPlank'], ['squat', 'tSquat']];
+  function testCard() {
+    const T = t(), l = tests[tests.length - 1], f = tests[0];
+    let h = `<div class="card"><div class="ctop"><h3>${T.testT}</h3><button class="btn pri sm" id="addt">${T.testGo}</button></div>`;
+    if (!l) return h + `<small class="mut">${T.testNone}</small></div>`;
+    h += `<div class="mvals tst">` + TST.map(([k, lab]) => {
+      const dl = tests.length > 1 && l[k] != null && f[k] != null ? l[k] - f[k] : null;
+      return `<div class="mchip"><small>${T['s' + lab.slice(1)]}</small><b>${l[k] != null ? l[k] : '–'}</b><span class="${dl == null || dl === 0 ? '' : dl > 0 ? 'good' : 'bad'}">${dl == null ? '&nbsp;' : (dl > 0 ? '+' : '') + dl}</span></div>`;
+    }).join('') + `</div><small class="mut">${l.d}</small></div>`;
+    return h;
+  }
+  function openTest() {
+    const T = t(), l = tests[tests.length - 1] || {};
+    sheet.innerHTML = `<div><h2>${T.testT}</h2><p class="mut">${T.testHow}</p><div class="mform">` +
+      TST.map(([k, lab]) => `<label class="wide"><span>${T[lab]}</span><input id="t_${k}" type="number" inputmode="numeric" min="0" max="999" value="${l[k] != null ? l[k] : ''}"></label>`).join('') +
+      `</div><div class="row"><button class="btn" id="tc">${T.cancel}</button><button class="btn pri" id="ts">${T.save}</button></div></div>`;
+    sheet.classList.remove('hidden');
+    $('#tc').onclick = closeSheet;
+    $('#ts').onclick = () => {
+      const e = { d: dateKey(new Date()) };
+      TST.forEach(([k]) => { const v = Math.round(parseFloat($('#t_' + k).value)); if (v >= 0 && v < 1000 && $('#t_' + k).value !== '') e[k] = v; });
+      if (Object.keys(e).length < 2) return;
+      tests = tests.filter(x => x.d !== e.d).concat(e).sort((a, b) => a.d.localeCompare(b.d));
+      persist(); closeSheet(); if (tab === 'prog') renderProgress(); else render();
+    };
   }
 
   function renderTrain() {
     const T = t(), D = prog()[sel];
     let h = weekStrip();
     if (needMeasure()) h += `<div class="advice"><b>${T.mRemT}</b><p>${T.mRemX}</p><div class="row"><button class="btn" id="mlater">${T.later}</button><button class="btn pri" id="mrem">${T.mRemB}</button></div></div>`;
+    if (!needMeasure() && needTest()) h += `<div class="advice"><b>${T.testRemT}</b><p>${T.testRemX}</p><div class="row"><button class="btn" id="tlater">${T.later}</button><button class="btn pri" id="tgo">${T.testGo}</button></div></div>`;
     if (D && D.walk) {
       const label0 = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase(), wd0 = isDone(dateOfIdx(sel));
       h += `<div class="hero rest ${wd0 ? 'done' : ''}" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label0}</small><h2>${D.title[lang]}</h2><p>${T.walkText}</p></div>
@@ -422,12 +541,14 @@
       const ni = (sel + n) % 7;
       h += `<div class="hero rest" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label}</small><h2>${T.restTitle}</h2><p>${T.restText}</p>
         <span class="chip">${esc(T.nextTrain(T.daysFull[ni], prog()[ni].title[lang]))}</span></div></div>`;
+      if (isA()) h += protCard();
     } else {
       const done = isDone(dateOfIdx(sel));
       h += `<div class="hero ${done ? 'done' : ''}" style="--ph:url('${PX(DAY_PHOTO[sel])}');--pp:${DAY_POS[sel]}"><div class="htext"><small>${label}</small><h2>${D.title[lang]}</h2>
         <div class="chips">${(gentle() ? T.gChips : T.chips).map(c => `<span class="chip">${c}</span>`).join('')}</div></div>
         ${done ? `<div class="donebadge">${T.completed} <button class="undo" data-undo="1">${T.undo}</button></div>` : ''}
         <button class="startbtn" id="go">▶ ${T.go}</button></div>`;
+      if (isA()) h += protCard();
       h += `<div class="sec"><h3>${T.moves}</h3><small>${gentle() ? T.gSummary : T.summary}</small></div>`;
       D.slots.forEach((slot, k) => {
         const id = exOf(slot), n = SLOTS[slot].length, l = Math.min(lv[slot] || 0, n - 1);
@@ -441,6 +562,7 @@
     h += nutCard();
     $('#view').innerHTML = h;
     bindTrainExtras();
+    if (isA()) bindProt();
     mountFigs($('#view'));
     $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
     $('#view').querySelectorAll('.excard').forEach(b => b.onclick = () => openExercise(b.dataset.slot));
@@ -465,9 +587,10 @@
     }
     let h = `<div class="stats">${stats.map(([e, v, l]) => `<div class="stat"><span>${e}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>
       ${bodyCard()}
+      ${isA() ? testCard() + protHist() : ''}
       <div class="card"><h3>${T.last6}</h3><div class="hist">${T.days.map(d => `<div class="hd">${d}</div>`).join('')}${cells.join('')}</div><small class="mut">${T.legend}</small></div>
       <div class="card"><h3>${T.levels}</h3>`;
-    ['push', 'squat', 'bridge'].forEach(slot => {
+    ['push', 'squat', 'bridge', 'core'].forEach(slot => {
       const L = SLOTS[slot], l = Math.min(lv[slot] || 0, L.length - 1);
       h += `<button class="lvrow" data-slot="${slot}">${figHtml(L[l], 'xs')}<span><b>${esc(EX[L[l]].n[lang])}</b><small>${T.level} ${l + 1}/${L.length}</small></span><span class="lvdots">${L.map((_, j) => `<i class="${j <= l ? 'on' : ''}"></i>`).join('')}</span></button>`;
     });
@@ -479,6 +602,7 @@
     if (bodyM === 'arm') bodyM = 'w';
     $('#view').querySelectorAll('.mchip').forEach(b => b.onclick = () => { bodyM = b.dataset.m; renderProgress(); });
     $('#addm').onclick = openBody;
+    const at = $('#addt'); if (at) at.onclick = openTest;
   }
 
   const MET = [['w', 'mW', 'kg'], ['waist', 'mWaist', 'cm']];
@@ -824,6 +948,8 @@
     KEY_BODY = `egz.${id}.body.v1`; KEY_META = `egz.${id}.meta.v1`;
     body = load(KEY_BODY, null) || [{ d: dateKey(new Date()), w: PROFILES[id].w, seed: true }];
     meta = load(KEY_META, {});
+    KEY_PROT = `egz.${id}.prot.v1`; KEY_TEST = `egz.${id}.test.v1`;
+    prot = load(KEY_PROT, []); tests = load(KEY_TEST, []);
     syncSt = 'off';
     sel = todayIdx();
     $('#login').classList.add('hidden');
