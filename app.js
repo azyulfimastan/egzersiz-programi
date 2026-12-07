@@ -52,7 +52,7 @@
       nutT: '🥗 Beslenme ipucu', nut: ['Her öğünde bir protein kaynağı olsun: yumurta, et, balık, yoğurt, lor, baklagil.', 'Aç karnına antrenman yapma; 1-2 saat önce hafif bir şey ye.', 'Gün boyu su iç; antrenmandan sonra bir bardak fazladan.', 'Antrenmandan sonra protein içeren bir öğün kasların toparlanmasına yardım eder.', 'Şekerli içecekler ve beyaz unlu ürünler yerine sebze ve tam tahıl seç.'],
       gPlan: 'Pzt, Çar, Cum hafif güç · Sal, Per, Cmt yürüyüş', gRem: 'Pazar hariç her gün bu saatte telefon takvimine hatırlatma eklenir.',
       undo: '↺ Geri al', undoQ: 'Bu günün kaydı silinsin mi?', notSaved: 'Antrenmanın çoğu atlandığı için kaydedilmedi.', preM: 'Başlamadan önce: kilo ve bel', skip: 'Atla',
-      protT: '🥩 Bugünkü protein', protOf: 'hedef', protOther: '+ Diğer', protNone: 'Henüz bir şey eklenmedi.', protDel: 'Bu kayıt silinsin mi?', protG: 'Protein (g)', protName: 'Ne yedin? (isteğe bağlı)', protGoalL: 'Günlük hedef (g)', protTip: 'Değerler yaklaşık. Hedef: kilo başına 1,8 g.', protHist: 'Protein, son 7 gün', protHit: 'Hedefi tutturdun 💪', protAddT: 'Protein ekle', protGoalT: 'Protein hedefi',
+      protT: '🥩 Bugünkü protein', protOf: 'hedef', protOther: '+ Listede yok, elle ekle', foodSearch: 'Yiyecek ara…', foodFreq: 'Sık', foodAll: 'Hepsi', foodNone: 'Bulunamadı. Aşağıdan elle ekleyebilirsin.', foodNote: 'Değerler ortalama besin tablosu değerleridir; paket etiketi markaya göre biraz değişebilir.', per100: p => `100 g’da ${String(p).replace('.', ',')} g protein`, unitG: 'Gram', amtProt: 'Bu miktarda protein', add: 'Ekle', protNone: 'Henüz bir şey eklenmedi.', protDel: 'Bu kayıt silinsin mi?', protG: 'Protein (g)', protName: 'Ne yedin? (isteğe bağlı)', protGoalL: 'Günlük hedef (g)', protTip: 'Değerler yaklaşık. Hedef: kilo başına 1,8 g.', protHist: 'Protein, son 7 gün', protHit: 'Hedefi tutturdun 💪', protAddT: 'Protein ekle', protGoalT: 'Protein hedefi',
       foods: [['🥚 Yumurta', 6], ['🍗 Tavuk 100 g', 31], ['🐟 Ton balığı kutu', 25], ['🥛 Yoğurt 200 g', 8], ['🧀 Süzme peynir 100 g', 11], ['🥛 Süt bardak', 8], ['🥤 Protein tozu', 24], ['🫘 Mercimek/nohut kase', 13]],
       testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', amT: 'Sabah rutini', amSub: '5 dk · sırt, kalça ve omuz açma', amDone: 'Güne hazırsın ☀️', sPush: 'Şınav', tChair: 'Sandalyeden kalkma (30 sn, adet)', sChair: 'Sandalye (30 sn)', tWall: 'Duvar şınavı (adet)', sWall: 'Duvar şınavı', protTipG: 'Değerler yaklaşık. Hedef: kilo başına 1,4 g. Doktorun veya diyetisyeninle kontrol et.', testHowG: 'Sakin tempoda yap, zorlanırsan dur. Çarpıntı veya baş dönmesinde bırak.', testNoneG: 'Henüz test yapılmadı. Sakin tempoda yap, 4 haftada bir tekrarla.', testRemXG: 'Sandalyeden kalkma ve duvar şınavı testini sakin tempoda yap.', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
       drawSw: 'Çizim', photoSw: 'Fotoğraf', realT: 'Gerçek görüntü (başlangıç → bitiş)', realCredit: 'Fotoğraflar: Free Exercise DB (kamu malı)', musN: { chest: 'Göğüs', shoulders: 'Omuz', arms: 'Kol', back: 'Sırt', core: 'Karın', glutes: 'Kalça', legs: 'Bacak', calves: 'Baldır', hips: 'Kalça önü' }, tabToday: 'Bugün', tabPlan: 'Program', tabFood: 'Beslenme',
@@ -107,7 +107,7 @@
       nutT: '🥗 Wskazówka żywieniowa', nut: ['W każdym posiłku miej źródło białka: jajka, mięso, ryby, jogurt, twaróg, strączki.', 'Nie ćwicz na czczo; zjedz coś lekkiego 1-2 godziny wcześniej.', 'Pij wodę przez cały dzień; po treningu jedną szklankę więcej.', 'Posiłek z białkiem po treningu pomaga mięśniom się zregenerować.', 'Zamiast słodkich napojów i białej mąki wybieraj warzywa i produkty pełnoziarniste.'],
       gPlan: 'Pon, Śr, Pt lekka siła · Wt, Czw, Sob spacer', gRem: 'Przypomnienie w kalendarzu codziennie oprócz niedzieli o tej godzinie.',
       undo: '↺ Cofnij', undoQ: 'Usunąć zapis z tego dnia?', notSaved: 'Trening nie został zapisany, bo większość pominięto.', preM: 'Przed startem: waga i talia', skip: 'Pomiń',
-      protT: '🥩 Białko dzisiaj', protOf: 'cel', protOther: '+ Inne', protNone: 'Nic jeszcze nie dodano.', protDel: 'Usunąć ten wpis?', protG: 'Białko (g)', protName: 'Co zjadłeś? (opcjonalnie)', protGoalL: 'Dzienny cel (g)', protTip: 'Wartości przybliżone. Cel: 1,8 g na kg.', protHist: 'Białko, ostatnie 7 dni', protHit: 'Cel osiągnięty 💪', protAddT: 'Dodaj białko', protGoalT: 'Cel białka',
+      protT: '🥩 Białko dzisiaj', protOf: 'cel', protOther: '+ Brak na liście, dodaj ręcznie', foodSearch: 'Szukaj produktu…', foodFreq: 'Częste', foodAll: 'Wszystkie', foodNone: 'Nie znaleziono. Dodaj ręcznie poniżej.', foodNote: 'Wartości to średnie z tabel żywieniowych; etykiety mogą się nieco różnić.', per100: p => `${String(p).replace('.', ',')} g białka w 100 g`, unitG: 'Gramy', amtProt: 'Białko w tej ilości', add: 'Dodaj', protNone: 'Nic jeszcze nie dodano.', protDel: 'Usunąć ten wpis?', protG: 'Białko (g)', protName: 'Co zjadłeś? (opcjonalnie)', protGoalL: 'Dzienny cel (g)', protTip: 'Wartości przybliżone. Cel: 1,8 g na kg.', protHist: 'Białko, ostatnie 7 dni', protHit: 'Cel osiągnięty 💪', protAddT: 'Dodaj białko', protGoalT: 'Cel białka',
       foods: [['🥚 Jajko', 6], ['🍗 Kurczak 100 g', 31], ['🐟 Tuńczyk (puszka)', 25], ['🥛 Jogurt 200 g', 8], ['🧀 Twaróg 100 g', 11], ['🥛 Mleko szklanka', 8], ['🥤 Odżywka białkowa', 24], ['🫘 Soczewica/ciecierzyca miska', 13]],
       testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', amT: 'Poranna rutyna', amSub: '5 min · plecy, biodra i barki', amDone: 'Gotowy na dzień ☀️', sPush: 'Pompki', tChair: 'Wstawanie z krzesła (30 s, ilość)', sChair: 'Krzesło (30 s)', tWall: 'Pompki przy ścianie (ilość)', sWall: 'Pompki przy ścianie', protTipG: 'Wartości przybliżone. Cel: 1,4 g na kg. Skonsultuj z lekarzem lub dietetykiem.', testHowG: 'Rób spokojnie, przerwij przy trudności. Przy kołataniu serca lub zawrotach głowy przestań.', testNoneG: 'Brak testu. Rób spokojnie, powtarzaj co 4 tygodnie.', testRemXG: 'Zrób test wstawania z krzesła i pompek przy ścianie, spokojnie.', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
       drawSw: 'Rysunek', photoSw: 'Zdjęcie', realT: 'Prawdziwe zdjęcia (start → koniec)', realCredit: 'Zdjęcia: Free Exercise DB (domena publiczna)', musN: { chest: 'Klatka', shoulders: 'Barki', arms: 'Ramiona', back: 'Plecy', core: 'Brzuch', glutes: 'Pośladki', legs: 'Nogi', calves: 'Łydki', hips: 'Zginacze bioder' }, tabToday: 'Dziś', tabPlan: 'Plan', tabFood: 'Odżywianie',
@@ -543,40 +543,109 @@
   const protSum = k => protDay(k).reduce((a, x) => a + x.g, 0);
   const lastW = () => { const w = body.filter(x => x.w != null); return w.length ? w[w.length - 1].w : PROFILES[me].w; };
   const protGoal = () => meta.pg || Math.max(60, Math.round(lastW() * (me === 'beata' ? 1.4 : 1.8) / 5) * 5);
-  function addProt(g, n) {
-    const e = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d: dateKey(new Date()), g, n, ts: Date.now() };
+  function addProt(g, n, ex) {
+    const e = Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d: dateKey(new Date()), g, n, ts: Date.now() }, ex || {});
     prot.push(e); persist(); render();
     toast(`+${g} g${n ? ' · ' + n : ''}`, () => { e.del = Date.now(); persist(); render(); });
   }
-  function foodList() {
-    const T = t(), cnt = {}, custom = {}, cut = Date.now() - 60 * 864e5;
-    const live = prot.filter(x => !x.del && x.n).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-    live.filter(x => (x.ts || 0) > cut).forEach(x => { cnt[x.n] = (cnt[x.n] || 0) + 1; });
-    const defs = T.foods.map(([lab, g], i) => ({ lab, n: lab.replace(/^\S+\s/, ''), g, i }));
-    const dn = new Set(defs.map(d => d.n));
-    live.filter(x => !dn.has(x.n)).forEach(x => { custom[x.n] = { lab: '⭐ ' + x.n, n: x.n, g: x.g, i: 100 }; });
-    return [...defs, ...Object.values(custom)].sort((a, b) => (cnt[b.n] || 0) - (cnt[a.n] || 0) || a.i - b.i);
+  // ---- yemek listesi ----
+  const FOODS = window.BS_FOODS || [], CATS = window.BS_CATS || {};
+  const fById = id => FOODS.find(f => f.id === id);
+  const fName = f => f[lang] || f.tr;
+  const norm = s => String(s).toLocaleLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/ł/g, 'l');
+  const fProt = (f, a, u) => Math.round(a * (u === 'pc' ? f.u.w : 1) * f.p / 100);
+  const amtTxt = (f, a, u) => (u === 'pc' && f && f.u ? `${a} ${f.u[lang]}` : `${a} g`);
+  const STARTERS = ['yumurta', 'tavukg', 'ton', 'yogurt', 'skyr', 'twarog', 'sut', 'toz'];
+  let foodTab = 'freq', foodQ = '';
+  function foodUse() {
+    const cnt = {}, cut = Date.now() - 60 * 864e5;
+    prot.filter(x => !x.del && x.f && (x.ts || 0) > cut).forEach(x => { cnt[x.f] = (cnt[x.f] || 0) + 1; });
+    return cnt;
+  }
+  function customFoods() {
+    const known = new Set(); FOODS.forEach(f => { known.add(norm(f.tr)); known.add(norm(f.pl)); });
+    const c = {};
+    prot.filter(x => !x.del && !x.f && x.n && !known.has(norm(x.n))).sort((a, b) => (a.ts || 0) - (b.ts || 0)).forEach(x => { c[x.n] = { custom: true, id: 'c:' + x.n, n: x.n, g: x.g }; });
+    return Object.values(c);
+  }
+  function foodItems() {
+    const cnt = foodUse(), q = norm(foodQ.trim());
+    const all = FOODS.slice(), cu = customFoods();
+    let list;
+    if (q) list = all.filter(f => norm(f.tr).includes(q) || norm(f.pl).includes(q)).concat(cu.filter(c => norm(c.n).includes(q)));
+    else if (foodTab === 'freq') {
+      const used = all.filter(f => cnt[f.id]).sort((a, b) => cnt[b.id] - cnt[a.id]);
+      const fill = STARTERS.map(fById).filter(f => f && !cnt[f.id]);
+      list = used.concat(cu, fill).slice(0, Math.max(8, used.length + cu.length));
+    } else if (foodTab === 'all') list = all.slice().sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0)).concat(cu);
+    else list = all.filter(f => f.cat === foodTab).sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0));
+    return list;
+  }
+  const foodCard = f => f.custom
+    ? `<button class="fc" data-fc="${esc(f.id)}"><span class="ft" style="--tc:#6b7280">⭐</span><span class="fx"><b>${esc(f.n)}</b><small>+${f.g} g</small></span></button>`
+    : `<button class="fc" data-fid="${f.id}"><span class="ft" style="--tc:${CATS[f.cat].c}">${f.ph ? `<img src="img/food/${f.id}.jpg" alt="" loading="lazy">` : f.ic}</span><span class="fx"><b>${esc(fName(f))}</b><small>${t().per100(f.p)}</small></span></button>`;
+  function paintFoods() {
+    const g = $('#fgrid'); if (!g) return;
+    const T = t(), items = foodItems();
+    g.innerHTML = items.length ? items.map(foodCard).join('') : `<p class="mut fnone">${T.foodNone}</p>`;
+    g.querySelectorAll('[data-fid]').forEach(b => b.onclick = () => openAmt(fById(b.dataset.fid)));
+    g.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { const c = customFoods().find(x => x.id === b.dataset.fc); if (c) addProt(c.g, c.n); });
+    document.querySelectorAll('#ftabs button').forEach(b => b.classList.toggle('on', !foodQ.trim() && b.dataset.tab === foodTab));
   }
   function renderFood() {
     const T = t(), k = dateKey(new Date()), sum = protSum(k), goal = protGoal(), pct = Math.min(1, sum / goal), C = 2 * Math.PI * 52, hit = sum >= goal;
     let h = `<div class="card bigprot"><div class="bring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="pbg"/><circle cx="60" cy="60" r="52" class="pfg ${hit ? 'hit' : ''}" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div><b>${sum}</b><small>/ ${goal} g</small></div></div>
       <div class="binfo"><h3>${T.protT}</h3><p class="${hit ? 'okt' : ''}">${hit ? T.protHit : T.left(goal - sum)}</p><button class="plink" id="pgoal">${T.protGoalT}: ${goal} g ✏️</button></div></div>`;
-    h += `<div class="sec"><h3>${T.quickT}</h3><small>${T.quick}</small></div><div class="pfoods">${foodList().map(f => `<button class="pf" data-pg="${f.g}" data-pn="${esc(f.n)}"><span>${esc(f.lab)}</span><i>+${f.g}</i></button>`).join('')}<button class="pf oth" id="poth">${T.protOther}</button></div>`;
-    h += `<div class="card"><h3>${T.todayList}</h3>${protDay(k).length ? `<div class="plist">${protDay(k).slice().reverse().map(x => `<div class="pitem"><span>${x.n ? esc(x.n) + ' · ' : ''}<b>${x.g} g</b></span><button data-pdel="${x.id}" aria-label="${T.del}">✕</button></div>`).join('')}</div>` : `<small class="mut">${T.protNone}</small>`}</div>`;
+    h += `<div class="card"><h3>${T.todayList}</h3>${protDay(k).length ? `<div class="plist">${protDay(k).slice().reverse().map(x => {
+      const f = x.f && fById(x.f), nm = f ? fName(f) : x.n;
+      return `<div class="pitem"><span class="pn"><b>${nm ? esc(nm) : T.protG}</b>${x.a ? `<small>${esc(amtTxt(f, x.a, x.u))}</small>` : ''}</span><span class="pg">${x.g} g</span><button data-pdel="${x.id}" aria-label="${T.del}">✕</button></div>`;
+    }).join('')}</div>` : `<small class="mut">${T.protNone}</small>`}</div>`;
+    h += `<div class="sec"><h3>${T.quickT}</h3></div><div class="fsearch"><input id="fq" type="search" placeholder="${T.foodSearch}" value="${esc(foodQ)}" autocomplete="off"></div>
+      <div class="ftabs" id="ftabs"><button data-tab="freq">⭐ ${T.foodFreq}</button><button data-tab="all">${T.foodAll}</button>${Object.entries(CATS).map(([id, c]) => `<button data-tab="${id}">${c.ic} ${c[lang]}</button>`).join('')}</div>
+      <div class="fgrid" id="fgrid"></div><button class="pf oth foth" id="poth">${T.protOther}</button><p class="hint">${T.foodNote}</p>`;
     h += protHist() + nutCard() + `<p class="hint">${me === 'beata' ? T.protTipG : T.protTip}</p>`;
     $('#view').innerHTML = h;
+    paintFoods();
     bindProt();
   }
   function bindProt() {
     const v = $('#view'), T = t();
-    v.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => addProt(+b.dataset.pg, b.dataset.pn));
     v.querySelectorAll('[data-pdel]').forEach(b => b.onclick = () => {
       const e = prot.find(x => x.id === b.dataset.pdel); if (!e) return;
       e.del = Date.now(); persist(); render();
       toast(T.deleted, () => { delete e.del; e.ts = Date.now(); persist(); render(); });
     });
+    v.querySelectorAll('#ftabs button').forEach(b => b.onclick = () => { foodTab = b.dataset.tab; foodQ = ''; const q = $('#fq'); if (q) q.value = ''; paintFoods(); });
+    const q = $('#fq'); if (q) q.oninput = () => { foodQ = q.value; paintFoods(); };
     const po = $('#poth'); if (po) po.onclick = () => openProt();
     const pg = $('#pgoal'); if (pg) pg.onclick = () => openGoal();
+  }
+  function openAmt(f) {
+    const tt = $('#toast'); clearTimeout(toastT); tt.classList.remove('show'); tt.classList.add('hidden');
+    const T = t(), last = prot.filter(x => !x.del && x.f === f.id && x.a).sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+    let u = last ? last.u : 'g', a = last ? last.a : (u === 'pc' ? 1 : f.pr[1] || f.pr[0]);
+    if (!f.u) u = 'g';
+    sheet.innerHTML = `<div class="amt"><div class="ahead"><span class="ft big" style="--tc:${CATS[f.cat].c}">${f.ph ? `<img src="img/food/${f.id}.jpg" alt="">` : f.ic}</span><div><h2>${esc(fName(f))}</h2><small class="mut">${T.per100(f.p)}</small></div></div>
+      ${f.u ? `<div class="seg aseg"><button data-u="g">${T.unitG}</button><button data-u="pc">${esc(f.u[lang])} (~${f.u.w} g)</button></div>` : ''}
+      <label class="wide ainp"><input id="a_v" type="number" inputmode="decimal" min="0" step="any"><span id="a_u"></span></label>
+      <div class="apre" id="a_pre"></div>
+      <div class="aout"><small>${T.amtProt}</small><b id="a_o">0 g</b></div>
+      <div class="row"><button class="btn" id="ac">${T.cancel}</button><button class="btn pri" id="as">${T.add}</button></div></div>`;
+    sheet.classList.remove('hidden');
+    const inp = $('#a_v'), calc = () => { const v = parseFloat(String(inp.value).replace(',', '.')) || 0; return { v, g: fProt(f, v, u) }; };
+    const paint = () => {
+      $('#a_u').textContent = u === 'pc' ? f.u[lang] : 'g';
+      sheet.querySelectorAll('[data-u]').forEach(b => b.classList.toggle('on', b.dataset.u === u));
+      const pre = u === 'pc' ? [1, 2, 3] : f.pr;
+      $('#a_pre').innerHTML = pre.map(x => `<button data-pa="${x}" class="${+inp.value === x ? 'on' : ''}">${u === 'pc' ? x + ' ' + esc(f.u[lang]) : x + ' g'}</button>`).join('');
+      $('#a_pre').querySelectorAll('button').forEach(b => b.onclick = () => { inp.value = b.dataset.pa; paint(); });
+      const c = calc(); $('#a_o').textContent = `${c.g} g`;
+    };
+    inp.value = a; paint();
+    inp.oninput = paint;
+    sheet.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { if (b.dataset.u === u) return; u = b.dataset.u; inp.value = u === 'pc' ? 1 : (f.pr[1] || f.pr[0]); paint(); });
+    $('#ac').onclick = closeSheet;
+    $('#as').onclick = () => { const c = calc(); if (!(c.v > 0 && c.g > 0 && c.g <= 400)) return; closeSheet(); foodQ = ''; addProt(c.g, fName(f), { f: f.id, a: c.v, u }); };
   }
 
   // ---------- today ----------
