@@ -50,7 +50,7 @@
       undo: '↺ Geri al', undoQ: 'Bu günün kaydı silinsin mi?', notSaved: 'Antrenmanın çoğu atlandığı için kaydedilmedi.', preM: 'Başlamadan önce: kilo ve bel', skip: 'Atla',
       protT: '🥩 Bugünkü protein', protOf: 'hedef', protOther: '+ Diğer', protNone: 'Henüz bir şey eklenmedi.', protDel: 'Bu kayıt silinsin mi?', protG: 'Protein (g)', protName: 'Ne yedin? (isteğe bağlı)', protGoalL: 'Günlük hedef (g)', protTip: 'Değerler yaklaşık. Hedef: kilo başına 1,8 g.', protHist: 'Protein, son 7 gün', protHit: 'Hedefi tutturdun 💪', protAddT: 'Protein ekle', protGoalT: 'Protein hedefi',
       foods: [['🥚 Yumurta', 6], ['🍗 Tavuk 100 g', 31], ['🐟 Ton balığı kutu', 25], ['🥛 Yoğurt 200 g', 8], ['🧀 Süzme peynir 100 g', 11], ['🥛 Süt bardak', 8], ['🥤 Protein tozu', 24], ['🫘 Mercimek/nohut kase', 13]],
-      testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', amT: 'Sabah rutini', amSub: '4 dk · sırt ve omuz açma', amDone: 'Güne hazırsın ☀️', sPush: 'Şınav', tChair: 'Sandalyeden kalkma (30 sn, adet)', sChair: 'Sandalye (30 sn)', tWall: 'Duvar şınavı (adet)', sWall: 'Duvar şınavı', protTipG: 'Değerler yaklaşık. Hedef: kilo başına 1,4 g. Doktorun veya diyetisyeninle kontrol et.', testHowG: 'Sakin tempoda yap, zorlanırsan dur. Çarpıntı veya baş dönmesinde bırak.', testNoneG: 'Henüz test yapılmadı. Sakin tempoda yap, 4 haftada bir tekrarla.', testRemXG: 'Sandalyeden kalkma ve duvar şınavı testini sakin tempoda yap.', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
+      testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', amT: 'Sabah rutini', amSub: '5 dk · sırt, kalça ve omuz açma', amDone: 'Güne hazırsın ☀️', sPush: 'Şınav', tChair: 'Sandalyeden kalkma (30 sn, adet)', sChair: 'Sandalye (30 sn)', tWall: 'Duvar şınavı (adet)', sWall: 'Duvar şınavı', protTipG: 'Değerler yaklaşık. Hedef: kilo başına 1,4 g. Doktorun veya diyetisyeninle kontrol et.', testHowG: 'Sakin tempoda yap, zorlanırsan dur. Çarpıntı veya baş dönmesinde bırak.', testNoneG: 'Henüz test yapılmadı. Sakin tempoda yap, 4 haftada bir tekrarla.', testRemXG: 'Sandalyeden kalkma ve duvar şınavı testini sakin tempoda yap.', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -97,7 +97,7 @@
       undo: '↺ Cofnij', undoQ: 'Usunąć zapis z tego dnia?', notSaved: 'Trening nie został zapisany, bo większość pominięto.', preM: 'Przed startem: waga i talia', skip: 'Pomiń',
       protT: '🥩 Białko dzisiaj', protOf: 'cel', protOther: '+ Inne', protNone: 'Nic jeszcze nie dodano.', protDel: 'Usunąć ten wpis?', protG: 'Białko (g)', protName: 'Co zjadłeś? (opcjonalnie)', protGoalL: 'Dzienny cel (g)', protTip: 'Wartości przybliżone. Cel: 1,8 g na kg.', protHist: 'Białko, ostatnie 7 dni', protHit: 'Cel osiągnięty 💪', protAddT: 'Dodaj białko', protGoalT: 'Cel białka',
       foods: [['🥚 Jajko', 6], ['🍗 Kurczak 100 g', 31], ['🐟 Tuńczyk (puszka)', 25], ['🥛 Jogurt 200 g', 8], ['🧀 Twaróg 100 g', 11], ['🥛 Mleko szklanka', 8], ['🥤 Odżywka białkowa', 24], ['🫘 Soczewica/ciecierzyca miska', 13]],
-      testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', amT: 'Poranna rutyna', amSub: '4 min · plecy i barki', amDone: 'Gotowy na dzień ☀️', sPush: 'Pompki', tChair: 'Wstawanie z krzesła (30 s, ilość)', sChair: 'Krzesło (30 s)', tWall: 'Pompki przy ścianie (ilość)', sWall: 'Pompki przy ścianie', protTipG: 'Wartości przybliżone. Cel: 1,4 g na kg. Skonsultuj z lekarzem lub dietetykiem.', testHowG: 'Rób spokojnie, przerwij przy trudności. Przy kołataniu serca lub zawrotach głowy przestań.', testNoneG: 'Brak testu. Rób spokojnie, powtarzaj co 4 tygodnie.', testRemXG: 'Zrób test wstawania z krzesła i pompek przy ścianie, spokojnie.', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
+      testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', amT: 'Poranna rutyna', amSub: '5 min · plecy, biodra i barki', amDone: 'Gotowy na dzień ☀️', sPush: 'Pompki', tChair: 'Wstawanie z krzesła (30 s, ilość)', sChair: 'Krzesło (30 s)', tWall: 'Pompki przy ścianie (ilość)', sWall: 'Pompki przy ścianie', protTipG: 'Wartości przybliżone. Cel: 1,4 g na kg. Skonsultuj z lekarzem lub dietetykiem.', testHowG: 'Rób spokojnie, przerwij przy trudności. Przy kołataniu serca lub zawrotach głowy przestań.', testNoneG: 'Brak testu. Rób spokojnie, powtarzaj co 4 tygodnie.', testRemXG: 'Zrób test wstawania z krzesła i pompek przy ścianie, spokojnie.', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -145,13 +145,13 @@
       tip: { tr: ['Kalçayı kaldır, ters V ol.', 'Başını ellerin önüne doğru indir.', 'Omuzlarınla geri it.'],
              pl: ['Unieś biodra, utwórz odwrócone V.', 'Opuść głowę przed dłonie.', 'Wypchnij się barkami.'] } },
     superman: { anim: 'superman', n: { tr: 'Superman (sırt)', pl: 'Superman (plecy)' },
-      tip: { tr: ['Yüzüstü yat, kollar önde.', 'Kolları ve bacakları aynı anda kaldır.', 'Üstte 2 sn tut, boynunu zorlama.'],
-             pl: ['Połóż się na brzuchu, ręce z przodu.', 'Unieś jednocześnie ręce i nogi.', 'Przytrzymaj 2 s, nie odchylaj szyi.'] } },
+      tip: { tr: ['Yüzüstü yat, kollar önde.', 'Kolları ve bacakları aynı anda kaldır.', 'Hafif kaldır, belini aşırı kıvırma. Üstte 2 sn tut, boynunu zorlama.'],
+             pl: ['Połóż się na brzuchu, ręce z przodu.', 'Unieś jednocześnie ręce i nogi.', 'Unoś lekko, nie wyginaj lędźwi. Przytrzymaj 2 s, nie odchylaj szyi.'] } },
     plank: { anim: 'plank', n: { tr: 'Plank', pl: 'Deska (plank)' },
       tip: { tr: ['Dirsekler omuzların altında.', 'Baştan topuğa düz çizgi.', 'Karın ve kalça sıkı, nefesini tutma.'],
              pl: ['Łokcie pod barkami.', 'Linia prosta od głowy do pięt.', 'Napnij brzuch i pośladki, oddychaj.'] } },
     deadbug: { anim: 'deadbug', n: { tr: 'Dead bug (karın)', pl: 'Dead bug (brzuch)' },
-      tip: { tr: ['Sırtüstü, kollar yukarı, dizler 90°.', 'Karşı kol ve bacağı yavaşça uzat.', 'Bel yere yapışık kalsın.'],
+      tip: { tr: ['Sırtüstü, kollar yukarı, dizler 90°.', 'Karşı kol ve bacağı yavaşça uzat.', 'Belini yere bastır, kalkarsa bacağı daha az uzat.'],
              pl: ['Na plecach, ręce w górze, kolana 90°.', 'Powoli prostuj przeciwną rękę i nogę.', 'Lędźwie przyklejone do podłogi.'] } },
     climber: { anim: 'climber', n: { tr: 'Mountain climber', pl: 'Mountain climbers' },
       tip: { tr: ['Şınav pozisyonunda başla.', 'Dizleri sırayla göğse çek.', 'Kalça yukarı kalkmasın.'],
@@ -166,10 +166,10 @@
       tip: { tr: ['Eller ve dizler yerde, sırt düz.', 'Karşı kol ve bacağı yavaşça uzat, 2 sn tut.', 'Her tekrarda taraf değiştir.'],
              pl: ['Dłonie i kolana na podłodze, plecy proste.', 'Powoli wyprostuj przeciwną rękę i nogę, przytrzymaj 2 s.', 'Zmieniaj stronę co powtórzenie.'] } },
     legraise: { anim: 'legraise', n: { tr: 'Bacak kaldırma (alt karın)', pl: 'Unoszenie nóg (dolny brzuch)' },
-      tip: { tr: ['Sırtüstü yat, eller kalçanın yanında.', 'Düz bacakları yavaşça yukarı kaldır, yavaşça indir.', 'Bel yerden kalkmasın, ayaklar yere değmesin.'],
-             pl: ['Połóż się na plecach, ręce przy biodrach.', 'Powoli unieś proste nogi i opuść.', 'Lędźwie przy podłodze, stopy nie dotykają ziemi.'] } },
+      tip: { tr: ['Sırtüstü yat, eller kalçanın yanında.', 'Düz bacakları yavaşça yukarı kaldır, yavaşça indir.', 'Bel yerden kalkıyorsa dizleri bük ve daha az indir.'],
+             pl: ['Połóż się na plecach, ręce przy biodrach.', 'Powoli unieś proste nogi i opuść.', 'Jeśli lędźwie odrywają się od podłogi, ugnij kolana i opuszczaj mniej.'] } },
     bicycle: { anim: 'bicycle', n: { tr: 'Bisiklet crunch (yan karın)', pl: 'Rowerek (boczny brzuch)' },
-      tip: { tr: ['Eller kafanın arkasında, omuzlar yerden hafif kalkık.', 'Sağ dirsek sol dize, sonra sol dirsek sağ dize.', 'Yavaş ve kontrollü, boynunu çekme.'],
+      tip: { tr: ['Eller kafanın arkasında, belin yerde, omuzlar yerden hafif kalkık.', 'Sağ dirsek sol dize, sonra sol dirsek sağ dize.', 'Yavaş ve kontrollü, boynunu çekme.'],
              pl: ['Ręce za głową, barki lekko uniesione.', 'Prawy łokieć do lewego kolana, potem odwrotnie.', 'Powoli i kontrolowanie, nie ciągnij szyi.'] } },
     sideplank: { anim: 'sideplank', n: { tr: 'Yan plank (bel/yan)', pl: 'Deska boczna (talia)' },
       tip: { tr: ['Yan yat, dirsek omuzun altında, kalçayı kaldır.', 'Baştan ayağa düz çizgi, kalça düşmesin.', 'Süre sonunda tarafı değiştir.'],
@@ -207,6 +207,12 @@
     bagrow: { anim: 'bagrow', n: { tr: 'Çantalı kürek çekme', pl: 'Wiosłowanie z plecakiem' },
       tip: { tr: ['Çantaya kitap veya su şişesi koy, öne eğil, sırt düz.', 'Dirsekleri geriye çek, kürek kemiklerini sık.', 'Yavaş indir, bel yuvarlanmasın.'],
              pl: ['Włóż książki lub butelki do plecaka, pochyl się, plecy proste.', 'Pociągnij łokcie do tyłu, ściągnij łopatki.', 'Opuszczaj wolno, nie zaokrąglaj lędźwi.'] } },
+    hipflex: { anim: 'hipflex', n: { tr: 'Kalça önü esnetme', pl: 'Rozciąganie zginaczy biodra' },
+      tip: { tr: ['Bir dizin üstünde diz çök, diğer ayak önde.', 'Karnını sık, kalçanı hafifçe öne it. Bel kıvrılmasın.', 'Arka bacağın kalça önünde esneme hisset, yarısında taraf değiştir.'],
+             pl: ['Uklęknij na jednym kolanie, druga stopa z przodu.', 'Napnij brzuch, lekko przesuń biodra w przód. Nie wyginaj lędźwi.', 'Poczuj rozciąganie z przodu biodra, w połowie zmień nogę.'] } },
+    pelvtilt: { anim: 'pelvtilt', n: { tr: 'Pelvik tilt (bel yere)', pl: 'Przechył miednicy (lędźwie do podłogi)' },
+      tip: { tr: ['Sırtüstü yat, dizler bükülü.', 'Karnını sıkıp belini yere bastır, kalçan hafif kalksın.', '3 sn tut, gevşet. Nefesini tutma.'],
+             pl: ['Połóż się na plecach, kolana ugięte.', 'Napnij brzuch, dociśnij lędźwie do podłogi, miednica lekko się unosi.', 'Przytrzymaj 3 s, rozluźnij. Oddychaj.'] } },
     walk: { anim: 'march', sp: 1.3, n: { tr: 'Sakin yürüyüş', pl: 'Spokojny spacer' },
       tip: { tr: ['20-30 dk, konuşabileceğin tempoda yürü.', 'Su iç, sıcakta yürüme.', 'Çarpıntı veya baş dönmesinde dur.'],
              pl: ['20-30 min w tempie, w którym możesz rozmawiać.', 'Pij wodę, unikaj upału.', 'Przerwij przy kołataniu serca lub zawrotach głowy.'] } },
@@ -792,9 +798,9 @@
   }
   async function keepAwake() { try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch {} }
 
-  const AM_IDS = ['catcow', 'chestopen', 'wallangel', 'childpose'];
+  const AM_IDS = ['catcow', 'pelvtilt', 'hipflex', 'chestopen', 'wallangel', 'childpose'];
   function buildSteps(dayIdx) {
-    if (dayIdx === 'am') return [{ ph: 'prep', sec: 5, nx: AM_IDS[0] }, ...AM_IDS.map(id => ({ ph: 'warm', id, sec: 60, label: t().amT }))];
+    if (dayIdx === 'am') return [{ ph: 'prep', sec: 5, nx: AM_IDS[0] }, ...AM_IDS.map(id => ({ ph: 'warm', id, sec: 50, label: t().amT }))];
     const ids = prog()[dayIdx].slots.map(exOf), C = CFG(), g = gentle();
     const s = g ? [{ ph: 'prep', sec: 5, nx: 'walk' }, { ph: 'warm', id: 'walk', sec: 90 }, { ph: 'warm', id: 'breath', sec: 90 }]
       : [{ ph: 'prep', sec: 5, nx: 'march' }, { ph: 'warm', id: 'march', sec: 60 }, { ph: 'warm', id: 'jacks', sec: 60 }];
