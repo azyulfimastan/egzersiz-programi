@@ -55,7 +55,7 @@
       protT: '🥩 Bugünkü protein', protOf: 'hedef', protOther: '+ Diğer', protNone: 'Henüz bir şey eklenmedi.', protDel: 'Bu kayıt silinsin mi?', protG: 'Protein (g)', protName: 'Ne yedin? (isteğe bağlı)', protGoalL: 'Günlük hedef (g)', protTip: 'Değerler yaklaşık. Hedef: kilo başına 1,8 g.', protHist: 'Protein, son 7 gün', protHit: 'Hedefi tutturdun 💪', protAddT: 'Protein ekle', protGoalT: 'Protein hedefi',
       foods: [['🥚 Yumurta', 6], ['🍗 Tavuk 100 g', 31], ['🐟 Ton balığı kutu', 25], ['🥛 Yoğurt 200 g', 8], ['🧀 Süzme peynir 100 g', 11], ['🥛 Süt bardak', 8], ['🥤 Protein tozu', 24], ['🫘 Mercimek/nohut kase', 13]],
       testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', amT: 'Sabah rutini', amSub: '5 dk · sırt, kalça ve omuz açma', amDone: 'Güne hazırsın ☀️', sPush: 'Şınav', tChair: 'Sandalyeden kalkma (30 sn, adet)', sChair: 'Sandalye (30 sn)', tWall: 'Duvar şınavı (adet)', sWall: 'Duvar şınavı', protTipG: 'Değerler yaklaşık. Hedef: kilo başına 1,4 g. Doktorun veya diyetisyeninle kontrol et.', testHowG: 'Sakin tempoda yap, zorlanırsan dur. Çarpıntı veya baş dönmesinde bırak.', testNoneG: 'Henüz test yapılmadı. Sakin tempoda yap, 4 haftada bir tekrarla.', testRemXG: 'Sandalyeden kalkma ve duvar şınavı testini sakin tempoda yap.', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
-      realT: 'Gerçek görüntü (başlangıç → bitiş)', realCredit: 'Fotoğraflar: Free Exercise DB (kamu malı)', musN: { chest: 'Göğüs', shoulders: 'Omuz', arms: 'Kol', back: 'Sırt', core: 'Karın', glutes: 'Kalça', legs: 'Bacak', calves: 'Baldır', hips: 'Kalça önü' }, tabToday: 'Bugün', tabPlan: 'Program', tabFood: 'Beslenme',
+      drawSw: 'Çizim', photoSw: 'Fotoğraf', realT: 'Gerçek görüntü (başlangıç → bitiş)', realCredit: 'Fotoğraflar: Free Exercise DB (kamu malı)', musN: { chest: 'Göğüs', shoulders: 'Omuz', arms: 'Kol', back: 'Sırt', core: 'Karın', glutes: 'Kalça', legs: 'Bacak', calves: 'Baldır', hips: 'Kalça önü' }, tabToday: 'Bugün', tabPlan: 'Program', tabFood: 'Beslenme',
       todoT: 'Bugünün listesi', todoTrain: 'Antrenman', todoWalk: 'Yürüyüş', todoProt: 'Protein', todoAll: 'Bugünkü her şey tamam 🎉',
       chipLine: '20 dk · 4 hareket · 4 tur', gChipLine: '13 dk · hafif · konuşabileceğin tempo',
       left: n => `${n} g kaldı`, quickT: 'Hızlı ekle', quick: 'Sık kullandıkların en üstte', need2: 'Grafik için en az 2 ölçüm gerekli', todayList: 'Bugün yediklerin', deleted: 'Silindi', undoT: 'Geri al',
@@ -110,7 +110,7 @@
       protT: '🥩 Białko dzisiaj', protOf: 'cel', protOther: '+ Inne', protNone: 'Nic jeszcze nie dodano.', protDel: 'Usunąć ten wpis?', protG: 'Białko (g)', protName: 'Co zjadłeś? (opcjonalnie)', protGoalL: 'Dzienny cel (g)', protTip: 'Wartości przybliżone. Cel: 1,8 g na kg.', protHist: 'Białko, ostatnie 7 dni', protHit: 'Cel osiągnięty 💪', protAddT: 'Dodaj białko', protGoalT: 'Cel białka',
       foods: [['🥚 Jajko', 6], ['🍗 Kurczak 100 g', 31], ['🐟 Tuńczyk (puszka)', 25], ['🥛 Jogurt 200 g', 8], ['🧀 Twaróg 100 g', 11], ['🥛 Mleko szklanka', 8], ['🥤 Odżywka białkowa', 24], ['🫘 Soczewica/ciecierzyca miska', 13]],
       testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', amT: 'Poranna rutyna', amSub: '5 min · plecy, biodra i barki', amDone: 'Gotowy na dzień ☀️', sPush: 'Pompki', tChair: 'Wstawanie z krzesła (30 s, ilość)', sChair: 'Krzesło (30 s)', tWall: 'Pompki przy ścianie (ilość)', sWall: 'Pompki przy ścianie', protTipG: 'Wartości przybliżone. Cel: 1,4 g na kg. Skonsultuj z lekarzem lub dietetykiem.', testHowG: 'Rób spokojnie, przerwij przy trudności. Przy kołataniu serca lub zawrotach głowy przestań.', testNoneG: 'Brak testu. Rób spokojnie, powtarzaj co 4 tygodnie.', testRemXG: 'Zrób test wstawania z krzesła i pompek przy ścianie, spokojnie.', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
-      realT: 'Prawdziwe zdjęcia (start → koniec)', realCredit: 'Zdjęcia: Free Exercise DB (domena publiczna)', musN: { chest: 'Klatka', shoulders: 'Barki', arms: 'Ramiona', back: 'Plecy', core: 'Brzuch', glutes: 'Pośladki', legs: 'Nogi', calves: 'Łydki', hips: 'Zginacze bioder' }, tabToday: 'Dziś', tabPlan: 'Plan', tabFood: 'Odżywianie',
+      drawSw: 'Rysunek', photoSw: 'Zdjęcie', realT: 'Prawdziwe zdjęcia (start → koniec)', realCredit: 'Zdjęcia: Free Exercise DB (domena publiczna)', musN: { chest: 'Klatka', shoulders: 'Barki', arms: 'Ramiona', back: 'Plecy', core: 'Brzuch', glutes: 'Pośladki', legs: 'Nogi', calves: 'Łydki', hips: 'Zginacze bioder' }, tabToday: 'Dziś', tabPlan: 'Plan', tabFood: 'Odżywianie',
       todoT: 'Lista na dziś', todoTrain: 'Trening', todoWalk: 'Spacer', todoProt: 'Białko', todoAll: 'Wszystko na dziś zrobione 🎉',
       chipLine: '20 min · 4 ćwiczenia · 4 rundy', gChipLine: '13 min · lekko · tempo rozmowy',
       left: n => `zostało ${n} g`, quickT: 'Szybko dodaj', quick: 'Najczęstsze na górze', need2: 'Wykres pojawi się po 2 pomiarach', todayList: 'Zjedzone dziś', deleted: 'Usunięto', undoT: 'Cofnij',
@@ -251,6 +251,19 @@
     catcow: ['back'], chestopen: ['chest', 'shoulders'], wallangel: ['shoulders', 'back'], childpose: ['back'], yraise: ['back', 'shoulders'], bagrow: ['back', 'arms'], hipflex: ['hips'], pelvtilt: ['core', 'glutes'], fold: ['legs', 'back'], breath: [] };
   const PHOTO = { bicycle: 'bicycle', dips: 'dips', squat: 'squat', squat_slow: 'squat', squat_hold: 'squat', bridge: 'bridge', catcow: 'catcow', childpose: 'childpose', lunge: 'lunge', deadbug: 'deadbug', hipflex: 'hipflex', climber: 'climber', pelvtilt: 'pelvtilt', pushdec: 'pushdec', pushup: 'pushup', pushup_slow: 'pushup', sideplank: 'sideplank', bridge1: 'bridge1', bridge1_slow: 'bridge1', superman: 'superman' };
   const photoBlock = id => PHOTO[id] ? `<h4>${t().realT}</h4><div class="rphotos"><img src="img/ex/${PHOTO[id]}-0.jpg" alt="" loading="lazy"><img src="img/ex/${PHOTO[id]}-1.jpg" alt="" loading="lazy"></div><small class="mut">${t().realCredit}</small>` : '';
+  function paintFig() {
+    const f = $('#pFig'), id = PL.showId, ex = EX[id], T = t();
+    f.removeAttribute('data-ex'); window.BSFig.unmount(f);
+    if (PHOTO[id] && load('egz.figmode', 'photo') === 'photo') {
+      f.className = 'fig big ph';
+      f.innerHTML = `<div class="rph"><img src="img/ex/${PHOTO[id]}-0.jpg" alt=""><img class="b" src="img/ex/${PHOTO[id]}-1.jpg" alt=""></div><span class="phsw">✏️ ${T.drawSw}</span>`;
+    } else {
+      f.className = 'fig big';
+      window.BSFig.mount(f, ex.anim, ex.sp || 1, figClock, MUSM[id]);
+      if (PHOTO[id]) f.insertAdjacentHTML('beforeend', `<span class="phsw">📷 ${T.photoSw}</span>`);
+    }
+    f.onclick = () => { if (!PHOTO[id]) return; save('egz.figmode', load('egz.figmode', 'photo') === 'photo' ? 'draw' : 'photo'); paintFig(); };
+  }
   const musChips = id => (MUSM[id] || []).length ? `<div class="mus">${MUSM[id].map(m => `<span>${t().musN[m]}</span>`).join('')}</div>` : '';
 
   // progressions: easy → hard
@@ -969,9 +982,7 @@
     if (s.id) { const n = PL.steps.slice(i + 1).find(x => x.id); if (n) nextTxt = `${T.next}: ${EX[n.id].n[lang]}`; }
     $('#pNext').textContent = nextTxt;
     PL.figBase = 0; PL.figAt = performance.now();
-    const f = $('#pFig'); f.className = 'fig big'; f.removeAttribute('data-ex');
-    const ex = EX[showId];
-    window.BSFig.mount(f, ex.anim, ex.sp || 1, figClock, MUSM[showId]);
+    PL.showId = showId; paintFig();
     $('#pMus').innerHTML = musChips(showId);
     if (i > 0) beep(s.ph === 'rest' ? 520 : 990, 320);
     if (s.ph === 'work' || s.ph === 'warm' || s.ph === 'cool') say(EX[s.id].n[lang]);
@@ -1007,10 +1018,10 @@
   function togglePause() {
     if (PL.paused) {
       PL.paused = false; PL.end = Date.now() + PL.rem; PL.figAt = performance.now(); PL.pauseMs += Date.now() - PL.pauseAt;
-      $('#pPlay').textContent = '⏸'; keepAwake();
+      $('#pPlay').textContent = '⏸'; keepAwake(); $('#player').classList.remove('paused');
     } else {
       PL.paused = true; PL.pauseAt = Date.now(); PL.rem = Math.max(0, PL.end - Date.now()); PL.figBase = figClock();
-      $('#pPlay').textContent = '▶';
+      $('#pPlay').textContent = '▶'; $('#player').classList.add('paused');
     }
   }
 

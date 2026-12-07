@@ -201,7 +201,7 @@
     props(name).items.forEach(p => { x0 = Math.min(x0, p.x - 4); x1 = Math.max(x1, p.x + p.w + 4); y0 = Math.min(y0, p.y - (p.t === 'chair' ? 34 : 4)); });
     if (A.wall) { x1 = Math.max(x1, A.wall + 6); y0 = Math.min(y0, 40); }
     if (A.wallL) { x0 = Math.min(x0, A.wallL - 6); y0 = Math.min(y0, 40); }
-    let w = x1 - x0 + 20, h = y1 - y0 + 14;
+    let w = x1 - x0 + 12, h = y1 - y0 + 10;
     const R = 200 / 140;
     if (w / h < R) w = h * R; else h = w / R;
     w = Math.max(w, 120); h = Math.max(h, 120 / R);
@@ -274,6 +274,7 @@
   }
 
   function mount(el, anim, sp = 1, clock = null, mus = null) {
+    FIGS.forEach(x => { if (x.el === el) FIGS.delete(x); });
     const A = ANIMS[anim];
     if (!A) return;
     const B = box(anim), P = props(anim);
@@ -284,10 +285,10 @@
       (A.wall ? `<line class="wall" x1="${A.wall + 2}" y1="${f1x(B.y + 6)}" x2="${A.wall + 2}" y2="134"/>` : '') +
       (A.wallL ? `<line class="wall" x1="${A.wallL}" y1="${f1x(B.y + 6)}" x2="${A.wallL}" y2="134"/>` : '') +
       P.items.map(propSvg).join('') +
-      (mus && mus.length ? [...new Set(mus.flatMap(m => MUS[m] || []))].map(k => `<line class="mg mg-${k}"/>`).join('') : '') +
       L('pa b th2') + L('pa b sh2') + L('shoe b ft2') + L('sk b ua2') + L('sk b fa2') + `<circle class="hand b hn2" r="3.6"/>` +
       L('torso tr') + L('sk nk') + `<circle class="hd" r="9.6"/><path class="hair hr"/>` + (A.front ? '' : `<circle class="eye ey" r="1.3"/>`) +
       L('pa th1') + L('pa sh1') + L('shoe ft1') + L('sk ua1') + L('sk fa1') + `<circle class="hand hn1" r="3.6"/>` +
+      (mus && mus.length ? [...new Set(mus.flatMap(m => MUS[m] || []))].map(k => `<line class="mg mg-${k}"/>`).join('') : '') +
       (A.prop === 'bag' ? `<g class="bag"><path class="strap" d="M-5,0 Q0,-5 5,0"/><rect x="-9" y="1" width="18" height="16" rx="4"/><line x1="-5" y1="8" x2="5" y2="8"/></g>` : '') +
       `</svg>`;
     const s = el.firstChild, q = c => s.querySelector('.' + c);
@@ -301,5 +302,5 @@
     return f;
   }
 
-  window.BSFig = { mount, ANIMS, drawAt: (el, anim, ms) => { const f = mount(el, anim, 1, () => ms); return f; } };
+  window.BSFig = { unmount: el => FIGS.forEach(x => { if (x.el === el) FIGS.delete(x); }), mount, ANIMS, drawAt: (el, anim, ms) => { const f = mount(el, anim, 1, () => ms); return f; } };
 })();

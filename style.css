@@ -386,9 +386,17 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .chart.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
 .chart.empty small{color:var(--mut)}
 .card .plist{margin-bottom:0}
-.fig .mg{stroke:#ff2d55;stroke-width:21;opacity:.5;animation:mgp 1.6s ease-in-out infinite}
-.fig .mg-chest,.fig .mg-abs,.fig .mg-back,.fig .mg-glute{stroke-width:26}
-@keyframes mgp{50%{opacity:.18}}
+.fig .mg{stroke:#ff2d55;stroke-width:7;opacity:.55;animation:mgp 1.4s ease-in-out infinite}
+.fig .mg-chest,.fig .mg-abs,.fig .mg-back,.fig .mg-glute{stroke-width:12}
+.fig .mg-th1,.fig .mg-th2{stroke-width:9}
+@keyframes mgp{50%{opacity:.15}}
+.fig.ph{position:relative;overflow:hidden;background:#000!important}
+.rph{position:absolute;inset:0}
+.rph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rph img.b{animation:phx 2.6s ease-in-out infinite}
+@keyframes phx{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
+.player.paused .rph img.b{animation-play-state:paused}
+.phsw{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;border-radius:12px;padding:5px 9px;font-size:12px;font-weight:800}
 .mus{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 2px}
 .mus span{background:#ff2d5526;border:1px solid #ff2d5555;color:#ffb3c1;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700}
 .sheet .mus{justify-content:flex-start}
@@ -396,3 +404,4 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .rphotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--card2)}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{font-size:16px}
+.pbody .fig.big.ph{width:min(100%,calc(30vh * 200 / 140));height:auto}
