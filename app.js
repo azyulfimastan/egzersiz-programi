@@ -46,6 +46,7 @@
       safeLine: 'Göğüs ağrısı, çarpıntı, nefes darlığı veya baş dönmesinde DUR.',
       mRemT: '📏 Haftalık ölçüm zamanı', mRemX: 'Belini ve kilonu ölç. İlerlemeyi en iyi bel ölçüsü gösterir.', mRemB: 'Ölç',
       nutT: '🥗 Beslenme ipucu', nut: ['Her öğünde bir protein kaynağı olsun: yumurta, et, balık, yoğurt, lor, baklagil.', 'Aç karnına antrenman yapma; 1-2 saat önce hafif bir şey ye.', 'Gün boyu su iç; antrenmandan sonra bir bardak fazladan.', 'Antrenmandan sonra protein içeren bir öğün kasların toparlanmasına yardım eder.', 'Şekerli içecekler ve beyaz unlu ürünler yerine sebze ve tam tahıl seç.'],
+      gPlan: 'Pzt, Çar, Cum hafif güç · Sal, Per, Cmt yürüyüş', gRem: 'Pazar hariç her gün bu saatte telefon takvimine hatırlatma eklenir.',
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -88,6 +89,7 @@
       safeLine: 'Przy bólu w klatce, kołataniu, duszności lub zawrotach głowy PRZERWIJ.',
       mRemT: '📏 Czas na cotygodniowy pomiar', mRemX: 'Zmierz talię i wagę. Postępy najlepiej pokazuje obwód talii.', mRemB: 'Zmierz',
       nutT: '🥗 Wskazówka żywieniowa', nut: ['W każdym posiłku miej źródło białka: jajka, mięso, ryby, jogurt, twaróg, strączki.', 'Nie ćwicz na czczo; zjedz coś lekkiego 1-2 godziny wcześniej.', 'Pij wodę przez cały dzień; po treningu jedną szklankę więcej.', 'Posiłek z białkiem po treningu pomaga mięśniom się zregenerować.', 'Zamiast słodkich napojów i białej mąki wybieraj warzywa i produkty pełnoziarniste.'],
+      gPlan: 'Pon, Śr, Pt lekka siła · Wt, Czw, Sob spacer', gRem: 'Przypomnienie w kalendarzu codziennie oprócz niedzieli o tej godzinie.',
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -517,16 +519,16 @@
 
   function renderProfile() {
     const T = t(), p = PROFILES[me];
-    $('#view').innerHTML = `<div class="card pcard"><button id="bigav" class="bigav">${avHtml(me)}<span class="pen">✏️</span></button><h2>${p.name}</h2><small class="mut">${p.h} cm${body.length && body[body.length - 1].w ? ` · ${fmt(body[body.length - 1].w)} kg` : ''} · ${T.weekPlan}</small></div>
+    $('#view').innerHTML = `<div class="card pcard"><button id="bigav" class="bigav">${avHtml(me)}<span class="pen">✏️</span></button><h2>${p.name}</h2><small class="mut">${p.h} cm${body.length && body[body.length - 1].w ? ` · ${fmt(body[body.length - 1].w)} kg` : ''} · ${gentle() ? T.gPlan : T.weekPlan}</small></div>
       <div class="card"><div class="setrow"><span>🌐 ${T.language}</span>${langPill()}</div>
       <div class="setrow"><span>🔊 ${T.soundL}</span><button id="sndt" class="toggle ${sound ? 'on' : ''}"><i></i></button></div></div>
       ${me === 'beata' ? `<div class="card"><div class="setrow"><span>${T.gTitle}</span><button id="gt" class="toggle ${gentle() ? 'on' : ''}"><i></i></button></div><small class="mut">${gentle() ? T.gOn : ''}</small></div>` : ''}
-      <div class="card"><h3>${T.remT}</h3><p class="mut sm">${T.remText}</p><div class="remrow"><input id="remt" type="time" value="${load('egz.rem.time', '18:00')}"><button class="btn pri" id="rema">${T.remBtn}</button></div></div>
+      <div class="card"><h3>${T.remT}</h3><p class="mut sm">${gentle() ? T.gRem : T.remText}</p><div class="remrow"><input id="remt" type="time" value="${load('egz.rem.time', '18:00')}"><button class="btn pri" id="rema">${T.remBtn}</button></div></div>
       <div class="card"><h3>${T.cloudT}</h3><div class="remrow"><span id="syncst" class="syncst ${syncSt}">${syncText()}</span>${pwOf(me) ? `<button class="btn sm" id="syncn">${T.syncNow}</button>` : ''}</div></div>
       <button class="btn dng wide" id="lo">${T.logoutL}</button><p class="credit">Photos: Pexels</p>`;
     $('#bigav').onclick = () => openAvatar(me, renderApp);
     $('#sndt').onclick = () => { sound = !sound; save('egz.sound.v1', sound); renderProfile(); };
-    $('#rema').onclick = () => { const v = $('#remt').value || '18:00'; save('egz.rem.time', v); const u = `/api/ics?t=${encodeURIComponent(v)}&l=${lang}`; const w = window.open(u, '_blank'); if (!w) location.href = u; };
+    $('#rema').onclick = () => { const v = $('#remt').value || '18:00'; save('egz.rem.time', v); const u = `/api/ics?t=${encodeURIComponent(v)}&l=${lang}${gentle() ? '&g=1' : ''}`; const w = window.open(u, '_blank'); if (!w) location.href = u; };
     const sn = $('#syncn'); if (sn) sn.onclick = push;
     const gt = $('#gt'); if (gt) gt.onclick = () => { if (gentle() && !confirm(T.gOffQ)) return; meta.gentle = !gentle(); meta.gT = Date.now(); persist(); renderProfile(); };
     $('#lo').onclick = () => { try { localStorage.removeItem(KEY_SESSION); } catch {} tab = 'train'; showLogin(); };

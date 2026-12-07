@@ -3,11 +3,12 @@ module.exports = (req, res) => {
   const q = req.query || {};
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(q.t || '18:00'));
   const hh = m ? Math.min(23, +m[1]) : 18, mm = m ? Math.min(59, +m[2]) : 0;
-  const pl = q.l === 'pl';
-  const title = pl ? 'Be Stronger: trening 20 min 💪' : 'Be Stronger: 20 dk antrenman 💪';
+  const pl = q.l === 'pl', g = q.g === '1';
+  const days = g ? [1, 2, 3, 4, 5, 6] : [1, 2, 4, 6];
+  const title = g ? (pl ? 'Be Stronger: lekki trening / spacer 🩺' : 'Be Stronger: hafif antrenman / yürüyüş 🩺') : (pl ? 'Be Stronger: trening 20 min 💪' : 'Be Stronger: 20 dk antrenman 💪');
   const desc = pl ? 'Czas na trening! https://egzersiz-programi.vercel.app' : 'Antrenman zamanı! https://egzersiz-programi.vercel.app';
   const d = new Date();
-  while (![1, 2, 4, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
+  while (!days.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
   const p = n => String(n).padStart(2, '0');
   const day = `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}`;
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
@@ -18,7 +19,7 @@ module.exports = (req, res) => {
     `DTSTAMP:${stamp}`,
     `DTSTART:${day}T${p(hh)}${p(mm)}00`,
     'DURATION:PT20M',
-    'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,TH,SA',
+    `RRULE:FREQ=WEEKLY;BYDAY=${g ? 'MO,TU,WE,TH,FR,SA' : 'MO,TU,TH,SA'}`,
     `SUMMARY:${title}`,
     `DESCRIPTION:${desc}`,
     'URL:https://egzersiz-programi.vercel.app',
