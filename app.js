@@ -50,7 +50,7 @@
       undo: '↺ Geri al', undoQ: 'Bu günün kaydı silinsin mi?', notSaved: 'Antrenmanın çoğu atlandığı için kaydedilmedi.', preM: 'Başlamadan önce: kilo ve bel', skip: 'Atla',
       protT: '🥩 Bugünkü protein', protOf: 'hedef', protOther: '+ Diğer', protNone: 'Henüz bir şey eklenmedi.', protDel: 'Bu kayıt silinsin mi?', protG: 'Protein (g)', protName: 'Ne yedin? (isteğe bağlı)', protGoalL: 'Günlük hedef (g)', protTip: 'Değerler yaklaşık. Hedef: kilo başına 1,8 g.', protHist: 'Protein, son 7 gün', protHit: 'Hedefi tutturdun 💪', protAddT: 'Protein ekle', protGoalT: 'Protein hedefi',
       foods: [['🥚 Yumurta', 6], ['🍗 Tavuk 100 g', 31], ['🐟 Ton balığı kutu', 25], ['🥛 Yoğurt 200 g', 8], ['🧀 Süzme peynir 100 g', 11], ['🥛 Süt bardak', 8], ['🥤 Protein tozu', 24], ['🫘 Mercimek/nohut kase', 13]],
-      testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', sPush: 'Şınav', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
+      testT: '💪 Güç testi', testGo: 'Testi gir', testNone: 'Henüz test yapılmadı. Dinlenmiş halde yap, sonucu yaz, 4 haftada bir tekrarla.', testRemT: 'Güç testi zamanı', testRemX: 'Şınav, plank ve squat testini yap. Kas durumunu böyle izleriz.', tPush: 'Şınav (dinlenmeden, adet)', sPush: 'Şınav', tChair: 'Sandalyeden kalkma (30 sn, adet)', sChair: 'Sandalye (30 sn)', tWall: 'Duvar şınavı (adet)', sWall: 'Duvar şınavı', protTipG: 'Değerler yaklaşık. Hedef: kilo başına 1,4 g. Doktorun veya diyetisyeninle kontrol et.', testHowG: 'Sakin tempoda yap, zorlanırsan dur. Çarpıntı veya baş dönmesinde bırak.', testNoneG: 'Henüz test yapılmadı. Sakin tempoda yap, 4 haftada bir tekrarla.', testRemXG: 'Sandalyeden kalkma ve duvar şınavı testini sakin tempoda yap.', sPlank: 'Plank (sn)', sSquat: 'Squat (60 sn)', tPlank: 'Plank (en uzun, sn)', tSquat: 'Squat (60 sn, adet)', testHow: 'Dinlenmiş halde, sırayla yap. Her biri arasında 2-3 dk dinlen.',
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -97,7 +97,7 @@
       undo: '↺ Cofnij', undoQ: 'Usunąć zapis z tego dnia?', notSaved: 'Trening nie został zapisany, bo większość pominięto.', preM: 'Przed startem: waga i talia', skip: 'Pomiń',
       protT: '🥩 Białko dzisiaj', protOf: 'cel', protOther: '+ Inne', protNone: 'Nic jeszcze nie dodano.', protDel: 'Usunąć ten wpis?', protG: 'Białko (g)', protName: 'Co zjadłeś? (opcjonalnie)', protGoalL: 'Dzienny cel (g)', protTip: 'Wartości przybliżone. Cel: 1,8 g na kg.', protHist: 'Białko, ostatnie 7 dni', protHit: 'Cel osiągnięty 💪', protAddT: 'Dodaj białko', protGoalT: 'Cel białka',
       foods: [['🥚 Jajko', 6], ['🍗 Kurczak 100 g', 31], ['🐟 Tuńczyk (puszka)', 25], ['🥛 Jogurt 200 g', 8], ['🧀 Twaróg 100 g', 11], ['🥛 Mleko szklanka', 8], ['🥤 Odżywka białkowa', 24], ['🫘 Soczewica/ciecierzyca miska', 13]],
-      testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', sPush: 'Pompki', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
+      testT: '💪 Test siły', testGo: 'Wpisz test', testNone: 'Brak testu. Zrób na wypoczętych mięśniach, wpisz wynik, powtarzaj co 4 tygodnie.', testRemT: 'Czas na test siły', testRemX: 'Zrób test pompek, deski i przysiadów. Tak śledzimy mięśnie.', tPush: 'Pompki (bez przerwy, ilość)', sPush: 'Pompki', tChair: 'Wstawanie z krzesła (30 s, ilość)', sChair: 'Krzesło (30 s)', tWall: 'Pompki przy ścianie (ilość)', sWall: 'Pompki przy ścianie', protTipG: 'Wartości przybliżone. Cel: 1,4 g na kg. Skonsultuj z lekarzem lub dietetykiem.', testHowG: 'Rób spokojnie, przerwij przy trudności. Przy kołataniu serca lub zawrotach głowy przestań.', testNoneG: 'Brak testu. Rób spokojnie, powtarzaj co 4 tygodnie.', testRemXG: 'Zrób test wstawania z krzesła i pompek przy ścianie, spokojnie.', sPlank: 'Deska (s)', sSquat: 'Przysiady (60 s)', tPlank: 'Deska (najdłużej, s)', tSquat: 'Przysiady (60 s, ilość)', testHow: 'Na wypoczętych mięśniach, po kolei. Między próbami odpocznij 2-3 min.',
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -427,11 +427,11 @@
   }
 
   // ---------- protein + strength tests (Ahmet) ----------
-  const isA = () => me === 'ahmet';
+  const isA = () => !!me;
   const protDay = k => prot.filter(x => x.d === k && !x.del);
   const protSum = k => protDay(k).reduce((a, x) => a + x.g, 0);
   const lastW = () => { const w = body.filter(x => x.w != null); return w.length ? w[w.length - 1].w : PROFILES[me].w; };
-  const protGoal = () => meta.pg || Math.max(60, Math.round(lastW() * 1.8 / 5) * 5);
+  const protGoal = () => meta.pg || Math.max(60, Math.round(lastW() * (me === 'beata' ? 1.4 : 1.8) / 5) * 5);
   function addProt(g, n) {
     prot.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), d: dateKey(new Date()), g, n, ts: Date.now() });
     persist(); render();
@@ -443,7 +443,7 @@
       <div class="pinfo"><h3>${T.protT}</h3><div>${hit ? T.protHit : `<span class="mut">${T.protOf}:</span> <button class="plink" id="pgoal">${goal} g</button>`}</div></div></div>
       <div class="pfoods">${T.foods.map(([n, g]) => `<button class="pf" data-pg="${g}" data-pn="${esc(n.replace(/^\S+\s/, ''))}"><span>${esc(n)}</span><i>+${g}</i></button>`).join('')}<button class="pf oth" id="poth">${T.protOther}</button></div>
       ${protDay(k).length ? `<div class="plist">${protDay(k).slice().reverse().map(x => `<div class="pitem"><span>${x.n ? esc(x.n) + ' · ' : ''}<b>${x.g} g</b></span><button data-pdel="${x.id}" aria-label="x">✕</button></div>`).join('')}</div>` : `<small class="mut">${T.protNone}</small>`}
-      <small class="mut">${T.protTip}</small></div>`;
+      <small class="mut">${me === 'beata' ? T.protTipG : T.protTip}</small></div>`;
   }
   function bindProt() {
     const v = $('#view');
@@ -467,7 +467,7 @@
   function openGoal() {
     const T = t();
     sheet.innerHTML = `<div><h2>${T.protGoalT}</h2><div class="mform"><label class="wide"><span>${T.protGoalL}</span><input id="p_goal" type="number" inputmode="numeric" min="40" max="300" value="${protGoal()}"></label></div>
-      <p class="mut">${T.protTip}</p><div class="row"><button class="btn" id="pc">${T.cancel}</button><button class="btn pri" id="ps">${T.save}</button></div></div>`;
+      <p class="mut">${me === 'beata' ? T.protTipG : T.protTip}</p><div class="row"><button class="btn" id="pc">${T.cancel}</button><button class="btn pri" id="ps">${T.save}</button></div></div>`;
     sheet.classList.remove('hidden');
     $('#pc').onclick = closeSheet;
     $('#ps').onclick = () => { const g = Math.round(+$('#p_goal').value); if (!(g >= 40 && g <= 300)) return; meta.pg = g; meta.pgT = Date.now(); persist(); closeSheet(); render(); };
@@ -484,12 +484,12 @@
     const l = tests[tests.length - 1];
     return !l || (new Date(dateKey(new Date())) - new Date(l.d)) / 864e5 >= 28;
   };
-  const TST = [['push', 'tPush'], ['plank', 'tPlank'], ['squat', 'tSquat']];
+  const tst = () => (me === 'beata' ? [['chair', 'tChair'], ['wall', 'tWall']] : [['push', 'tPush'], ['plank', 'tPlank'], ['squat', 'tSquat']]);
   function testCard() {
     const T = t(), l = tests[tests.length - 1], f = tests[0];
     let h = `<div class="card"><div class="ctop"><h3>${T.testT}</h3><button class="btn pri sm" id="addt">${T.testGo}</button></div>`;
-    if (!l) return h + `<small class="mut">${T.testNone}</small></div>`;
-    h += `<div class="mvals tst">` + TST.map(([k, lab]) => {
+    if (!l) return h + `<small class="mut">${me === 'beata' ? T.testNoneG : T.testNone}</small></div>`;
+    h += `<div class="mvals tst">` + tst().map(([k, lab]) => {
       const dl = tests.length > 1 && l[k] != null && f[k] != null ? l[k] - f[k] : null;
       return `<div class="mchip"><small>${T['s' + lab.slice(1)]}</small><b>${l[k] != null ? l[k] : '–'}</b><span class="${dl == null || dl === 0 ? '' : dl > 0 ? 'good' : 'bad'}">${dl == null ? '&nbsp;' : (dl > 0 ? '+' : '') + dl}</span></div>`;
     }).join('') + `</div><small class="mut">${l.d}</small></div>`;
@@ -497,14 +497,14 @@
   }
   function openTest() {
     const T = t(), l = tests[tests.length - 1] || {};
-    sheet.innerHTML = `<div><h2>${T.testT}</h2><p class="mut">${T.testHow}</p><div class="mform">` +
-      TST.map(([k, lab]) => `<label class="wide"><span>${T[lab]}</span><input id="t_${k}" type="number" inputmode="numeric" min="0" max="999" value="${l[k] != null ? l[k] : ''}"></label>`).join('') +
+    sheet.innerHTML = `<div><h2>${T.testT}</h2><p class="mut">${me === 'beata' ? T.testHowG : T.testHow}</p><div class="mform">` +
+      tst().map(([k, lab]) => `<label class="wide"><span>${T[lab]}</span><input id="t_${k}" type="number" inputmode="numeric" min="0" max="999" value="${l[k] != null ? l[k] : ''}"></label>`).join('') +
       `</div><div class="row"><button class="btn" id="tc">${T.cancel}</button><button class="btn pri" id="ts">${T.save}</button></div></div>`;
     sheet.classList.remove('hidden');
     $('#tc').onclick = closeSheet;
     $('#ts').onclick = () => {
       const e = { d: dateKey(new Date()) };
-      TST.forEach(([k]) => { const v = Math.round(parseFloat($('#t_' + k).value)); if (v >= 0 && v < 1000 && $('#t_' + k).value !== '') e[k] = v; });
+      tst().forEach(([k]) => { const v = Math.round(parseFloat($('#t_' + k).value)); if (v >= 0 && v < 1000 && $('#t_' + k).value !== '') e[k] = v; });
       if (Object.keys(e).length < 2) return;
       tests = tests.filter(x => x.d !== e.d).concat(e).sort((a, b) => a.d.localeCompare(b.d));
       persist(); closeSheet(); if (tab === 'prog') renderProgress(); else render();
@@ -515,7 +515,7 @@
     const T = t(), D = prog()[sel];
     let h = weekStrip();
     if (needMeasure()) h += `<div class="advice"><b>${T.mRemT}</b><p>${T.mRemX}</p><div class="row"><button class="btn" id="mlater">${T.later}</button><button class="btn pri" id="mrem">${T.mRemB}</button></div></div>`;
-    if (!needMeasure() && needTest()) h += `<div class="advice"><b>${T.testRemT}</b><p>${T.testRemX}</p><div class="row"><button class="btn" id="tlater">${T.later}</button><button class="btn pri" id="tgo">${T.testGo}</button></div></div>`;
+    if (!needMeasure() && needTest()) h += `<div class="advice"><b>${T.testRemT}</b><p>${me === 'beata' ? T.testRemXG : T.testRemX}</p><div class="row"><button class="btn" id="tlater">${T.later}</button><button class="btn pri" id="tgo">${T.testGo}</button></div></div>`;
     if (D && D.walk) {
       const label0 = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase(), wd0 = isDone(dateOfIdx(sel));
       h += `<div class="hero rest ${wd0 ? 'done' : ''}" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label0}</small><h2>${D.title[lang]}</h2><p>${T.walkText}</p></div>
