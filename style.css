@@ -439,3 +439,8 @@ input,select,textarea{font-size:16px}
 .apre button.on{background:var(--grad);color:#1a0a00;border-color:transparent}
 .aout{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-radius:12px;background:#ffffff0d;margin-bottom:12px}
 .aout b{font-size:26px;color:var(--b2)}
+
+/* v4.7 uzun basınca seçme/kopyala menüsü yok */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}

@@ -571,7 +571,7 @@
   }
   function foodItems() {
     const cnt = foodUse(), q = norm(foodQ.trim());
-    const all = FOODS.slice(), cu = customFoods();
+    const all = FOODS.slice(), cu = [];
     let list;
     if (q) list = all.filter(f => norm(f.tr).includes(q) || norm(f.pl).includes(q)).concat(cu.filter(c => norm(c.n).includes(q)));
     else if (foodTab === 'freq') {
