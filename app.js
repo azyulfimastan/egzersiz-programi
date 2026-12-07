@@ -183,6 +183,12 @@
     bridge1_slow: { anim: 'bridge1', sp: 2.2, n: { tr: 'Yavaş tek bacak köprü', pl: 'Wolny mostek na jednej nodze' },
       tip: { tr: ['3 saniyede kaldır, üstte 1 sn sık, 3 saniyede in.', 'Kalça düşmesin.', 'Her turda bacak değiştir.'],
              pl: ['Unoś 3 s, na górze 1 s napnij, opuszczaj 3 s.', 'Biodra nie opadają.', 'Zmieniaj nogę co rundę.'] } },
+    curl: { anim: 'curl', n: { tr: 'Çanta curl (ön kol)', pl: 'Uginanie z plecakiem (biceps)' },
+      tip: { tr: ['Sırt çantasına kitap veya su şişesi koy, iki elinle sapından tut.', 'Dirsekler gövdeye yakın, çantayı göğse doğru kıvır.', 'Yavaş indir, omuzları oynatma.'],
+             pl: ['Włóż do plecaka książki lub butelki z wodą, trzymaj za uchwyt oburącz.', 'Łokcie przy tułowiu, unieś plecak do klatki.', 'Opuszczaj wolno, nie ruszaj barkami.'] } },
+    dips: { anim: 'dips', n: { tr: 'Sandalye dips (arka kol)', pl: 'Dipsy na krześle (triceps)' },
+      tip: { tr: ['Sağlam sandalyeye sırtını dön, elleri kenarına koy, ayaklar önde.', 'Dirsekleri geriye bükerek in, güçlü it.', 'Omuzlar kulağa çıkmasın. Sandalye kaymayacak yerde olsun.'],
+             pl: ['Plecami do stabilnego krzesła, dłonie na krawędzi, stopy z przodu.', 'Zginaj łokcie do tyłu, opuść się i mocno wypchnij.', 'Barki nie przy uszach. Krzesło ma się nie przesuwać.'] } },
     walk: { anim: 'march', sp: 1.3, n: { tr: 'Sakin yürüyüş', pl: 'Spokojny spacer' },
       tip: { tr: ['20-30 dk, konuşabileceğin tempoda yürü.', 'Su iç, sıcakta yürüme.', 'Çarpıntı veya baş dönmesinde dur.'],
              pl: ['20-30 min w tempie, w którym możesz rozmawiać.', 'Pij wodę, unikaj upału.', 'Przerwij przy kołataniu serca lub zawrotach głowy.'] } },
@@ -197,17 +203,17 @@
   // progressions: easy → hard
   const SLOTS = {
     push: ['pushupk', 'pushup', 'pushup_slow', 'pushdec'], squat: ['squat', 'squat_slow', 'squat_hold'], bridge: ['bridge', 'bridge1', 'bridge1_slow'],
-    core: ['deadbug', 'legraise'], bike: ['bicycle'], side: ['sideplank'],
+    core: ['deadbug', 'legraise'], bike: ['bicycle'], side: ['sideplank'], curl: ['curl'], dips: ['dips'],
     lunge: ['lunge'], pike: ['pike'], gwall: ['wallpush'], gchair: ['chair'], gbridge: ['bridge'], gdead: ['deadbug'], gbird: ['birddog'], superman: ['superman'], plank: ['plank'], deadbug: ['deadbug'], climber: ['climber']
   };
   // Mon, Tue, Wed, Thu, Fri, Sat, Sun
   const PROG_N = [
-    { title: { tr: 'Üst Vücut + Karın', pl: 'Góra ciała + brzuch' }, slots: ['push', 'pike', 'plank', 'side'] },
+    { title: { tr: 'Üst Vücut + Karın', pl: 'Góra ciała + brzuch' }, slots: ['push', 'pike', 'side', 'curl'] },
     { title: { tr: 'Alt Vücut + Alt Karın', pl: 'Dół ciała + dolny brzuch' }, slots: ['squat', 'lunge', 'bridge', 'core'] },
     null,
-    { title: { tr: 'Üst Vücut + Yan Karın', pl: 'Góra ciała + boczny brzuch' }, slots: ['push', 'superman', 'climber', 'bike'] },
+    { title: { tr: 'Üst Vücut + Yan Karın', pl: 'Góra ciała + boczny brzuch' }, slots: ['push', 'dips', 'climber', 'bike'] },
     null,
-    { title: { tr: 'Alt Vücut + Karın', pl: 'Dół ciała + brzuch' }, slots: ['squat', 'bridge', 'side', 'core'] },
+    { title: { tr: 'Alt Vücut + Sırt + Karın', pl: 'Dół ciała + plecy + brzuch' }, slots: ['squat', 'bridge', 'superman', 'side'] },
     null
   ];
   const GA = { title: { tr: 'Hafif Güç', pl: 'Lekka siła' }, slots: ['gwall', 'gchair', 'gbridge', 'gdead'] };
