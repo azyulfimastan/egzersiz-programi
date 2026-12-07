@@ -30,7 +30,7 @@
       tapTip: 'Harekete dokun, nasıl yapıldığını gör.', safety: 'Ağrı olursa dur.',
       history: '📅 Geçmiş', last6: 'Son 6 hafta', legend: 'Yeşil = antrenman tamamlandı. Silmek için yeşil güne dokun.', close: 'Kapat',
       iconFor: n => `${n} için ikon seç`, changeIcon: 'İkonu değiştir',
-      prep: 'Hazırlan', warm: 'Isınma', cool: 'Esneme', round: (r, n) => `Tur ${r}/${n}`, rest: 'Dinlen', next: 'Sıradaki',
+      prep: 'Hazırlan', warm: 'Isınma', cool: 'Esneme', round: (r, n) => `Tur ${r}/${n}`, rest: 'Dinlen', breathT: 'Nefes al, nefes ver', next: 'Sıradaki',
       quit: 'Antrenman bitsin mi? Kaydedilmeyecek.', finTitle: 'Tebrikler!', finText: '20 dakikalık antrenman tamamlandı.',
       sayDone: 'Tebrikler, antrenman bitti', weekPlan: 'Haftalık plan: Pzt, Sal, Per, Cmt',
       fbQ: 'Bugünkü antrenman nasıldı?', fb: { h: 'Zor 😅', g: 'İyi 🙂', e: 'Kolay 😎' }, fbThanks: 'Kaydedildi ✓',
@@ -85,7 +85,7 @@
       tapTip: 'Dotknij ćwiczenia, aby zobaczyć, jak je wykonać.', safety: 'Przerwij przy bólu.',
       history: '📅 Historia', last6: 'Ostatnie 6 tygodni', legend: 'Zielony = trening ukończony. Dotknij zielonego dnia, aby usunąć.', close: 'Zamknij',
       iconFor: n => `Wybierz ikonę: ${n}`, changeIcon: 'Zmień ikonę',
-      prep: 'Przygotuj się', warm: 'Rozgrzewka', cool: 'Rozciąganie', round: (r, n) => `Runda ${r}/${n}`, rest: 'Odpoczynek', next: 'Następne',
+      prep: 'Przygotuj się', warm: 'Rozgrzewka', cool: 'Rozciąganie', round: (r, n) => `Runda ${r}/${n}`, rest: 'Odpoczynek', breathT: 'Wdech, wydech', next: 'Następne',
       quit: 'Zakończyć trening? Nie zostanie zapisany.', finTitle: 'Brawo!', finText: '20-minutowy trening ukończony.',
       sayDone: 'Brawo, trening skończony', weekPlan: 'Plan tygodnia: Pon, Wt, Czw, Sob',
       fbQ: 'Jak poszedł dzisiejszy trening?', fb: { h: 'Ciężki 😅', g: 'Dobry 🙂', e: 'Łatwy 😎' }, fbThanks: 'Zapisano ✓',
@@ -254,6 +254,7 @@
   function paintFig() {
     const f = $('#pFig'), id = PL.showId, ex = EX[id], T = t();
     f.removeAttribute('data-ex'); window.BSFig.unmount(f);
+    if (PL.rest) { f.className = 'fig big rest'; f.innerHTML = `<div class="rbreath"><i></i><span>${T.breathT}</span></div>`; f.onclick = null; return; }
     if (PHOTO[id]) {
       f.className = 'fig big ph';
       f.innerHTML = `<div class="rph"><img src="img/ex/${PHOTO[id]}-0.jpg" alt=""><img class="b" src="img/ex/${PHOTO[id]}-1.jpg" alt=""></div>`;
@@ -1053,8 +1054,8 @@
     if (s.id) { const n = PL.steps.slice(i + 1).find(x => x.id); if (n) nextTxt = `${T.next}: ${EX[n.id].n[lang]}`; }
     $('#pNext').textContent = nextTxt;
     PL.figBase = 0; PL.figAt = performance.now();
-    PL.showId = showId; paintFig();
-    $('#pMus').innerHTML = musChips(showId);
+    PL.showId = showId; PL.rest = s.ph === 'rest'; paintFig();
+    $('#pMus').innerHTML = PL.rest ? '' : musChips(showId);
     if (i > 0) beep(s.ph === 'rest' ? 520 : 990, 320);
     if (s.ph === 'work' || s.ph === 'warm' || s.ph === 'cool') say(EX[s.id].n[lang]);
     else if (s.ph === 'rest') say(`${T.rest}. ${T.next}: ${EX[s.nx].n[lang]}`);
