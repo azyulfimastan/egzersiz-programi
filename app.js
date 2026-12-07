@@ -44,6 +44,8 @@
       chkFood: 'Son 2-3 saatte bir şey yedim', chkStop: 'Bugün antrenman yapma, dinlen. Şikayet sürerse doktoruna danış.', chkFever: 'Ateş veya boğaz ağrısında doktoruna hemen haber ver.',
       chkEat: 'Aç karnına başlama, önce hafif bir şey ye.', chkGo: '▶ Başla', yes: 'Evet', no: 'Hayır',
       safeLine: 'Göğüs ağrısı, çarpıntı, nefes darlığı veya baş dönmesinde DUR.',
+      mRemT: '📏 Haftalık ölçüm zamanı', mRemX: 'Belini ve kilonu ölç. İlerlemeyi en iyi bel ölçüsü gösterir.', mRemB: 'Ölç',
+      nutT: '🥗 Beslenme ipucu', nut: ['Her öğünde bir protein kaynağı olsun: yumurta, et, balık, yoğurt, lor, baklagil.', 'Aç karnına antrenman yapma; 1-2 saat önce hafif bir şey ye.', 'Gün boyu su iç; antrenmandan sonra bir bardak fazladan.', 'Antrenmandan sonra protein içeren bir öğün kasların toparlanmasına yardım eder.', 'Şekerli içecekler ve beyaz unlu ürünler yerine sebze ve tam tahıl seç.'],
       hello: 'Merhaba,', today: 'BUGÜN', thisWeek: (d, n) => `Bu hafta ${d}/${n}`, moves: 'Hareketler',
       chips: ['⏱ 20 dk', '💪 4 hareket', '🔁 4 tur'], go: 'Antrenmanı başlat',
       nextTrain: (d, x) => `Sıradaki antrenman: ${d} · ${x}`,
@@ -84,6 +86,8 @@
       chkFood: 'Jadłam coś w ciągu ostatnich 2-3 godzin', chkStop: 'Dziś nie ćwicz, odpocznij. Jeśli objawy trwają, skontaktuj się z lekarzem.', chkFever: 'Przy gorączce lub bólu gardła od razu skontaktuj się z lekarzem.',
       chkEat: 'Nie ćwicz na czczo, najpierw zjedz coś lekkiego.', chkGo: '▶ Start', yes: 'Tak', no: 'Nie',
       safeLine: 'Przy bólu w klatce, kołataniu, duszności lub zawrotach głowy PRZERWIJ.',
+      mRemT: '📏 Czas na cotygodniowy pomiar', mRemX: 'Zmierz talię i wagę. Postępy najlepiej pokazuje obwód talii.', mRemB: 'Zmierz',
+      nutT: '🥗 Wskazówka żywieniowa', nut: ['W każdym posiłku miej źródło białka: jajka, mięso, ryby, jogurt, twaróg, strączki.', 'Nie ćwicz na czczo; zjedz coś lekkiego 1-2 godziny wcześniej.', 'Pij wodę przez cały dzień; po treningu jedną szklankę więcej.', 'Posiłek z białkiem po treningu pomaga mięśniom się zregenerować.', 'Zamiast słodkich napojów i białej mąki wybieraj warzywa i produkty pełnoziarniste.'],
       hello: 'Cześć,', today: 'DZISIAJ', thisWeek: (d, n) => `W tym tygodniu ${d}/${n}`, moves: 'Ćwiczenia',
       chips: ['⏱ 20 min', '💪 4 ćwiczenia', '🔁 4 rundy'], go: 'Rozpocznij trening',
       nextTrain: (d, x) => `Następny trening: ${d} · ${x}`,
@@ -368,16 +372,32 @@
       `</div></div>`;
   }
 
+  function needMeasure() {
+    const lastW = [...body].reverse().find(x => x.waist != null);
+    const today = dateKey(new Date());
+    if (load(`egz.${me}.mlater`, '') === today) return false;
+    return !lastW || (new Date(today) - new Date(lastW.d)) / 864e5 >= 7;
+  }
+  function nutCard() {
+    const T = t(), d = new Date(), i = (d.getDate() + d.getMonth() * 31) % T.nut.length;
+    return `<div class="card nut"><b>${T.nutT}</b><p>${esc(T.nut[i])}</p></div>`;
+  }
+  function bindTrainExtras() {
+    const mb = $('#mrem'); if (mb) mb.onclick = () => { tab = 'prog'; renderApp(); openBody(); };
+    const ml = $('#mlater'); if (ml) ml.onclick = () => { save(`egz.${me}.mlater`, dateKey(new Date())); render(); };
+  }
+
   function renderTrain() {
     const T = t(), D = prog()[sel];
     let h = weekStrip();
+    if (needMeasure()) h += `<div class="advice"><b>${T.mRemT}</b><p>${T.mRemX}</p><div class="row"><button class="btn" id="mlater">${T.later}</button><button class="btn pri" id="mrem">${T.mRemB}</button></div></div>`;
     if (D && D.walk) {
       const label0 = sel === todayIdx() ? T.today : T.daysFull[sel].toUpperCase(), wd0 = isDone(dateOfIdx(sel));
       h += `<div class="hero rest ${wd0 ? 'done' : ''}" style="--ph:url('${PX(REST_PHOTO)}');--pp:${REST_POS}"><div class="htext"><small>${label0}</small><h2>${D.title[lang]}</h2><p>${T.walkText}</p></div>
         ${wd0 ? `<div class="donebadge">${T.walkOk}</div>` : sel <= todayIdx() ? `<button class="startbtn" id="walked">${T.walkDone}</button>` : ''}</div>`;
       h += `<div class="sec"><h3>${T.howTo}</h3></div><button class="excard" data-ex="walk">${figHtml('walk', 'sm')}<div class="exinfo"><b>${EX.walk.n[lang]}</b><small>20-30 min</small></div><span class="chev">›</span></button>`;
-      h += `<div class="advice down"><b>${T.gTitle}</b><p>${T.safeLine}</p></div>`;
-      $('#view').innerHTML = h; mountFigs($('#view'));
+      h += `<div class="advice down"><b>${T.gTitle}</b><p>${T.safeLine}</p></div>` + nutCard();
+      $('#view').innerHTML = h; mountFigs($('#view')); bindTrainExtras();
       $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
       $('#view').querySelector('[data-ex=walk]').onclick = () => openExercise('walk');
       const wb = $('#walked'); if (wb) wb.onclick = () => { log[dateOfIdx(sel)] = { done: true, walk: true, min: 25 }; persist(); render(); };
@@ -412,7 +432,9 @@
       });
       h += `<p class="hint">${T.tapTip} ${gentle() ? T.gExtra : T.extra}. ${gentle() ? T.safeLine : T.safety}</p>`;
     }
+    h += nutCard();
     $('#view').innerHTML = h;
+    bindTrainExtras();
     mountFigs($('#view'));
     $('#view').querySelectorAll('.days button').forEach(b => b.onclick = () => { sel = +b.dataset.i; render(); });
     $('#view').querySelectorAll('.excard').forEach(b => b.onclick = () => openExercise(b.dataset.slot));

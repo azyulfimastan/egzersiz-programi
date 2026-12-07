@@ -273,3 +273,6 @@ main{padding:6px 16px 10px}
 .warnbox{background:#e11d4826;border:1px solid #fb718566;color:#fecdd3;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;margin-top:10px}
 .infobox{background:#ff9f1c1f;border:1px solid #ff9f1c55;color:#fde68a;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;margin-top:10px}
 .btn:disabled{opacity:.4}
+
+.card.nut{background:linear-gradient(135deg,#22c55e1f,#15803d0d);border-color:#22c55e40}
+.card.nut b{font-size:15px}.card.nut p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#dcfce7}
