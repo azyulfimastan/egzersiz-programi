@@ -177,7 +177,7 @@ main{padding:6px 16px 10px}
 .rfg{fill:none;stroke:var(--ph,var(--b2));stroke-width:9;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear}
 .ptime{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,7vh,58px);font-weight:900;font-variant-numeric:tabular-nums}
 .pnext{color:var(--mut);font-size:14px;margin:8px 0 0;min-height:18px}
-.pctl{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:10px}
+.pctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px}
 .pctl button{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px}
 .pctl button.big{width:80px;height:80px;font-size:30px;background:var(--grad);border:0;color:#1a0a00;box-shadow:0 10px 26px #ff5e3a55}
 .pfin{display:none}

@@ -1142,6 +1142,14 @@
   }
 
   $('#pPlay').onclick = togglePause;
+  $('#pPrev').onclick = () => {
+    if (PL.i >= PL.steps.length) return;
+    if (PL.paused) PL.pauseMs += Date.now() - PL.pauseAt; PL.paused = false; $('#pPlay').textContent = '⏸';
+    const cur = PL.steps[PL.i], el = cur.sec * 1000 - (PL.end - Date.now());
+    let j = PL.i;
+    if (el < 3000 || cur.ph === 'rest') { j = PL.i - 1; while (j > 0 && PL.steps[j].ph === 'rest') j--; }
+    go(Math.max(0, j));
+  };
   $('#pSkip').onclick = () => { if (PL.i < PL.steps.length) { if (PL.paused) PL.pauseMs += Date.now() - PL.pauseAt; PL.paused = false; $('#pPlay').textContent = '⏸'; go(PL.i + 1); } };
   $('#pX').onclick = async () => { if (!PL.paused) togglePause(); if (await ask(t().quit, t().yesStop, true)) stopPlayer(); else togglePause(); };
   $('#pSnd').onclick = () => { sound = !sound; save('egz.sound.v1', sound); $('#pSnd').textContent = sound ? '🔊' : '🔇'; if (!sound) try { speechSynthesis.cancel(); } catch {} };
