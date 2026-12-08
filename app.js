@@ -1049,7 +1049,7 @@
     const phase = s.label ? s.label : s.ph === 'prep' ? T.prep : s.ph === 'warm' ? T.warm : s.ph === 'cool' ? T.cool : T.round(s.r, CFG().rounds);
     $('#pPhase').textContent = phase;
     $('#pName').textContent = s.id ? EX[s.id].n[lang] : (s.ph === 'rest' ? T.rest : T.prep);
-    $('#pSub').textContent = s.id ? EX[s.id].tip[lang][0] : `${T.next}: ${EX[showId].n[lang]}`;
+    $('#pSub').textContent = s.id ? EX[s.id].tip[lang].join(' ') : `${T.next}: ${EX[showId].n[lang]}`;
     let nextTxt = '';
     if (s.id) { const n = PL.steps.slice(i + 1).find(x => x.id); if (n) nextTxt = `${T.next}: ${EX[n.id].n[lang]}`; }
     $('#pNext').textContent = nextTxt;
