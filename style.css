@@ -453,3 +453,7 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .rbreath span{font-weight:800;color:#bae6fd;font-size:14px}
 .player.paused .rbreath i{animation-play-state:paused}
 @keyframes brth{from{transform:scale(.62);opacity:.7}to{transform:scale(1.08);opacity:1}}
+
+/* v5.2 ses tuşu halkanın sağ üstünde */
+.ringwrap{position:relative}
+.ringwrap .psnd{position:absolute;right:calc(-1 * ((100vw - 190px) / 2 - 20px));top:4%;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;z-index:2}
