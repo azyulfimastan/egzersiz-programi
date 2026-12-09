@@ -121,6 +121,19 @@
       P({ a1: -90, f1: -90, a2: -90, f2: -90 })] }
   };
 
+  // v5.4 ara pozlar: 3-4 duraklı hareketler (orta poz = iki ucun ortalaması, ezici farklar elle)
+  const avgPose = (a, b, over) => { const o = {}; new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => { if (typeof a[k] === 'number' && typeof b[k] === 'number') o[k] = (a[k] + b[k]) / 2; else o[k] = b[k] ?? a[k]; }); return Object.assign(o, over || {}); };
+  const withMid = (n, over, durF) => { const A = ANIMS[n]; if (!A || A.keys.length !== 2) return; const m = avgPose(A.keys[0], A.keys[1], over); A.keys = [A.keys[0], m, A.keys[1], m]; A.dur = Math.round(A.dur * (durF || 0.62)); };
+  // kedi-deve: sırt yuvarlak (kedi) / çukur (deve), arada nötr
+  ANIMS.catcow.keys = [P({ t: -16, h: -58, ...all(92, 92, 90, 180) }), P({ t: -22, h: -8, ...all(92, 92, 90, 180) }), P({ t: -30, h: 48, ...all(92, 92, 90, 180) }), P({ t: -22, h: -8, ...all(92, 92, 90, 180) })];
+  ANIMS.catcow.dur = 1000;
+  // öne eğilme: dizler dik, gövde öne
+  ANIMS.fold.keys = [ANIMS.fold.keys[0], P({ t: 62, h: 85, ...all(96, 92, 98, 92) })];
+  withMid('fold');
+  withMid('climber', { l1: 100, s1: 158, l2: 100, s2: 158 }, 0.9);
+  ['squat', 'squathold', 'chairsit', 'pushup', 'pushupk', 'pushdec', 'bridge', 'bridge1', 'pelvtilt', 'dips', 'curl', 'wallpush', 'pike', 'bagrow', 'jacks'].forEach(n => withMid(n));
+  withMid('wallangel', { a1: -30, f1: -96, a2: -30, f2: -96 });
+
   const KEYS = ['t', 'h', 'a1', 'f1', 'a2', 'f2', 'l1', 's1', 'l2', 's2'];
   const val = (K, k) => (k === 'h' ? (K.h ?? K.t) : K[k]);
 

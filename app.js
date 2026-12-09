@@ -255,7 +255,7 @@
     const f = $('#pFig'), id = PL.showId, ex = EX[id], T = t();
     f.removeAttribute('data-ex'); window.BSFig.unmount(f);
     if (PL.rest) { f.className = 'fig big rest'; f.innerHTML = `<div class="rbreath"><i></i><span>${T.breathT}</span></div>`; f.onclick = null; return; }
-    if (PHOTO[id]) {
+    if (USE_PHOTO && PHOTO[id]) {
       f.className = 'fig big ph';
       f.innerHTML = `<div class="rph"><img src="img/ex/${PHOTO[id]}-0.jpg" alt=""><img class="b" src="img/ex/${PHOTO[id]}-1.jpg" alt=""></div>`;
     } else {
@@ -431,7 +431,8 @@
       window.BSFig.mount(el, ex.anim, ex.sp || 1, null, el.classList.contains('big') ? MUSM[el.dataset.ex] : null);
     });
   }
-  const figHtml = (id, cls = '', style = '') => PHOTO[id]
+  const USE_PHOTO = false;
+  const figHtml = (id, cls = '', style = '') => USE_PHOTO && PHOTO[id]
     ? `<div class="fig ${cls} ph"><div class="rph"><img src="img/ex/${PHOTO[id]}-0.jpg" alt="" loading="lazy"><img class="b" src="img/ex/${PHOTO[id]}-1.jpg" alt="" loading="lazy"></div></div>`
     : `<div class="fig ${cls}" data-ex="${id}"${style ? ` style="${style}"` : ''}></div>`;
   const ICON = {
